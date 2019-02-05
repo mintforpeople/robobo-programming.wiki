@@ -18,7 +18,7 @@ The complete list of services can be obtained with the *"rosservice list"* comma
 
 It is importat to note that, in general, any new call to one particular service will inmeditelly cancel a previous unfished order. So, for expample, if we call '/robot/moveWheels' when a previous movement command is not finished, Robobo will start executing the new command, thus changing the movement without stopping.
 
----
+***
 
 ## **/robot/moveWheels** ##
 
