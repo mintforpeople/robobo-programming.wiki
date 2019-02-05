@@ -14,18 +14,18 @@ Using the Robobo Framework programmers can write two different kinds of native p
 
 ## Robobo libraries
 
-[Rob Interface library](https://github.com/mintforpeople/robobo-programming/wiki/native/rob-interface-library): This is the core library to control the Robobo Base movement and sensorization capabilities.
+[Rob Interface library](https://github.com/mintforpeople/robobo-programming/wiki/rob-interface-library): This is the core library to control the Robobo Base movement and sensorization capabilities.
 
-[Vision library](https://github.com/mintforpeople/robobo-programming/wiki/native/vision-library): Used to manage all computer vision capabilities of the Robobo.
+[Vision library](https://github.com/mintforpeople/robobo-programming/wiki/vision-library): Used to manage all computer vision capabilities of the Robobo.
 
-[Sound library](https://github.com/mintforpeople/robobo-programming/wiki/native/sound-library): Contains all the sound related modules of the Robobo.
+[Sound library](https://github.com/mintforpeople/robobo-programming/wiki/sound-library): Contains all the sound related modules of the Robobo.
 
-[Speech library](https://github.com/mintforpeople/robobo-programming/wiki/native/speech-library): Used to produce and recognize speech.
+[Speech library](https://github.com/mintforpeople/robobo-programming/wiki/speech-library): Used to produce and recognize speech.
 
-[Touch library](https://github.com/mintforpeople/robobo-programming/wiki/native/touch-library): To manage touch events in a easy way.
+[Touch library](https://github.com/mintforpeople/robobo-programming/wiki/touch-library): To manage touch events in a easy way.
 
-[Sensing library](https://github.com/mintforpeople/robobo-programming/wiki/native/sensing-library): Used to get information of the smartphone sensors.
+[Sensing library](https://github.com/mintforpeople/robobo-programming/wiki/sensing-library): Used to get information of the smartphone sensors.
 
-[Emotion library](https://github.com/mintforpeople/robobo-programming/wiki/native/emotion-library): Manages the emptions shown on the smartphone screen.
+[Emotion library](https://github.com/mintforpeople/robobo-programming/wiki/emotion-library): Manages the emptions shown on the smartphone screen.
 
-[Sensing library](https://github.com/mintforpeople/robobo-programming/wiki/native/sensing-library): Used to get information of the smartphone sensors.
+[Sensing library](https://github.com/mintforpeople/robobo-programming/wiki/sensing-library): Used to get information of the smartphone sensors.
