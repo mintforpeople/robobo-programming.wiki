@@ -1,6 +1,6 @@
 ![](https://github.com/mintforpeople/robobo-programming/wiki/images/logo_robobo_azul.png)
 
-
+# CONTENTS
 * [Home](https://github.com/mintforpeople/robobo-programming/wiki/Home)
 * [Block programming](https://github.com/mintforpeople/robobo-programming/wiki/Blocks)
 * [Javascript](https://github.com/mintforpeople/robobo-programming/wiki/javascript-doc)
