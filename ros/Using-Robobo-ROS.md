@@ -59,7 +59,7 @@ rospy.spin()
 
 The execution of this script has the following output (it is only partially shown):
 
-![Demo1.png](https://bitbucket.org/repo/kMx7k9z/images/2702331656-Demo1.png)
+![Demo1.png](https://github.com/mintforpeople/robobo-programming/wiki/images/2702331656-Demo1.png)
 
 
 ### Send commands to Robobo ###
@@ -102,6 +102,6 @@ robobo_emotion_srv(String('happy'))
 
 The application also supports the images publication from the smartphone front camera in a ROS topic. The images are published in the topic */robot/camera/image/compressed* and the  *compressed_image_transport* is the transport method. Users can employ these images for processing or to view them in applications such as *rqt_image_view* or *rviz*.
 
-![Captura de pantalla de 2017-10-26 12-48-11.png](https://bitbucket.org/repo/kMx7k9z/images/831499304-Captura%20de%20pantalla%20de%202017-10-26%2012-48-11.png)
+![Captura de pantalla de 2017-10-26 12-48-11.png](https://github.com/mintforpeople/robobo-programming/wiki/images/831499304-Captura%20de%20pantalla%20de%202017-10-26%2012-48-11.png)
 
-![Captura de pantalla de 2017-10-26 12-48-33.png](https://bitbucket.org/repo/kMx7k9z/images/3884575046-Captura%20de%20pantalla%20de%202017-10-26%2012-48-33.png)
+![Captura de pantalla de 2017-10-26 12-48-33.png](https://github.com/mintforpeople/robobo-programming/wiki/images/3884575046-Captura%20de%20pantalla%20de%202017-10-26%2012-48-33.png)

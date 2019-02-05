@@ -8,7 +8,7 @@ Again, the easiety way to create a Robobo App is to use our example project and 
 
 It is important to note here that any Robobo App will share the same startup activity, that will be very similar to the startup activity of the offial Robobo App. This activity is loaded automatically, and it is in charge of providing access to the setup utilities of the robot, as well as providing a GUI to select the robobo base to use. Only when the user chicks the *Start* button is when the particular robobo behaviour of the App starts running. It is, only when the app is *executing the robot*, thus it is showing the face of the Robobo, is when the user code is running.
 
-![app](https://bitbucket.org/repo/kMx7k9z/images/1573509399-Screenshot_20171027-104254.png)
+![app](https://github.com/mintforpeople/robobo-programming/wiki/images/kMx7k9z/images/1573509399-Screenshot_20171027-104254.png)
 
 In order to create new apps that implement new behaviours (automous or not), like games, mascot-like behaviors, labirinth solving algorithms, etc., for the Robobo, the way to go is to create what we call a *behaviour module* and add that new module (or modules) to the list of modules loaded by the Robobo Framework in the application.
 
@@ -165,7 +165,7 @@ The order of definition is relevant, as it is the order in which the modules are
 
 Once added to the `modules.properties` you can just run the app from Android Studio, or build the new apk file, and run it in an Android smartphone. As previously mentioned, the app will show the tyipical Robobo startup activity, with the list to select a Robobo base and the setup options to change language and calibrate the camera.
 
-![app](https://bitbucket.org/repo/kMx7k9z/images/1573509399-Screenshot_20171027-104254.png)
+![app](https://github.com/mintforpeople/robobo-programming/wiki/images/1573509399-Screenshot_20171027-104254.png)
 
 One the user presses *Start*, the robot will start by starting-up the Robobo Framework and thus loading all the modules, including the user's *behaviour modules*.
 

@@ -255,9 +255,9 @@ Posible values are: happy, laughing, sad, angry, surprised, normal.
 
 Camera images are published in */robot/camera/image/compressed* using the  *compressed_image_transport* method. Users can employ these images for processing or to view them in applications such as *rqt_image_view* or *rviz*.
 
-![Captura de pantalla de 2017-10-26 12-48-11.png](https://bitbucket.org/repo/kMx7k9z/images/831499304-Captura%20de%20pantalla%20de%202017-10-26%2012-48-11.png)
+![Captura de pantalla de 2017-10-26 12-48-11.png](https://github.com/mintforpeople/robobo-programming/wiki/images/831499304-Captura%20de%20pantalla%20de%202017-10-26%2012-48-11.png)
 
-![Captura de pantalla de 2017-10-26 12-48-33.png](https://bitbucket.org/repo/kMx7k9z/images/3884575046-Captura%20de%20pantalla%20de%202017-10-26%2012-48-33.png)
+![Captura de pantalla de 2017-10-26 12-48-33.png](https://github.com/mintforpeople/robobo-programming/wiki/images/3884575046-Captura%20de%20pantalla%20de%202017-10-26%2012-48-33.png)
 
 ---
 
