@@ -2,7 +2,7 @@
 
 To achieve a good calibration result the object to calibrate should be adjusted to match the circle on the screen, as in the following image:
 
-![Good calibration position](https://github.com/mintforpeople/robobo-programming/wiki/images/camera_examples/good.jpg =500x) 
+![Good calibration position](https://github.com/mintforpeople/robobo-programming/wiki/images/camera_examples/good.jpg) 
 
 When a good calibration is obtained, the preview window should be like the next image, a well defined silhoutte with no noise.
 The color of the image doesn't always match the object color, as only the high range of the calibrated color is displayed.
