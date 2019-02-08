@@ -164,7 +164,7 @@ A message of type 'std_msgs/Int32' where the 'data' represents the level of ambi
 
 ***Example***
 
-![Example of /robot/ambientlight](images/example-light.png)
+![Example of /robot/ambientlight](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-light.png)
 
 
 ----
@@ -195,7 +195,7 @@ A message of type 'geometry_msgs/Accel' where only the 'linear' field is populat
 
 ***Example***
 
-![Example of /robot/accel](images/example-accel.png)
+![Example of /robot/accel](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-accel.png)
 
 ----
 
