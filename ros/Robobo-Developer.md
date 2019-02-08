@@ -6,7 +6,7 @@ This application implements a proxy over the Robobo framework that makes it comp
 
 Robobo publishes all their sensors, in raw format, using a set of ROS topics, one for each sensor. The detailed explanation of each topic can be found at [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/ros/Robobo-Sensors).
 
-Regarding robot actuation, Robobo provides a set of ROS service to command its movement and other actions. The detailed explanation can be found at [Documentation of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/ros/Robobo-Services).
+Regarding robot actuation, Robobo provides a set of ROS service to command its movement and other actions. The detailed explanation can be found at [Documentation of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services).
 
 
 ## Instalation

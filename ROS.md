@@ -17,10 +17,10 @@ As you will see in this manual, ROS programs for the Robobo robot can not be run
 
 The following sections provide all the detailed information required to use ROS with Robobo:
 
-* [The Robobo Developer Android app](https://github.com/mintforpeople/robobo-programming/wiki/ros/Robobo-Developer)
+* [The Robobo Developer Android app](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Developer)
 
 * [Using Robobo with ROS](https://github.com/mintforpeople/robobo-programming/wiki/ros/Using-Robobo-ROS)
 
-* [Documentation of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/ros/Robobo-Services)
+* [Documentation of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services)
 
-* [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/ros/Robobo-Sensors)
+* [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors)
