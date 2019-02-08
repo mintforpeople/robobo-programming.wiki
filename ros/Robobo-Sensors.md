@@ -24,7 +24,7 @@ The complete list of topics can be easily viewed using the *"rostopic list"* com
 
 The *"rostopic"* command is also a powerfull tool to explore the topics and their message types before start programming. For example,  *"rostopic echo topic"* will show all the data received by a topic.
 
-![Example of data received from the /robot/tap topic](images/example-topic-tap.png)
+![Example of data received from the /robot/tap topic](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-topic-tap.png)
 
 ## **/robot/pan** ##
 
@@ -36,7 +36,7 @@ A message of type 'std_msgs/Int16' where the 'data' represents the angle of the 
 
 ***Example***
 
-![Example of /robot/pan](images/example-pan.png)
+![Example of /robot/pan](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-pan.png)
 
 
 ----
@@ -51,7 +51,7 @@ A message of the 'std_msgs/Int16' where the 'data' represents the angle of the t
 
 ***Example***
 
-![Example of /robot/tilt](images/example-tilt.png)
+![Example of /robot/tilt](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-tilt.png)
 
 ----
   
@@ -69,7 +69,7 @@ A message of type 'robobo_msgs/Wheels' with the next fields:
 
 ***Example***
 
-![Example of /robot/wheels](images/example-wheels.png)
+![Example of /robot/wheels](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-wheels.png)
 
 
 ----
@@ -89,7 +89,7 @@ A message of type 'robobo_msgs/Led' with the next fields:
 
 ***Example***
 
-![Example of /robot/leds](images/example-led.png)
+![Example of /robot/leds](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-led.png)
 
 
 ----
@@ -104,7 +104,7 @@ A message of type 'std_msgs/Int8' where the 'data' represents the level of the R
 
 ***Example***
 
-![Example of /robot/battery/base](images/example-battery-base.png)
+![Example of /robot/battery/base](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-battery-base.png)
 
 
 ----
@@ -136,7 +136,7 @@ Each message notifies the current value of all the IR sensors in the base:
 
 ***Example***
 
-![Example of /robot/irs](images/example-irs.png)
+![Example of /robot/irs](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-irs.png)
 
 ----
 
@@ -150,7 +150,7 @@ A message of type 'std_msgs/Int8' where the 'data' represents the battery level 
 
 ***Example***
 
-![Example of /robot/battery/phone](images/example-battery-phone.png)
+![Example of /robot/battery/phone](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-battery-phone.png)
 
 ----
 
@@ -180,7 +180,7 @@ A message of type 'geometry_msgs/Quaternion' that represents the orientation of 
 
 ***Example***
 
-![Example of /robot/orientation](images/example-orientation.png)
+![Example of /robot/orientation](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-orientation.png)
 
 
 ----
@@ -212,7 +212,7 @@ A message of type 'robobo_msgs/Tap' that has two fields:
 
 ***Example***
 
-![Example of /robot/tap](images/example-tap.png)
+![Example of /robot/tap](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-tap.png)
 
 
 ---
@@ -231,7 +231,7 @@ A message of type 'robobo_msgs/Fling' that has three fields:
 
 ***Example***
 
-![Example of /robot/fling](images/example-fling.png)
+![Example of /robot/fling](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-fling.png)
 
 ---
 
@@ -247,7 +247,7 @@ Posible values are: happy, laughing, sad, angry, surprised, normal.
 
 ***Example***
 
-![Example of /robot/emotion](images/example-emotion.png)
+![Example of /robot/emotion](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-emotion.png)
 
 ----
 
