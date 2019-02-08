@@ -6,8 +6,8 @@ As explained briefly in the previous section, the application [Robobo Developer]
 
 To achieve this, the Robobo Developer application, after having created its own ROS Master, or having connected to an existing one, will create the following ROS elements:
 
-* A set of topics where Robobo publishes notifications of changes in the values of its sensors and other functionalities. More information at [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/ros/Robobo-Sensors).
-* A set of services that allow any ROS node to command/actuate the robot. More information at [Documentaton of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/ros/Robobo-Services).
+* A set of topics where Robobo publishes notifications of changes in the values of its sensors and other functionalities. More information at [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors).
+* A set of services that allow any ROS node to command/actuate the robot. More information at [Documentaton of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services).
 
 This topics and services use a combination of custom and standard ROS message types, thus in order for other ROS nodes to use Robobo, it is required for them to know and use Robobo's own messages and services package.
 

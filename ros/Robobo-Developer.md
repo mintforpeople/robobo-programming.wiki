@@ -4,7 +4,7 @@ The main element that makes a Robobo a robot compatible with ROS is the applicat
 
 This application implements a proxy over the Robobo framework that makes it compatible with the ROS communications system.
 
-Robobo publishes all their sensors, in raw format, using a set of ROS topics, one for each sensor. The detailed explanation of each topic can be found at [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/ros/Robobo-Sensors).
+Robobo publishes all their sensors, in raw format, using a set of ROS topics, one for each sensor. The detailed explanation of each topic can be found at [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors).
 
 Regarding robot actuation, Robobo provides a set of ROS service to command its movement and other actions. The detailed explanation can be found at [Documentation of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services).
 
