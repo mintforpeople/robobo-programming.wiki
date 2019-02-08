@@ -14,7 +14,7 @@ This topics and services use a combination of custom and standard ROS message ty
 
 ## Installation of 'robobo_msgs' the Robobo message package for ROS
 
-Clone the repository [robobo-ros-msgs](https://bitbucket.org/mytechia/robobo-ros-msgs/) or directly download the file [robobo_msgs-1.2.0.zip](https://bitbucket.org/mytechia/robobo-programming/downloads/robobo_msgs-1.2.0.zip) and uncompress it. Them, with a ROS workspace already in place, follow these steps:
+Clone the repository [robobo-ros-msgs](https://github.com/mintforpeople/robobo-ros-msgs/) or directly download the file [robobo_msgs-1.2.0.zip](https://github.com/mintforpeople/robobo-programming/downloads/robobo_msgs-1.2.0.zip) and uncompress it. Them, with a ROS workspace already in place, follow these steps:
 
 1. Copy the 'robobo_msgs' directory, which contains the Robobo messages and services, into the 'src' of your ROS workspace.
 2. At the root directory of your workspace run 'catkin_make install'.
