@@ -1,12 +1,12 @@
 # Robobo.js
 
-**_[Robobo.js](https://github.com/mytechia/robobo.js)_** is the library used to create programs for the Robobo educational robot (http://www.theroboboproject.com) in the Javascript language.
+**_[Robobo.js](https://github.com/mintforpeople/robobo.js)_** is the library used to create programs for the Robobo educational robot (http://www.theroboboproject.com) in the Javascript language.
 
 Currently only remote programming and command is supported (programs run in a computer), but native execution in the robot is planned for the near future. Remote programming is usefull for learning, testing and debugging the programs. When native support is supported, after testing the program it will be possible to upload it to the robot for autonomous excution.
 
 ## Installation
 
-To use this library on your project, clone or download this repositoy and put the robobo.js file and the remote-library in your project folder. Or download our [template project from releases](https://github.com/mytechia/robobo.js/releases/tag/project-template-v0.9.1).
+To use this library on your project, clone or download this repositoy and put the robobo.js file and the remote-library in your project folder. Or download our [template project from releases](https://github.com/mintforpeople/robobo.js/releases/tag/project-template-v0.9.2).
 
 The library runs on the Node.js runtime, and it must be installed before using the library, which also depends on the Websocket library, that must be installed via the node package manager using the command `npm install ws`.
 
@@ -69,7 +69,6 @@ The connection methods are used to manage the connection with the robot:
 The functions for controlling the effectors on the robot are the following:
 
 ``` javascript
-
     /** Stops the movement of the wheels
      */
     stopMotors()
@@ -123,7 +122,6 @@ The functions for controlling the effectors on the robot are the following:
     
     /** Commands the robot to play a musical note and wait until finishes playing it */
     async playNoteBLK(note, time)
-
 ```
 
 The functions that end on BLK are blocking functions, they stop the execution of the program until the action is completed, to work correctly they must be called with `await`.
@@ -154,16 +152,12 @@ async function main(){
     robobo.moveWheelsByTime(-40, -40, 3);
 }
 main()
-    
-
-
 ```
 ### Sensor methods
 
-The sensor methods are used to fretrieve the information from the different sensors of the robobo platform.
+The sensor methods are used to retrieve the information from the different sensors of the robobo platform.
 
 ``` javascript
-
     /** Returns the position of the wheel in degrees  */
     readWheelPosition(wheel)
 
@@ -215,14 +209,13 @@ The sensor methods are used to fretrieve the information from the different sens
 
     /** Returns the last note detected by the note sensor  */
     readLastNote()
-
 ```
+
 All the sensor methods are synchonous and don't need to be called with the `await` keyword.
 If you need to call this functions on a loop you must call either the `robobo.update()` or `robobo.pause()` methods at least once per iteration. 
 The following example shows the values of all sensors in real time:
 
 ```javascript
-
 async function main(){
 
     var Robobo = require('../robobo');
@@ -252,7 +245,6 @@ async function main(){
 There are some methods that allow to clear the sensor readings to the default values:
 
 ``` javascript
-
     /** Resets the face sensor.
      * After this function, and until a new face is detected, the face sensor
      * will return 0 as values for distance, x and y position.
@@ -273,16 +265,14 @@ There are some methods that allow to clear the sensor readings to the default va
 
     /** Resets the last note registered by the note sensor  */
     resetLastNote()
-    
 ```
 ### Configuration methods
 
 The configuration methods allow to configure diferent parameters of the robot:
 
 ``` javascript
-
     /** Activates the individual tracking of each color. 
-     * Warning: Color tracking is a computionally intensive task,
+     * Warning: Color tracking is a computationally intensive task,
      * activating all the colors may impact performance  */
     setColorBlobDetectionActive(red, green, blue, custom)
 

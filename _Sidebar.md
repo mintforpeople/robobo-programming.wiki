@@ -4,6 +4,7 @@
 * [Home](https://github.com/mintforpeople/robobo-programming/wiki/Home)
 * [Block programming](https://github.com/mintforpeople/robobo-programming/wiki/Blocks)
 * [Javascript](https://github.com/mintforpeople/robobo-programming/wiki/javascript-doc)
+* [Python](https://github.com/mintforpeople/robobo-programming/wiki/python-doc)
 * [ROS programming](https://github.com/mintforpeople/robobo-programming/wiki/ROS)
   * [The Robobo Developer Android app](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Developer)
   * [Using Robobo with ROS](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS)
