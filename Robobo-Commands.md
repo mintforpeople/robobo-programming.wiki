@@ -20,7 +20,7 @@ Commands used to move parts of the robotic base robobo.
 
 ----
 
-###MOVETILT
+### MOVETILT ###
 
 Move the smartphone holder to the vertical (tilt) axis. No confirmation of completion.
 
