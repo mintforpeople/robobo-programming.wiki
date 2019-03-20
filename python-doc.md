@@ -4,7 +4,7 @@
 
 **_[Robobo.py](https://github.com/mintforpeople/robobo.py)_** is the library used to create programs for the Robobo educational robot (http://www.theroboboproject.com) in the Python language.
 
-In this section, you can find basic documentation to install and start using the Robobo.py library. For further documentation you can read the **_[Robobo.py library reference](https://mintforpeople.github.io/robobo.py/)_**.
+In this section, you can find basic documentation to install and start using the Robobo.py library. For further information you can read the **_[Robobo.py library reference](https://mintforpeople.github.io/robobo.py/)_**.
 
 ## Installation
 
