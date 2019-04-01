@@ -8,7 +8,7 @@ In this section, you can find basic documentation to install and start using the
 
 ## Installation
 
-To use this library on your project, clone or download this repository and you can use it in two ways:
+To use this library on your project, clone or download the repository _[Robobo.py](https://github.com/mintforpeople/robobo.py)_ and you can use it in two ways:
  
 * Put your .py files inside of "robobo.py" folder, or
 
