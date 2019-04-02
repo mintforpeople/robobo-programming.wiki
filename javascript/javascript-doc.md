@@ -2,7 +2,9 @@
 
 **_[Robobo.js](https://github.com/mintforpeople/robobo.js)_** is the library used to create programs for the Robobo educational robot (http://www.theroboboproject.com) in the Javascript language.
 
-Currently only remote programming and command is supported (programs run in a computer), but native execution in the robot is planned for the near future. Remote programming is usefull for learning, testing and debugging the programs. When native support is supported, after testing the program it will be possible to upload it to the robot for autonomous excution.
+Currently only remote programming and command is supported (programs run in a computer), but native execution in the robot is planned for the near future. Remote programming is usefull for learning, testing and debugging the programs. When native support is supported, after testing the program it will be possible to upload it to the robot for autonomous execution.
+
+In this section, you can find basic documentation to install and start using the Robobo.js library. For further information, you can read the **_[Robobo.js library reference](https://mintforpeople.github.io/robobo.js/)_**.
 
 ## Installation
 
