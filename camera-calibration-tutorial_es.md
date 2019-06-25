@@ -21,7 +21,7 @@ Todo el proceso es guiado por una serie de mensajes que se le muestran al usuari
 El primer paso es seleccionar uno de los cuatro colores posibles, rojo, verde, azul o un color personalizado.
 En este ejemplo seleccionamos el verde:
 
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-selected.png" width="300" alt="Green Selected">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-selected-es.png" width="300" alt="Green Selected">
 
 Una vez seleccionado el color, se coje el objeto con el que se realizará la calibración, en este caso una pelota verde, se centra dentro del circulo incluyendo todas las posibles variaciones del color pero sin capturar el fondo. Una vez en posición se le da al boton "Calibrar":
 
