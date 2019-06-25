@@ -4,27 +4,25 @@ Para que los sensores de cámara puedan funcionar correctamente, es necesario ca
 
 ## Como calibrar la cámara
 
-Desde la pantalla principal de la aplicación pulse el botón "CONFIGURAR":
+1. Desde la pantalla principal de la aplicación pulse el botón "CONFIGURAR":
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/main-menu-es.jpg" width="300" alt="Main menú">
 </p>
 
-Desde el menu de opciones pulse sobre "CALIBRAR CÁMARA"
+2. Desde el menu de opciones pulse sobre "CALIBRAR CÁMARA"
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/options-menu-es.jpg" width="300" alt="Options menu">
 </p>
 
-Una vez iniciado el proceso de calibración se nos mostrará esta pantalla:
+3. Una vez iniciado el proceso de calibración se muestra la siguiente pantalla, en ella realizaremos la calibración de colores.
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/select-color-es.png" width="300" alt="Select color">
 </p>
 
-Todo el proceso es guiado por una serie de mensajes que se le muestran al usuario.
-
-1. El primer paso consiste en seleccionar uno de los cuatro colores posibles, rojo, verde, azul o un color personalizado. En este ejemplo seleccionamos el verde:
+4. Comenzamos seleccionando uno de los cuatro colores posibles, rojo, verde, azul o un color personalizado. En este ejemplo seleccionamos el verde:
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-selected-es.png" width="300" alt="Green Selected">
