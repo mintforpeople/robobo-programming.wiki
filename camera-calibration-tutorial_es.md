@@ -40,6 +40,6 @@ Para que los sensores de cámara puedan funcionar correctamente, es necesario ca
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-preview-new.png" width="300" alt="Green Preview">
 </p>
 
-4. Cuando en al previsualizadión se obtenda una silueta clara que se corresponda con el objeto objetivo realizamos el mismo proceso para el resto de colores. 
+4. Cuando en la previsualizadión se obtenda una silueta clara que se corresponda con el objeto objetivo realizamos el mismo proceso para el resto de colores. 
 
 5. Por último, para guardar la calibración realizada, pulse el botón "GUARDAR". Esta acción guarda los datos y  y finaliza la sesión de calibración.
