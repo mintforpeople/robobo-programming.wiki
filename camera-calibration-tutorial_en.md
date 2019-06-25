@@ -1,6 +1,6 @@
 # Camera calibration tutorial #
 
-In order for the camera sensors work properly, the camera must be calibrated. This is due to the camera sensors and optics of each smartphone are different. Although the Robobo application gives a default calibration, this might not work properly on some devices.
+In order to work properly, the camera must be calibrated, because the sensors and optics of each smartphone are different. Although the Robobo application comes with a default calibration, this might not work successfully on some devices.
 
 ## How to calibrate the camera
 
@@ -16,7 +16,7 @@ In order for the camera sensors work properly, the camera must be calibrated. Th
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/options-menu.png" width="300" alt="Options menu">
 </p>
 
-3. Once the calibration process is started, the following screen is showed.  We will calibrate each colour on this screen.
+3. Once the calibration process is started, the following screen is shown.  We will calibrate each colour on this screen.
 
 
 <p align="center">
@@ -29,7 +29,7 @@ In order for the camera sensors work properly, the camera must be calibrated. Th
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-selected.png" width="300" alt="Green Selected">
 </p>
 
-5. Once the colour is selected, hold on the object used for the calibration on your hand. In this case, it's a green ball. Put the object in the centre of the circle showed on the smartphone screen, including all colour variations but excluding the background, as shown in the following picture. Once the object is placed in this position tap on the "CALIBRATE" button:
+5. Once the colour is selected, hold on the object used for the calibration on your hand, it's a green ball. Put the object in the centre of the circle shown on the smartphone screen, including all colour variations but excluding the background, as shown in the following picture. Once the object is placed in this position tap on the "CALIBRATE" button:
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-calibration.png" width="300" alt="Green Calibration">
@@ -43,4 +43,4 @@ In order for the camera sensors work properly, the camera must be calibrated. Th
 
 7.  When the preview shows a clear shape corresponding to the goal object, we'll carry out the same process to calibrate the rest of the colours (steps from 4 to 7).
 
-8. Finally, tap on the "SAVE" button to save the calibration done. This action saves the data and finishes the calibration session.
+8. Finally, tap on the "SAVE" button to save the calibration. This action saves the data and finishes the calibration session.
