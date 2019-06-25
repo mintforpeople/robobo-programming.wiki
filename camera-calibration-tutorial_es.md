@@ -4,7 +4,7 @@ Para que los sensores de cámara puedan funcionar correctamente, es necesario un
 
 ## Como calibrar la cámara
 
-Desde la pantalla principal de la aplicación se le da al botón setup:
+1. Desde la pantalla principal de la aplicación pulse sobre el botón "CONFIGURACIÓN":
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/main-menu-es.jpg" width="300" alt="Main menú">
