@@ -1,10 +1,8 @@
 # Camera calibration tutorial #
 
-In order for the camera sensors work properly, the camera must be calibrated. This is due to the camera sensors and optics of each smartphone are different. Although the Robobo application gives a default calibration, this could work not properly on some devices.
+In order for the camera sensors work properly, the camera must be calibrated. This is due to the camera sensors and optics of each smartphone are different. Although the Robobo application gives a default calibration, this might not work properly on some devices.
 
-Para que los sensores de cámara puedan funcionar correctamente, es necesario calibrar la cámara. Esto es debido a que los sensores de cámara y las ópticas de cada smartphone son diferentes, y aunque la aplicación de Robobo proporciona una calibración por defecto, esta podría no funcionar de forma adecuada con algunos dispositivos.
-
-## Como calibrar la cámara
+## How to calibrate the camera
 
 1. From the Robobo application main screen, tap on the "SETUP" button :
 
