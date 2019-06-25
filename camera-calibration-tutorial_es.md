@@ -25,11 +25,11 @@ En este ejemplo seleccionamos el verde:
 
 Una vez seleccionado el color, se coje el objeto con el que se realizará la calibración, en este caso una pelota verde, se centra dentro del circulo incluyendo todas las posibles variaciones del color pero sin capturar el fondo. Una vez en posición se le da al boton "Calibrar":
 
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-calibration.png" width="300" alt="Green Calibration">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-calibration-new.png" width="300" alt="Green Calibration">
 
 Para comprobar que el color está bien calibrado pulsamos el botón "Preview" que nos mostrará la silueta del objeto que "ve" nuestra camara:
 
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-preview.png" width="300" alt="Green Preview">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-preview-new.png" width="300" alt="Green Preview">
 
 Una vez obtenemos una silueta clara que se corresponda con el objeto objetivo realizamos el mismo proceso para el resto de colores.
 Por último, para guardar la calibración realizada, se le da al boton "Save" que guarda los datos y finaliza la sesión de calibración.
