@@ -15,7 +15,7 @@ Desde el menu de opciones se selecciona "Camera Calibration"
 
 Una vez iniciado el proceso de calibración se nos mostrará esta pantalla:
 
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/select-color.png" width="300" alt="Select color">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/select-color-es.png" width="300" alt="Select color">
 
 Todo el proceso es guiado por una serie de mensajes que se le muestran al usuario.
 El primer paso es seleccionar uno de los cuatro colores posibles, rojo, verde, azul o un color personalizado.
