@@ -11,7 +11,9 @@ Desde la pantalla principal de la aplicación se le da al botón setup:
 
 Desde el menu de opciones se selecciona "Camera Calibration"
 
+<p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/options-menu-es.jpg" width="300" alt="Options menu">
+</p>
 
 Una vez iniciado el proceso de calibración se nos mostrará esta pantalla:
 
