@@ -10,13 +10,13 @@ Para que los sensores de cámara puedan funcionar correctamente, es necesario ca
 1. From the Robobo application main screen, tap on the "SETUP" button :
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/main-menu.jpg" width="300" alt="Main menú">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/main-menu.png" width="300" alt="Main menú">
 </p>
 
 2. From the options menu, tap on "CALIBRATE CAMERA"
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/options-menu.jpg" width="300" alt="Options menu">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/options-menu.png" width="300" alt="Options menu">
 </p>
 
 3. Once the calibration process is started, the following screen is showed.  We will calibrate each colour on this screen.
