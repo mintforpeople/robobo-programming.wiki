@@ -29,7 +29,7 @@ In order to work properly, the camera must be calibrated, because the sensors an
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-selected.png" width="300" alt="Green Selected">
 </p>
 
-5. Once the colour is selected, hold on the object used for the calibration on your hand, it's a green ball. Put the object in the centre of the circle shown on the smartphone screen, including all colour variations but excluding the background, as shown in the following picture. Once the object is placed in this position tap on the "CALIBRATE" button:
+5. Once the colour is selected, hold on the object used for the calibration on your hand. In this case, it's a green ball. Put the object in the centre of the circle shown on the smartphone screen, including all colour variations but excluding the background, as shown in the following picture. Once the object is placed in this position tap on the "CALIBRATE" button:
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-calibration.png" width="300" alt="Green Calibration">
