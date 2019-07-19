@@ -19,7 +19,7 @@ The following sections provide all the detailed information required to use ROS 
 
 * [The Robobo Developer Android app](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Developer)
 
-* [Using Robobo with ROS](https://github.com/mintforpeople/robobo-programming/wiki/ros/Using-Robobo-ROS)
+* [Using Robobo with ROS](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS)
 
 * [Documentation of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services)
 
