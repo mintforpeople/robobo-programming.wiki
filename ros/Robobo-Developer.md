@@ -1,6 +1,6 @@
 # The Robobo Developer app
 
-The main element that makes a Robobo a robot compatible with ROS is the application <a href="https://play.google.com/store/apps/details?id=com.mytechia.robobo.app.ros.robobodeveloper" target="blank">Robobo Developer</a>.
+The main element that makes a Robobo a robot compatible with ROS is the application <a href="https://play.google.com/store/apps/details?id=com.mytechia.robobo.app.ros.robobodeveloper" target="_blank">Robobo Developer</a>.
 
 <!--
 [Robobo Developer](https://play.google.com/store/apps/details?id=com.mytechia.robobo.app.ros.robobodeveloper).
