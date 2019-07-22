@@ -31,7 +31,7 @@ By the default, the application creates its own a ROS master in the smartphone. 
 
 ![Screenshot_20171027-104302.png](https://github.com/mintforpeople/robobo-programming/wiki/images/946581753-Screenshot_20171027-104302.png)
 
-On the contrary, if you prefer to use your own computer or other device as a ROS Master, press the 'Settings' button and then press 'ROS Options', disable the 'Local ROS Master' option, enter the remote master URL (do not forget to include the port) and finally press 'Save'. After this, each time the application starts,  it will search the specified ROS Master to publish its services and topics.
+On the contrary, if you prefer to use your own computer or another device as a ROS Master, press the 'Settings' button and then press 'ROS Options', disable the 'Local ROS Master' option, enter the remote master URL (do not forget to include the port) and finally press 'Save'. After this, each time the application starts,  it will search the specified ROS Master to publish its services and topics.
 
 ![Screenshot_20171027-104328.png](https://github.com/mintforpeople/robobo-programming/wiki/images/3860222323-Screenshot_20171027-104328.png)
 
