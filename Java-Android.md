@@ -6,10 +6,10 @@ The Framework allows programers to use the Java language and the Android API to 
 
 Using the Robobo Framework programmers can write two different kinds of native programs for the robot:
 
-* [Robobo Apps](https://github.com/mintforpeople/robobo-programming/wiki/native/robobo-apps): Creating a Robobo App is the easiest way to natively program the Robobo. It allows developers to create a complete Android application that controls the robot, providing it with new behaviors build on top of the integrated features of the framework (text-to-speech, sensors, sound recognitions, face recognition, etc.), like build a game, a mascot behaviour, or a more mundane line-follower robot application. This Apps can be installed in any Android smartphone, and even uploaded to the Play Store.
- [How to create Robobo Apps](https://github.com/mintforpeople/robobo-programming/wiki/native/robobo-apps).
+* [Robobo Apps](https://github.com/mintforpeople/robobo-programming/wiki/robobo-apps): Creating a Robobo App is the easiest way to natively program the Robobo. It allows developers to create a complete Android application that controls the robot, providing it with new behaviors build on top of the integrated features of the framework (text-to-speech, sensors, sound recognitions, face recognition, etc.), like build a game, a mascot behaviour, or a more mundane line-follower robot application. This Apps can be installed in any Android smartphone, and even uploaded to the Play Store.
+ [How to create Robobo Apps](https://github.com/mintforpeople/robobo-programming/wiki/robobo-apps).
 
-* [Robobo Modules](https://github.com/mintforpeople/robobo-programming/wiki/native/robobo-modules): By building a new module you can and new features and behaviours to the framework that other developers can use in their programs, including Robobo Apps and ROS programs. [How to create Robobo Modules](https://github.com/mintforpeople/robobo-programming/wiki/native/robobo-modules)
+* [Robobo Modules](https://github.com/mintforpeople/robobo-programming/wiki/robobo-modules): By building a new module you can and new features and behaviours to the framework that other developers can use in their programs, including Robobo Apps and ROS programs. [How to create Robobo Modules](https://github.com/mintforpeople/robobo-programming/wiki/robobo-modules)
 
 
 ## Robobo libraries

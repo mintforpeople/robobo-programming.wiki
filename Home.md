@@ -19,9 +19,13 @@ The Robobo robot can be programmed in three different ways, depending on the bac
 
 * **_[Python programming](https://github.com/mintforpeople/robobo-programming/wiki/python-doc):_** Robobo.py also provides a very easy transition from Scratch to text-based programming, it shares almost the same functionality as Scratch but exposed as Javascript functions. You can write remote programs that can be easily executed on a PC within an IDE (like Visual Studio Code), command the robot remotely and debug the code on the PC.
 
-* **_[ROS programming](https://github.com/mintforpeople/robobo-programming/wiki/ROS):_** Robobo is compatible with ROS (Robot Operating System), so that it can be programmed as a remote ros node. This is the recommended way for university studends and researchers in robotics.
+* **_[ROS 1 programming](https://github.com/mintforpeople/robobo-programming/wiki/ROS):_** Robobo is compatible with ROS (Robot Operating System), so that it can be programmed as a remote ros node. This is the recommended way for university studends and researchers in robotics.
 
-* **_[Native programming](https://github.com/mintforpeople/robobo-programming/wiki/Native):_** Robobo can be programmed using the Java language and the Robobo Framework, a library that provides access to the robot functionalities. This is the recommended way for advanced developers that want a more precise control of the robot or want to write more complex behaviours that are dificult to write using blocks. 
+<!--
+* **_[ROS 2 programming](https://github.com/mintforpeople/robobo-programming/wiki/ROS2):_** : Robobo is compatible with ROS 2, the new version of ROS (Robot Operating System) that is under development. This is the recommended way for university students and researchers in robotics interested in migrating from ROS to ROS2.
+-->
+
+* **_[Java for Android  programming](https://github.com/mintforpeople/robobo-programming/wiki/Java-Android):_** Robobo can be programmed using the Java language and the Robobo Framework, a library that provides access to the robot functionalities. This is the recommended way for advanced developers that want a more precise control of the robot or want to write more complex behaviours that are dificult to write using blocks. 
 
 Selecting which method to use is an important decision and, apart from the skill level of the developer, is important to know that only _Native programs_ can be run inside the robot, and thus make the robot autonomous. Both _block programs_ using ScratchX and _ROS programs_ are run in a remote computer that remotely commands the robot.
 

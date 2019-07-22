@@ -41,6 +41,6 @@ In order to work properly, the camera must be calibrated, because the sensors an
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-preview.png" width="300" alt="Green Preview">
 </p>
 
-7.  When the preview shows a clear shape corresponding to the goal object, we'll carry out the same process to calibrate the rest of the colours (steps from 4 to 7).
+7. When the preview shows a clear shape corresponding to the goal object, we'll carry out the same process to calibrate the rest of the colours (steps from 4 to 7).
 
 8. Finally, tap on the "SAVE" button to save the calibration. This action saves the data and finishes the calibration session.
