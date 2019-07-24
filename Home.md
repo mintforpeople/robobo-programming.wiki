@@ -21,9 +21,9 @@ The Robobo robot can be programmed in three different ways, depending on the bac
 
 * **_[ROS 1 programming](https://github.com/mintforpeople/robobo-programming/wiki/ROS):_** Robobo is compatible with ROS (Robot Operating System), so that it can be programmed as a remote ros node. This is the recommended way for university studends and researchers in robotics.
 
-<!--
+
 * **_[ROS 2 programming](https://github.com/mintforpeople/robobo-programming/wiki/ROS2):_** : Robobo is compatible with ROS 2, the new version of ROS (Robot Operating System) that is under development. This is the recommended way for university students and researchers in robotics interested in migrating from ROS to ROS2.
--->
+
 
 * **_[Java for Android  programming](https://github.com/mintforpeople/robobo-programming/wiki/Java-Android):_** Robobo can be programmed using the Java language and the Robobo Framework, a library that provides access to the robot functionalities. This is the recommended way for advanced developers that want a more precise control of the robot or want to write more complex behaviours that are dificult to write using blocks. 
 
