@@ -1,4 +1,4 @@
-# Gazebo usage example in Pyhton
+# Gazebo usage example in Python
 
 We have included at https://github.com/mintforpeople/robobo-gazebo-simulator/tree/master/scripts,  a simple example program of the Robobo basic usage, written in Python. The file name is “robobo_validation.py”, and in it, the robot must move inside a squared arena without colliding with the walls for a predefined period. To do it, Robobo uses the infrared sensors and motors of the base (wheels, pan and tilt).
 
@@ -55,7 +55,7 @@ The real robot should be placed in an arena similar to the one shown in Gazebo:
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/gazebo-3.png" width=400" 
 </p>
 
-The threshold values used in the infrared sensors of the program, may need to be adjusted in the real operation to obtain a result equivalent to that of the simulated case.
+The threshold values used in the infrared sensors of the program may need to be adjusted in the real operation to obtain a result equivalent to that of the simulated case.
 
 ***
 <!-- 
