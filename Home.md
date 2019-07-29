@@ -27,7 +27,7 @@ The Robobo robot can be programmed in three different ways, depending on the bac
 
 * **_[Java for Android programming](https://github.com/mintforpeople/robobo-programming/wiki/Java-Android):_** Robobo can be programmed using the Java language and the Robobo Framework, a library that provides access to the robot functionalities. This is the recommended way for advanced developers that want more precise control of the robot or want to write more complex behaviours that are difficult to write using blocks. 
 
-* **_[Gazebo simulator for Robobo](https://github.com/mintforpeople/robobo-programming/wiki/Gazebo):_** The Gazebo Simulator for Robobo can be programmed from ROS using Python. In this section, you will find an example of how to program in Python the simulator and the Robobo robot.
+* **_[Gazebo simulator for Robobo](https://github.com/mintforpeople/robobo-programming/wiki/Gazebo):_** The Gazebo Simulator for Robobo can be programmed from ROS. In this section, you will find an example of how to program the simulator and the Robobo robot using ROS and Python.
 
 
 Selecting which method to use is an important decision and, apart from the skill level of the developer, is important to know that only _Native programs_ can be run inside the robot, and thus make the robot autonomous. Both _block programs_ using ScratchX and _ROS programs_ are run in a remote computer that remotely commands the robot.
