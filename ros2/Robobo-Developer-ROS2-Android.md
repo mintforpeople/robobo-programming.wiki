@@ -12,11 +12,6 @@ https://play.google.com/store/apps/details?id=com.mintforpeople.robobo.app.ros2.
 
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros2-android-app.png">
 
-<!--
-<span style="color:red; font-weight:bold;"> 
-  AQUÍ LINK A APP EN GOOGLE PLAY
-</span>
--->
 
 ## Execution
 
