@@ -2,7 +2,7 @@
 
 The application Robobo Developer ROS2 for Android and iOS devices contains an implementation of the Robobo remote control system that converts the Robobo into a ROS 2 compatible robot.
 
-To achieve this, the Robobo Developer ROS2 application, will create the following ROS 2 elements:
+To achieve this, the Robobo Developer ROS2 application will create the following ROS 2 elements:
 
 * A set of topics where Robobo publishes notifications of changes in the values of its sensors and other functionalities. More information at [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors-ROS2).
 * A set of services that allow any ROS 2 node to command/actuate the robot. More information at [Documentaton of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services-ROS2).
@@ -12,7 +12,7 @@ This topics and services use a combination of custom and standard ROS message ty
 
 ## Installation of 'robobo_msgs' the Robobo message package for ROS 2
 
-Clone or download the repository [robobo-ros2-msgs](https://github.com/mintforpeople/robobo-ros2-msgs). The repository contains a file with the robobo-ros2-msgs.zip and uncompress it. Them, with a ROS workspace already in place, follow these steps:
+Clone or download the repository [robobo-ros2-msgs](https://github.com/mintforpeople/robobo-ros2-msgs). The repository contains a file with the robobo-ros2-msgs.zip, uncompress it. Then, with a ROS workspace already in place, follow these steps:
 
 1.	Copy the 'robobo_msgs' directory, which contains the Robobo messages and services, into your ROS 2 workspace.
 2.	Compile the package using ‘colcon build --symlink-install --packages-select robobo_msgs’
