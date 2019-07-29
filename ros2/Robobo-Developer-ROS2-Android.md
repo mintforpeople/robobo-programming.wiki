@@ -8,6 +8,10 @@ This application implements a proxy over the Robobo framework that makes it comp
 
 Installation of the Robobo Developer ROS2 application for Android must be done directly from the Google Play store on any Android 5.1 or higher compatible device:
 
+https://play.google.com/store/apps/details?id=com.mintforpeople.robobo.app.ros2.robobodeveloper
+
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros2-android-app.png">
+
 <!--
 <span style="color:red; font-weight:bold;"> 
   AQUÍ LINK A APP EN GOOGLE PLAY
