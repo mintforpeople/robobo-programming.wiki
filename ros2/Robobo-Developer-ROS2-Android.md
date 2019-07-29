@@ -27,12 +27,7 @@ To run the application select the Robobo robotic base and press the START button
 
 The developer must notice that ROS 2 platform does not longer use the concept of ROS MASTER, thus there is no need to set the environment variable ROS_MASTER_URI.
 
-
-<<<<<<< HEAD
-This ROS 2 version of the Robobo Developer application also includes a new user interface, different from the ROS 1 version. This new user interface allows de ROS 2 developer to see some useful monitoring data in real time (e.g. what the Robobo see in the camera, values of the accelerometer). 
-=======
 This ROS 2 version of the Robobo Developer application also includes a new user interface, different from the ROS 1 version. This new user interface allows de ROS 2 developer to see some useful monitoring data in real-time (e.g. what the Robobo see in the camera, values of the accelerometer sensors). 
->>>>>>> 07f7d385b90515836d994180acd25f1356aebcc7
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros2-android-app-2.png" width="275" alt="Robobo Developer ROS 2 Android Application screenshot">
