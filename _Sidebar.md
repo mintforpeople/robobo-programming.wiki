@@ -25,3 +25,5 @@
   * [Sensing library](https://github.com/mintforpeople/robobo-programming/wiki/sensing-library)
   * [Emotion library](https://github.com/mintforpeople/robobo-programming/wiki/emotion-library)
   * [Sensing library](https://github.com/mintforpeople/robobo-programming/wiki/sensing-library)
+* [Gazebo simulator](https://github.com/mintforpeople/robobo-programming/wiki/Gazebo) 
+
