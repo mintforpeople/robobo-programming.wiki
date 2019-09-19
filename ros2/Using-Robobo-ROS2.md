@@ -26,7 +26,7 @@ After following these steps, you will have installed the required message types,
 In order to test the /talk service you can use the command:
 
 ```
-ros2 service call /talk robobo_msgs/Talk “{text: {data: ‘hello’}}”
+ros2 service call /talk robobo_msgs/Talk '{text: {data: "hello"}}'
 ```
 
 In order to test the /move_wheels service you can use the command:
