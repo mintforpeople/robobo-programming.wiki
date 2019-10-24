@@ -22,13 +22,13 @@ Robobo has 15 sensor topics:
 
 The complete list of topics can be easily viewed using the *"rostopic list"* command.
 
-The *"rostopic"* command is also a powerfull tool to explore the topics and their message types before start programming. For example,  *"rostopic echo topic"* will show all the data received by a topic.
+The *"rostopic"* command is also a powerful tool to explore the topics and their message types before start programming. For example,  *"rostopic echo topic"* will show all the data received by a topic.
 
 ![Example of data received from the /robot/tap topic](https://github.com/mintforpeople/robobo-programming/wiki/ros/images/example-topic-tap.png)
 
 ## **/robot/pan** ##
 
-  Notifies changes in the Robobo base smarpthone horizontal axis.
+  Notifies changes in the Robobo base smartphone horizontal axis.
 
 ***Message***:
    
@@ -43,7 +43,7 @@ A message of type 'std_msgs/Int16' where the 'data' represents the angle of the 
 
 ## **/robot/tilt** ##
 
-  Notifies changes in the Robobo base smarpthone vertical axis.
+  Notifies changes in the Robobo base smartphone vertical axis.
 
 ***Message***:
    
@@ -57,7 +57,7 @@ A message of the 'std_msgs/Int16' where the 'data' represents the angle of the t
   
 ## **/robot/wheels** ##
 
-Notifies changes in the Robobo base wheels spped and/or positions.
+Notifies changes in the Robobo base wheels speed and/or positions.
 
 ***Message***:
 
@@ -76,13 +76,13 @@ A message of type 'robobo_msgs/Wheels' with the next fields:
 
 ## **/robot/leds** ##
 
-Notifies changes in the color of the leds located in the Robobo base.
+Notifies changes in the color of the LEDs located in the Robobo base.
 
 ***Message***:
 
 A message of type 'robobo_msgs/Led' with the next fields:
 
-* *id*: A string that identifies the led. Posible values: Front-C, Front-R, Front-L, Front-RR, Front-LL, Back-C, Back-R, Back-L.
+* *id*: A string that identifies the led. Possible values: Front-C, Front-R, Front-L, Front-RR, Front-LL, Back-C, Back-R, Back-L.
 * *r*: Float between 0.0 - 1.0 that represents the red value of the led.
 * *g*: Float between 0.0 - 1.0 that represents the gree value of the led.
 * *b*: Float between 0.0 - 1.0 that represents the blue value of the led.
@@ -116,7 +116,7 @@ The base has eight IR sensors, five in the front and three in the back.
 
 **Message**
 
-A message of type 'robobo_msgs/IRs' where each field represenst one particular LED of the base. 
+A message of type 'robobo_msgs/IRs' where each field represents one particular LED of the base. 
 
 Each field has the type 'sensor_msgs/Range' where only the next two fields are used:
 
@@ -130,7 +130,7 @@ Each message notifies the current value of all the IR sensors in the base:
 * *Back-R*: Sensor at the right of the center in the back of the base.
 * *Front-C*: Sensor at the center in the front of the base.
 * *Front-L*: Sensor at the left in the front of the base.
-* *Front-LL*: Sensor at left of the left sensor in the front of the base.
+* *Front-LL*: Sensor at the left of the left sensor in the front of the base.
 * *Front-R*: Sensor at the right of the center in the front of the base.
 * *Front-RR*: Sensor at right of the right sensor in the front of the base.
 
@@ -175,7 +175,7 @@ Notifies changes in the robot (smartphone) gyroscope sensor.
 
 ***Message***
 
-A message of type 'geometry_msgs/Quaternion' that represents the orientation of the smarpthone in free space.
+A message of type 'geometry_msgs/Quaternion' that represents the orientation of the smartphone in free space.
 
 
 ***Example***
@@ -219,7 +219,7 @@ A message of type 'robobo_msgs/Tap' that has two fields:
 
 ## **/robot/fling** ##
 
-Notifies the detection of a drag gesture on the smarpthone touchscreen.
+Notifies the detection of a drag gesture on the smartphone touchscreen.
 
 ***Message***
 
@@ -243,7 +243,7 @@ Notifies a change in the emotion (face) displayed by the robot.
 
 A message of type 'std_msgs/String' where the 'data' represents the emotion as a string. 
 
-Posible values are: happy, laughing, sad, angry, surprised, normal.
+Possible values are: happy, laughing, sad, angry, surprised, normal.
 
 ***Example***
 
@@ -253,7 +253,7 @@ Posible values are: happy, laughing, sad, angry, surprised, normal.
 
 ## **/robot/camera/image/compressed** ##
 
-Camera images are published in */robot/camera/image/compressed* using the  *compressed_image_transport* method. Users can employ these images for processing or to view them in applications such as *rqt_image_view* or *rviz*.
+Camera images are published in */robot/camera/image/compressed* using the  *compressed_image_transport* method. Users can employ these images to process or view them in applications such as *rqt_image_view* or *rviz*.
 
 ![Captura de pantalla de 2017-10-26 12-48-11.png](https://github.com/mintforpeople/robobo-programming/wiki/images/831499304-Captura%20de%20pantalla%20de%202017-10-26%2012-48-11.png)
 
@@ -265,6 +265,6 @@ Camera images are published in */robot/camera/image/compressed* using the  *comp
 
 These two topics, */robot/unlock/move* and */robot/unlock/talk* are used in combination with */robot/moveWheels*, */robot/movePanTilt* and */robot/talk* services, thus they can't be considered sensor topics. 
 
-These topics are used to notify the end of execution of services whose actions may take some time (from milliseconds to even minutes) to complete, like a long movement of the wheels, a long movement of the pan at low speed, or saying a very long "sentence" of text using TTS. In those cases we can associate an unique 'unlockId' to the service call and, when the action finishes, Robobot will notify us by publishing the 'unlockId' in of these topics, depending on the service.
+These topics are used to notify the end of execution of services whose actions may take some time (from milliseconds to even minutes) to complete, like a long movement of the wheels, a long movement of the pan at low speed, or saying a very long "sentence" of text using TTS. In those cases we can associate a unique 'unlockId' to the service call and, when the action finishes, Robobot will notify us by publishing the 'unlockId' in of these topics, depending on the service.
 
 Look for the detailed documentation of each service for more information.
