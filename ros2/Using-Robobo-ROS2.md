@@ -7,7 +7,7 @@ To achieve this, the Robobo Developer ROS2 application will create the following
 * A set of topics where Robobo publishes notifications of changes in the values of its sensors and other functionalities. More information at [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors-ROS2).
 * A set of services that allow any ROS 2 node to command/actuate the robot. More information at [Documentaton of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services-ROS2).
 
-This topics and services use a combination of custom and standard ROS message types, thus in order for other ROS 2 nodes to use Robobo, it is required for them to know and use Robobo's own messages and services package.
+These topics and services use a combination of custom and standard ROS message types, thus in order for other ROS 2 nodes to use Robobo, it is required for them to know and use Robobo's own messages and services package.
 
 
 ## Installation of 'robobo_msgs' the Robobo message package for ROS 2
@@ -37,7 +37,7 @@ ros2 service call /move_wheels robobo_msgs/MoveWheels "{lspeed: {data: 10}, rspe
 
 ***
 <!-- 
-    ROSIN acknowledgement from the ROSIN press kit
+    ROSIN acknowledgment from the ROSIN press kit
     @ https://github.com/rosin-project/press_kit
 -->
 
