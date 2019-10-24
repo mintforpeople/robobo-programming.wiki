@@ -1,13 +1,13 @@
 # Robobo Sensor Topics
 
-The Robobo robot publishes all its sensors as ROS 2 topics. This allows a ROS 2 client program to be suscribed just to the sensors it is interested in.
+The Robobo robot publishes all its sensors as ROS 2 topics. This allows a ROS 2 client program to be subscribed just to the sensors it is interested in.
 
 Robobo has the following topics:
 
 * **/accel**: Linear acceleration sensor.
 * **/ambientlight**: Ambient light sensor.
 * **/battery/base**: Battery level of the Robobo base.
-* **/battery/phone**: Battery level of the smarpthone.
+* **/battery/phone**: Battery level of the smartphone.
 * **/camera/camera_info**: Meta information about the robot camera.
 * **/camera/image/compressed**: Stream of images from the robot camera compressed with *compressed_image_transport*. 
 * **/emotion**: Notifies changes in the emotion (face) of the robot.
@@ -39,7 +39,7 @@ A message of type 'std_msgs/Int16' where the 'data' represents the angle of the 
 
 ## **/tilt** ##
 
-  Notifies changes in the Robobo base smarpthone vertical axis.
+  Notifies changes in the Robobo base smartphone vertical axis.
 
 ***Message***:
    
@@ -49,13 +49,13 @@ A message of the 'std_msgs/Int16' where the 'data' represents the angle of the t
   
 ## **/wheels** ##
 
-Notifies changes in the Robobo base wheels spped and/or positions.
+Notifies changes in the Robobo base wheels speed and/or positions.
 
 ***Message***:
 
 A message of type 'robobo_msgs/Wheels' with the next fields:
 * *wheelPosR*: Current right wheel encoder position. The value is increased linearly when the robot moves forwards, and decreases, even to negative numbers, when the robot moves backwards.
-* *wheelPosL*: Current left wheel encoder position. The value is increased linearly when the robot moves forwards, and decreases, even to negative numbers, when the robot moves backwards.
+* *wheelPosL*: Current left wheel encoder position. The value is increased linearly when the robot moves forward, and decreases, even to negative numbers, when the robot moves backwards.
 * *wheelSpeedR*: Current right wheel speed in the range 0..100.
 * *wheelSpeedL*: Current left wheel speed in the range 0..100.
 
@@ -63,13 +63,13 @@ A message of type 'robobo_msgs/Wheels' with the next fields:
 
 ## **/leds** ##
 
-Notifies changes in the color of the leds located in the Robobo base.
+Notifies changes in the color of the LEDs located in the Robobo base.
 
 ***Message***:
 
 A message of type 'robobo_msgs/Led' with the next fields:
 
-* *id*: A string that identifies the led. Posible values: Front-C, Front-R, Front-L, Front-RR, Front-LL, Back-C, Back-R, Back-L.
+* *id*: A string that identifies the led. Possible values: Front-C, Front-R, Front-L, Front-RR, Front-LL, Back-C, Back-R, Back-L.
 * *r*: Float between 0.0 - 1.0 that represents the red value of the led.
 * *g*: Float between 0.0 - 1.0 that represents the gree value of the led.
 * *b*: Float between 0.0 - 1.0 that represents the blue value of the led.
@@ -93,7 +93,7 @@ The base has eight IR sensors, five in the front and three in the back.
 
 **Message**
 
-A message of type 'robobo_msgs/IRs' where each field represenst one particular LED of the base. 
+A message of type 'robobo_msgs/IRs' where each field represents one particular LED of the base. 
 
 Each field has the type 'sensor_msgs/Range' where only the next two fields are used:
 
@@ -107,7 +107,7 @@ Each message notifies the current value of all the IR sensors in the base:
 * *Back-R*: Sensor at the right of the center in the back of the base.
 * *Front-C*: Sensor at the center in the front of the base.
 * *Front-L*: Sensor at the left in the front of the base.
-* *Front-LL*: Sensor at left of the left sensor in the front of the base.
+* *Front-LL*: Sensor at the left of the left sensor in the front of the base.
 * *Front-R*: Sensor at the right of the center in the front of the base.
 * *Front-RR*: Sensor at right of the right sensor in the front of the base.
 
@@ -139,7 +139,7 @@ Notifies changes in the robot (smartphone) gyroscope sensor.
 
 ***Message***
 
-A message of type 'geometry_msgs/Quaternion' that represents the orientation of the smarpthone in free space.
+A message of type 'geometry_msgs/Quaternion' that represents the orientation of the smartphone in free space.
 
 ----
 
@@ -169,7 +169,7 @@ A message of type 'robobo_msgs/Tap' that has two fields:
 
 ## **/fling** ##
 
-Notifies the detection of a drag gesture on the smarpthone touchscreen.
+Notifies the detection of a drag gesture on the smartphone touchscreen.
 
 ***Message***
 
@@ -189,13 +189,13 @@ Notifies a change in the emotion (face) displayed by the robot.
 
 A message of type 'std_msgs/String' where the 'data' represents the emotion as a string. 
 
-Posible values are: happy, laughing, sad, angry, surprised, normal.
+Possible values are: happy, laughing, sad, angry, surprised, normal.
 
 ----
 
 ## **/camera/image/compressed** ##
 
-Camera images are published in */robot/camera/image/compressed* using the  *compressed_image_transport* method. Users can employ these images for processing or to view them in applications such as *rqt_image_view* or *rviz*.
+Camera images are published in */robot/camera/image/compressed* using the  *compressed_image_transport* method. Users can employ these images to process or view them in applications such as *rqt_image_view* or *rviz*.
 
 ---
 
@@ -213,7 +213,7 @@ A message of type ‘std_msgs/Int16’ where the data represents the 'unlockId'.
 
 ***
 <!-- 
-    ROSIN acknowledgement from the ROSIN press kit
+    ROSIN acknowledgment from the ROSIN press kit
     @ https://github.com/rosin-project/press_kit
 -->
 
