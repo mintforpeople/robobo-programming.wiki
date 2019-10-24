@@ -37,7 +37,7 @@ When the requested movement command finishes moving, a notification is published
 
 ## **/reset_wheels** ##
 
-Service of type 'robobo_msgs/ResetWheels' to reset the wheels encoders positions to 0. After calling this service both encoders (topic /wheels) will start again in position 0.
+Service of type 'robobo_msgs/ResetWheels' to reset the wheel encoder positions to 0. After calling this service both encoders (topic /wheels) will start again in position 0.
 
 ***Arguments***
 
@@ -125,7 +125,7 @@ Service of type 'robobo_msgs/SetLed' that commands the robot to change the color
 
 Service of type 'robobo_msgs/SetSensorFrequency' that commands the robot to change the frequency of notification of all the sensors of the robot. 
 
-Sensor notifications are only sent when there are changes, this service modifies the thresholds used to filter notifications in order to reduce network bandwidth. A higher notification frequency reduces the filter thresholds and completely eliminates them at MAX value. Furthermore, in some sensors, high frequencies also modify the maximum number of messages per seconds of a particular sensor. Again, MAX runs the sensors at full speed.
+Sensor notifications are only sent when there are changes, this service modifies the thresholds used to filter notifications in order to reduce network bandwidth. A higher notification frequency reduces the filter thresholds and completely eliminates them at MAX value. Furthermore, in some sensors, high frequencies also modify the maximum number of messages per second of a particular sensor. Again, MAX runs the sensors at full speed.
 
 ***Arguments***
 
@@ -133,7 +133,7 @@ Sensor notifications are only sent when there are changes, this service modifies
 
 ***
 <!-- 
-    ROSIN acknowledgement from the ROSIN press kit
+    ROSIN acknowledgment from the ROSIN press kit
     @ https://github.com/rosin-project/press_kit
 -->
 
