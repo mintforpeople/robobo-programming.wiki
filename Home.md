@@ -5,7 +5,7 @@ This wiki provides a central point of reference for developers using the [Robobo
 
 ## The Robobo Educational Robot
 
-Robobo is a research and educational robot composed of a robotic platform, the Robobo base, and an Android smartphone. The base is the legs and arms of the robot, providing mobility as well as some sensing capabilities, while the smartphone is the brain of the robot, providing raw processing power and high level sensing/actuation capabilities.
+Robobo is a research and educational robot composed of a robotic platform, the Robobo base, and an Android smartphone. The base is the legs and arms of the robot, providing mobility as well as some sensing capabilities, while the smartphone is the brain of the robot, providing raw processing power and high-level sensing/actuation capabilities.
 
 ![The ROBOBO mobile robot](https://github.com/mintforpeople/robobo-programming/wiki/images/robobo.png)
 
@@ -13,13 +13,13 @@ Robobo is a research and educational robot composed of a robotic platform, the R
 
 The Robobo robot can be programmed in three different ways, depending on the background and interests of the developer:
 
-* **_[Block programming](https://github.com/mintforpeople/robobo-programming/wiki/Blocks):_** Block programming is the recommended way for for rookie developers. A ScratchX extension allows developers to create programs that control the behaviour of the robot using blocks inside ScratchX.org. 
+* **_[Block programming](https://github.com/mintforpeople/robobo-programming/wiki/Blocks):_** Block programming is the recommended way for rookie developers. A ScratchX extension allows developers to create programs that control the behaviour of the robot using blocks inside ScratchX.org. 
 
-* **_[Javascript programming](https://github.com/mintforpeople/robobo-programming/wiki/javascript-doc):_** Javascript programming is the recommended step up from Scratch. Robobo.js provides a very easy transition from Scratch to text-based programming, it shares almost the same functionality as Scratch but exposed as Javascript functions. You can write remote programs that can be easily executed on a PC within an IDE (like Visual Studio Code), command the robot remotely and debug the code on the PC. In the near future it will also be possible to load Javascript programs directly in the robot and run then autonomously without a PC.
+* **_[Javascript programming](https://github.com/mintforpeople/robobo-programming/wiki/javascript-doc):_** Javascript programming is the recommended step up from Scratch. Robobo.js provides a very easy transition from Scratch to text-based programming, it shares almost the same functionality as Scratch but exposed as Javascript functions. You can write remote programs that can be easily executed on a PC within an IDE (like Visual Studio Code), command the robot remotely and debug the code on the PC. In the near future, it will also be possible to load Javascript programs directly in the robot and run then autonomously without a PC.
 
 * **_[Python programming](https://github.com/mintforpeople/robobo-programming/wiki/python-doc):_** Robobo.py also provides a very easy transition from Scratch to text-based programming, it shares almost the same functionality as Scratch but exposed as Javascript functions. You can write remote programs that can be easily executed on a PC within an IDE (like Visual Studio Code), command the robot remotely and debug the code on the PC.
 
-* **_[ROS 1 programming](https://github.com/mintforpeople/robobo-programming/wiki/ROS):_** Robobo is compatible with ROS (Robot Operating System), so that it can be programmed as a remote ros node. This is the recommended way for university studends and researchers in robotics.
+* **_[ROS 1 programming](https://github.com/mintforpeople/robobo-programming/wiki/ROS):_** Robobo is compatible with ROS (Robot Operating System) so that it can be programmed as a remote ROS node. This is the recommended way for university students and researchers in robotics.
 
 
 * **_[ROS 2 programming](https://github.com/mintforpeople/robobo-programming/wiki/ROS2):_** : Robobo is compatible with ROS 2, the new version of ROS (Robot Operating System) that is under development. This is the recommended way for university students and researchers in robotics interested in migrating from ROS to ROS2.
