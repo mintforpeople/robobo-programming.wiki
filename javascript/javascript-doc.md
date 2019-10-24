@@ -6,7 +6,7 @@ In this section, you can find basic documentation to install and start using the
 
 ## Installation
 
-To use this library on your project, clone or download this repositoy and put the robobo.js file and the remote-library in your project folder. Or download our [template project from releases](https://github.com/mintforpeople/robobo.js/releases/tag/project-template-v0.9.2).
+To use this library on your project, clone or download this repository and put the robobo.js file and the remote-library in your project folder. Or download our [template project from releases](https://github.com/mintforpeople/robobo.js/releases/tag/project-template-v0.9.2).
 
 The library runs on the Node.js runtime, and it must be installed before using the library, which also depends on the Websocket library, that must be installed via the node package manager using the command `npm install ws`.
 
@@ -14,7 +14,7 @@ We recommend Visual Studio Code as the developing environment as it has autocomp
 
 ## Basic usage
 
-To use the library within your code you have first to import it using require and then create a instance of the Robobo class:
+To use the library within your code you have first to import it using require and then create an instance of the Robobo class:
 
 ```javascript
     // This loads the library
@@ -31,8 +31,8 @@ After the library is instantiated, we can connect to the robot via the `connect(
     await robobo.connect();
 ```
 
-Note that the word `await` is used before the call to the function, this is becaus the connect function is a asyncronous one, await pauses the execution until the the connection is stablished, then resume the execution of the rest of the lines. `await` is used in more functions and its usage will be explained further in this document. 
-To allow the usage of the await keyword, the code must be inside of an async funtion, so the code we have until this point would be like this:
+Note that the word `await` is used before the call to the function, this is because the connect function is an asynchronous one, await pauses the execution until the connection is established, then resume the execution of the rest of the lines. `await` is used in more functions and its usage will be explained further in this document. 
+To allow the usage of the await keyword, the code must be inside of an async function, so the code we have until this point would be like this:
 
 ``` javascript
 async function main(){
@@ -111,7 +111,7 @@ The functions for controlling the effectors on the robot are the following:
      sayText(text) 
 
     /** Commands the robot say the specified text and waits until the 
-     * robots finishes reading the text*/
+     * robot finishes reading the text*/
     async sayTextBLK(text)
 
     /** Commands the robot to play the specified emotion sound */
@@ -126,8 +126,8 @@ The functions for controlling the effectors on the robot are the following:
 
 The functions that end on BLK are blocking functions, they stop the execution of the program until the action is completed, to work correctly they must be called with `await`.
 
-Next we will see a simple program example:
-In this example the robot will move The pan and tilt at the same time, and move forward, wait until the forward movement is completed, say "Hello world" wait until the speech is completed, and move back.
+Next, we will see a simple program example:
+In this example the robot will move The pan and tilt at the same time and move forward, wait until the forward movement is completed, say "Hello world" wait until the speech is completed, and move back.
 
 ``` javascript
 async function main(){
@@ -211,9 +211,9 @@ The sensor methods are used to retrieve the information from the different senso
     readLastNote()
 ```
 
-All the sensor methods are synchonous and don't need to be called with the `await` keyword.
-If you need to call this functions on a loop you must call either the `robobo.update()` or `robobo.pause()` methods at least once per iteration. 
-The following example shows the values of all sensors in real time:
+All the sensor methods are synchronous and don't need to be called with the `await` keyword.
+If you need to call these functions on a loop you must call either the `robobo.update()` or `robobo.pause()` methods at least once per iteration. 
+The following example shows the values of all sensors in real-time:
 
 ```javascript
 async function main(){
@@ -268,7 +268,7 @@ There are some methods that allow to clear the sensor readings to the default va
 ```
 ### Configuration methods
 
-The configuration methods allow to configure diferent parameters of the robot:
+The configuration methods allow to configure different parameters of the robot:
 
 ``` javascript
     /** Activates the individual tracking of each color. 
@@ -281,7 +281,7 @@ The configuration methods allow to configure diferent parameters of the robot:
 ```
 ### Callback methods
 
-The last type of methods allow the user to set up callback functions that will be called when a especific event is triggered.
+The last type of methods allows the user to set up callback functions that will be called when a specific event is triggered.
 
 ``` javascript
     /** Configures the callback that is called when a new note is detected  */
