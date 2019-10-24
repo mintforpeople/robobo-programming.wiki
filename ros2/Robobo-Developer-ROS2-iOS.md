@@ -20,7 +20,9 @@ The developer must notice that ROS 2 platform does not longer use the concept of
 This ROS 2 version of the Robobo Developer application also includes a new user interface, that allows the ROS 2 developer to see some useful monitoring data in real-time (e.g. what the Robobo see in the camera, values of the accelerometer sensors or the error log). As the iOS version is still under development, this user interface could vary in future versions to standardize Android and iOS versions:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros2-ios-app.jpg" width="275" alt="Robobo Developer ROS 2 iOS Application screenshot">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros2-ios-app-1.jpg" width="200" alt="Robobo Developer ROS 2 iOS Application screenshot">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros2-ios-app-2.jpg" width="200" alt="Robobo Developer ROS 2 iOS Application screenshot">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros2-ios-app-3.jpg" width="200" alt="Robobo Developer ROS 2 iOS Application screenshot">
 </p>
 
 ***
