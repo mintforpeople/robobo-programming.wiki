@@ -14,9 +14,9 @@ Ninve command/actuation services are available:
 * **/robot/setLed**: Changes the color of one led of the Robobo base.
 * **/robot/setSensorFrequency**: Changes the notification frequency of all the sensors (topics) of the Robobo robot.
 
-The complete list of services can be obtained with the *"rosservice list"* command, which is also a powerfull tool to explore and try the different services.
+The complete list of services can be obtained with the *"rosservice list"* command, which is also a powerful tool to explore and try the different services.
 
-It is importat to note that, in general, any new call to one particular service will inmeditelly cancel a previous unfished order. So, for expample, if we call '/robot/moveWheels' when a previous movement command is not finished, Robobo will start executing the new command, thus changing the movement without stopping.
+It is important to note that, in general, any new call to one particular service will immediately cancel a previous unfished order. So, for example, if we call '/robot/moveWheels' when a previous movement command is not finished, Robobo will start executing the new command, thus changing the movement without stopping.
 
 ***
 
@@ -37,7 +37,7 @@ When the requested movement command finishes moving, a notification is published
 
 ## **/robot/resetWheels** ##
 
-Service of type 'robobo_msgs/ResetWheels' to reset the wheels encoders positions to 0. After calling this service both encoders (topic /rovot/wheels) will start again in position 0.
+Service of type 'robobo_msgs/ResetWheels' to reset the wheel encoder positions to 0. After calling this service both encoders (topic /robot/wheels) will start again in position 0.
 
 ***Arguments***
 
@@ -68,7 +68,7 @@ At the end of each movement (pan and tilt) an unlock message with 'unlockId = pa
 
 Service of type 'robobo_msgs/Talk' that commands the robot to say a text using Text-to-Speech (TTS).
 
-Whe the robot finishes 'talking' a message is published in the '/robot/unlock/talk' topic to notify interesed suscribers. This can be used to, for example, enque one talk command after another.
+When the robot finishes 'talking' a message is published in the '/robot/unlock/talk' topic to notify interested subscribers. This can be used to, for example, enqueu one talk command after another.
 
 ***Arguments***
 
@@ -104,7 +104,7 @@ Service of type 'robobo_msgs/SetEmotion' that commands the robot to change the f
 
 ***Arguments***
 
-* *emotion*: String representing the new emotion. Possible values are: happy, laugthing, sad, angry, surprised, normal.
+* *emotion*: String representing the new emotion. Possible values are: happy, laughing, sad, angry, surprised, normal.
 
 ---
 
@@ -125,7 +125,7 @@ Service of type 'robobo_msgs/SetLed' that commands the robot to change the color
 
 Service of type 'robobo_msgs/SetSensorFrequency' that commands the robot to change the frequency of notification of all the sensors of the robot. 
 
-Sensor notifications are only sent when there are changes, this service modifies the thresholds used to filter notifications in order to reduce network bandwidth. A higher notification frequency reduces the filter thresholds, and completely eliminates them at MAX value. Furtermore, in some sensors, high frequencies also modify the maximum number of messages per seconds of a particular sensor. Again, MAX runs the sensors at full speed.
+Sensor notifications are only sent when there are changes, this service modifies the thresholds used to filter notifications in order to reduce network bandwidth. A higher notification frequency reduces the filter thresholds, and completely eliminates them at MAX value. Furthermore, in some sensors, high frequencies also modify the maximum number of messages per second of a particular sensor. Again, MAX runs the sensors at full speed.
 
 ***Arguments***
 
