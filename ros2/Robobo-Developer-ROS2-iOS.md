@@ -27,7 +27,7 @@ This ROS 2 version of the Robobo Developer application also includes a new user 
 
 ***
 <!-- 
-    ROSIN acknowledgement from the ROSIN press kit
+    ROSIN acknowledgment from the ROSIN press kit
     @ https://github.com/rosin-project/press_kit
 -->
 
