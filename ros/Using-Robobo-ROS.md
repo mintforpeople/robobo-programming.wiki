@@ -9,7 +9,7 @@ To achieve this, the Robobo Developer application, after having created its own 
 * A set of topics where Robobo publishes notifications of changes in the values of its sensors and other functionalities. More information at [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors).
 * A set of services that allow any ROS node to command/actuate the robot. More information at [Documentaton of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services).
 
-This topics and services use a combination of custom and standard ROS message types, thus in order for other ROS nodes to use Robobo, it is required for them to know and use Robobo's own messages and services package.
+These topics and services use a combination of custom and standard ROS message types, thus in order for other ROS nodes to use Robobo, it is required for them to know and use Robobo's own messages and services package.
 
 
 ## Installation of 'robobo_msgs' the Robobo message package for ROS
@@ -54,7 +54,7 @@ rospy.spin()
 
 1. We import the IRs message necessary to be able to receive IR notifications from Robobo.
 2. We start the ROS node in which we will receive the status messages.
-3. We define a listener that prints each message received by console.
+3. We define a listener that prints each message received by the console.
 4. We subscribe to the 'irs' Robobo topic.
 
 The execution of this script has the following output (it is only partially shown):
@@ -100,7 +100,7 @@ robobo_emotion_srv(String('happy'))
 
 ## Camera
 
-The application also supports the images publication from the smartphone front camera in a ROS topic. The images are published in the topic */robot/camera/image/compressed* and the  *compressed_image_transport* is the transport method. Users can employ these images for processing or to view them in applications such as *rqt_image_view* or *rviz*.
+The application also supports the image publication from the smartphone front camera in a ROS topic. The images are published in the topic */robot/camera/image/compressed* and the  *compressed_image_transport* is the transport method. Users can employ these images to process or view them in applications such as *rqt_image_view* or *rviz*.
 
 ![Captura de pantalla de 2017-10-26 12-48-11.png](https://github.com/mintforpeople/robobo-programming/wiki/images/831499304-Captura%20de%20pantalla%20de%202017-10-26%2012-48-11.png)
 
