@@ -2,7 +2,7 @@
 
 Robobo provides a set of ROS services in order to command the robot.
 
-Ninve command/actuation services are available:
+Nine command/actuation services are available:
 
 * **/robot/moveWheels**: Moves the wheels of the Robobo base.
 * **/robot/resetWheels**: Resets the encoders of the wheels to 0.
