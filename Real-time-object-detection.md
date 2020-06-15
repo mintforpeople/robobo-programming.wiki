@@ -1,7 +1,6 @@
-# Real-time object detection #
+# Real-time object detection in Python #
 
-MINT has created a vision module to give the Robobo the ability to interpretate his environment with the smartphone’‘s front camera. One of the methods uses in this module is real-time object detection. 
-Object detection uses the frames captured by our smartphone's camera to detect the objects presents in the scene. To use this method it is necessary to first create an instance of the Robobo class and sending the IP of our smartphone and connect it. Then the `readDetectedObject()` method is called and it returns an object. The steps followed are shown below:
+The object detection method uses the frames captured by the smartphone's camera to detect the objects presents in the scene. To use this method, it is necessary to first create an instance of the Robobo class, send the IP of the smartphone and connect it. Then, the `readDetectedObject()` method can be called and it returns an object containing all the information. The steps followed are shown below:
 
 ``` python
 IP = "10.113.36.145"
@@ -15,8 +14,8 @@ The object returned by the method contains 6 values:
 * The confidence level of the detected object (probability of success).
 * The X coordinate of the center of the object in the image.
 * The Y coordinate of the center of the object in the image.
-* The width of the detection rectangle that contain the object.
-* The height of the detection rectangle that contain the object
+* The width of the detection rectangle that contains the object.
+* The height of the detection rectangle that contains the object
 
 Each value can be accessed individually by typing the following:
 
@@ -30,7 +29,7 @@ width = obj.width
 
 ```
 
-The object detection method uses a network called "MobileNet V3", retrained to be used  in an educational robotics environment. This network can recognize the following tags:
+The object detection method is based on the "MobileNet V3" ANN, retrained to adapt it to our educational robotics scope. This ANN can recognize the following tags:
 
 **"Robobo, bowl, laptop, clock, scissors, fork, knife, spoon, cat, dog, remote control, keyboard, book, person, car, traffic light, stop sign, bottle, glass of wine, cup, banana, apple, orange, mouse, cell  phone, vase."**
 
