@@ -1,6 +1,6 @@
 # Real-time object detection #
 
-MINT has created a vision module to give the Robobo the ability to interpretate his  environment with the smartphone’‘s front camera. One of the methods uses in this module is real-time object detection. 
+MINT has created a vision module to give the Robobo the ability to interpretate his environment with the smartphone’‘s front camera. One of the methods uses in this module is real-time object detection. 
 Object detection uses the frames captured by our smartphone's camera to detect the objects presents in the scene. To use this method it is necessary to first create an instance of the Robobo class and sending the IP of our smartphone and connect it. Then the `readDetectedObject()` method is called and it returns an object. The steps followed are shown below:
 
 ``` python
