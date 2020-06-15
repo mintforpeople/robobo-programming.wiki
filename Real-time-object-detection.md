@@ -35,7 +35,7 @@ The object detection method is based on the "MobileNet V3" ANN, retrained to ada
 
 #### Usage example
 
-The following script shows an example that each time an object is detected, the Robobo will say out which is the object an the detection confidence percentage and it will display the same information on the  screen. 
+The following script shows an example where each time an object is detected, the Robobo will say by voice (speech production) the detected object and the detection confidence percentage, and it will display the same information on the  screen. 
 
 ``` python
 def SayDetectObject( ):
@@ -48,6 +48,6 @@ def SayDetectObject( ):
         SayDetectObject( )
 
 ```
-The following image (figure 1), show the script running. The robot has been placed in front of a bottle and the script has been run.
+The following image shows the script output (bottom) when the robot detects a bottle that is placed in front of it as shown in the top part.
 
 
