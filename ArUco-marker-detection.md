@@ -30,9 +30,6 @@ The rotation vector returns the angle on all three axes, between the ArUco and t
 
 Each value can be accessed individually by typing the following:
 
-
-Each value can be accessed individually by typing the following:
-
 ``` python
 id= obj.id
 cor1 = obj.cor1
@@ -42,29 +39,65 @@ cor4 = obj.cor4
 tvec = obj.tvecs
 rvec = obj.rvecs
 
+```
+
+‘cor1’, ’cor2, ‘cor3’ and ‘cor4’ correspond to the four corner coordinates of the ArUco marker in the image. ‘tvecs’ corresponds to the traslation vector, and ‘rvecs’ to the rotation vector. They are two Python dictionaries. To access to the individual terms in the dictionary, we must type the following:
+
+``` python
+x = obj.tvecs[“x”]
+y = obj.tvecs[“y”]
+z = obj.tvecs[“z”]
 
 ```
 
-The object detection method is based on the "MobileNet V3" ANN, retrained to adapt it to our educational robotics scope. This ANN can recognize the following tags:
-
-**"Robobo, bowl, laptop, clock, scissors, fork, knife, spoon, cat, dog, remote control, keyboard, book, person, car, traffic light, stop sign, bottle, glass of wine, cup, banana, apple, orange, mouse, cell  phone, vase."**
 
 #### Usage example
 
-The following script shows an example where each time an object is detected, the Robobo will say by voice (speech production) the detected object and the detection confidence percentage, and it will display the same information on the  screen. 
+The following script shows an example where we call the method `readTag()` and use the four corner coordinates to draw the edge of the marker. With the traslation vector (tvecs), we use the “z” term to show the distance between the ArUco and the Robobo:
 
 ``` python
-def SayDetectObject( ):
-    obj = rob.readDetectedObject( )
-    text = f'{obj.label} detected at {round(obj.confidence*100)} percent'
-    print(text)
-    rob.sayText(text)
+import cv2
+import numpy as np
+import Robobo
+import RoboboVideo
 
-    for i in range(10):
-        SayDetectObject( )
+def drawAruco(id, cor1, cor2, cor3, cor4):
+  
+  try:
+    pts = np.array(((cor1[‘x’], cord1[‘y’], (cor2[‘x’], cord2[‘y’]), (co3[‘x’], cord3[‘y’]),cor4[‘x’],cord4[‘y’])))
+    cv2.polylines(test, [pts], True, (0,255,0), thickness = 2)
+    x, y = int (cord1[‘x’]), int (cord1[‘y’])	
+    cv2.putText(test, str(id), (x, y+20), 1, 1, color = (0,0,255), thickness =1)
+except IndexError:
+    pass
+
+  return test
+
+IP = '192.168.0.17'
+rob = Robobo(IP)
+rob.connect()
+video = RoboboVideo(IP)
+video.connect()
+rob.setLaneColorInversion(False)
+
+while True:
+  
+  frame = video.getImage()
+  #obtain the coefficients to the left and right lane and the reverse transformation matrix
+  obj = rob.readTag()
+  img = drawAruco(obj.id, obj.cor1, obj.cor2, obj.cor3, obj.cor4)
+  value = obj.tvecs[‘z’]/10
+  print(f’Distance: {value}\n’)
+ 
+  cv2.imshow(‘smartphone camera’, img)
+  if cv2.waitKey(1) & oxFF == ord(‘q’):
+    video.disconnect()
+    cv2.destroyAllwindows()
+    break
+
 
 ```
-The following image shows the script output (bottom) when the robot detects a bottle that is placed in front of it as shown in the top part.
+The following image shows the script output (bottom) when the robot detects a Aruco tag that is placed in front of it as shown in the top part.
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/object-detection.jpg" width="500">
