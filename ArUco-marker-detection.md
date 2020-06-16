@@ -104,5 +104,5 @@ while True:
 The following image shows the script output (bottom) when the robot detects a Aruco tag that is placed in front of it as shown in the top part.
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco_script.jpg" width="500">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco_script.jpg" width="600">
 </p>
