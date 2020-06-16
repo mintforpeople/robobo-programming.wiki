@@ -68,7 +68,7 @@ def drawAruco(id, cor1, cor2, cor3, cor4):
     cv2.polylines(test, [pts], True, (0,255,0), thickness = 2)
     x, y = int (cord1[‘x’]), int (cord1[‘y’])	
     cv2.putText(test, str(id), (x, y+20), 1, 1, color = (0,0,255), thickness =1)
-except IndexError:
+  except IndexError:
     pass
 
   return test
