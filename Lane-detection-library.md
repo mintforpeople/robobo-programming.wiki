@@ -99,7 +99,7 @@ while True:
 
 
 ```
-The following image shows the script output (bottom) when the robot detects a the lanes in a curve, as shown in the top part.
+The following image shows the script output (bottom) when the robot detects the lanes in a curve, as shown in the top part.
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/curva.jpg" width="400">
