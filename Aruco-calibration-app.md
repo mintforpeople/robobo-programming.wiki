@@ -15,7 +15,7 @@ The app calibrates the camera from a picture of the ChArUco, and it generates a 
 The App requires to specify the measurements of our ChArUco board (rows, columns, square size and marker size). Afterwards, you must take several photos to the ChArUco by pressing the "CAPTURE" button, and then press the "CALIBRATE" button:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/calibracion_app.jpg" width="600">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/calibracion_app.jpg" width="400">
 </p>
 
 
