@@ -51,5 +51,5 @@ def SayDetectObject( ):
 The following image shows the script output (bottom) when the robot detects a bottle that is placed in front of it as shown in the top part.
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/object-detection.jpg">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/object-detection.jpg" width="500">
 </p>
