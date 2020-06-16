@@ -18,9 +18,9 @@ The returned object contains 3 fields:
 * The second order polynomial coefficients of the right lane. 
 * The reverse transform matrix to the original frame. 
 
-This method first detects all the lines in the scene and applies a filter to discard those that are not horizontal. Then, the method detects straight lanes and curve lanes, and it returns the three coefficients (‘a’, ‘b’ and ‘c’) of a second order polynomial with the form:
+This method first detects all the lines in the scene and applies a filter to discard those that are not horizontal. Then, the method detects straight lanes and curve lanes, and it returns the three coefficients (‘a’, ‘b’ and ‘c’) of a second order polynomial with the form: 
 
-_ y= a x^2+ bx+c_
+_y= a x^2+ bx+c_
 
 The method transform the original frame in a birds’s eye view perspective. The reverse transformation matrix allows us to draw our lanes correctly by adjusting the perspective of the image. Each value can be accessed individually by typing the following:
 
