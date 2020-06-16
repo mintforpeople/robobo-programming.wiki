@@ -99,6 +99,4 @@ while True:
 ```
 The following image shows the script output (bottom) when the robot detects a Aruco tag that is placed in front of it as shown in the top part.
 
-<p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/object-detection.jpg" width="500">
-</p>
+IMAGEN ARUCO_SCRIPT
