@@ -260,6 +260,16 @@ resetTapSensor()
 resetLastNote()
     
 ```
+### Advanced computer vision methods
+
+Some methods perform advanced methods in computer vision:
+
+[Real-time object identification](https://github.com/mintforpeople/robobo-programming/wiki/Real-time-object-detection)
+
+[Lane detection](https://github.com/mintforpeople/robobo-programming/wiki/Lane-detection-library)
+
+[Aruco detection](https://github.com/mintforpeople/robobo-programming/wiki/ArUco-marker-detection)
+
 ### Configuration methods
 
 The configuration methods allow to configure different parameters of the robot:
