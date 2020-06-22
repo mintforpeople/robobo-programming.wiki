@@ -1,9 +1,19 @@
 # Lane detection in Python #
  
-Lane detection uses the frames captured by the smartphone's camera to detect the lane limits present in the scene. It is based on the implementation ...
+Lane detection uses the frames captured by the smartphone's camera to detect the lane limits present in the scene.
+To use this method it is necessary to first create an instance of the Robobo class, send the IP of our smartphone, and connect it. Then, the `readLanePro()` method is called and it returns an object containing all the information. 
+
+``` python
+readLanePro( )
+
+Reads the last detected pro Lane (2nd degree polynomials)
+
+Returns 
+	(LanePro) A LanePro object
 
 
-To use this method it is necessary to first create an instance of the Robobo class, send the IP of our smartphone, and connect it. Then, the `readLanePro()` method is called and it returns an object containing all the information. The steps followed are shown below:
+```
+The steps followed are shown below:
 
 ``` python
 IP = "10.113.36.145"
@@ -99,8 +109,6 @@ while True:
 
 
 ```
-The following image shows the script output (bottom) when the robot detects the lanes in a curve, as shown in the top part.
+The following image shows the script output (bottom) when the robot detects the lanes in a curve, as shown in the top part. We have used the three coefficients (a,b,c) to draw the two lanes in the original image.
 
-<p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/curva.jpg" width="400">
-</p>
+IMAGEN CURVA
