@@ -6,7 +6,18 @@ To work properly, first of all, Robobo users must perform a calibration process,
 
 [Aruco calibration app](https://github.com/mintforpeople/robobo-programming/wiki/Aruco-calibration-app)
 
-ArUco detection uses the frames captured by the smartphone's camera to detect the markers presents in the scene. To use this method it is necessary to first create an instance of the Robobo class, send the IP of our smartphone, and connect it. Then, the `readTag()` method is called and it returns an object containing all the information. The steps followed are shown below:
+ArUco detection uses the frames captured by the smartphone's camera to detect the markers presents in the scene. To use this method it is necessary to first create an instance of the Robobo class, send the IP of our smartphone, and connect it. Then, the `readTag()` method is called and it returns an object containing all the information.
+``` python
+readTag( )
+
+Returns the last ArUco Tag detected by the robot.
+
+Returns
+	A Tag object
+
+Return type Tag
+```
+The steps followed are shown below:
 
 ``` python
 IP = "10.113.36.145"
@@ -17,20 +28,21 @@ obj = rob.readTag( )
 ```
 The object returned by the method contains 7 values:
 * The ArUco ID.
-* (x,y) coordinates of the first corner.
-* (x,y) coordinates of the second corner.
-* (x,y) coordinates of the third corner.
-* (x,y) coordinates of the fourth corner.
+* (x,y) coordinates of the four corners.
 * Translation vector.
 * Rotation vector.
 
 The ID identifies the ArUco marker according to a binary drawing. 
 
-The (x,y) coordinates of the four corners identify the position of the marker in the image. 
+The (x,y) coordinates of the four corners identify the position of the marker in the image, as shown in the following image:
+
+IMAGEN ARUCO1
 
 The translation vector gives us the distance between the ArUco and our robot. It has three terms (x, y, z). The first term provides the distance on the "x" axis between the ArUco and the Robobo. The second one returns the distance on the "y" axis, and the third one on the "z" axis. 
 
-The rotation vector returns the angle on all three axes, between the ArUco and the Robobo. It also has three components (x, y, z). The first component returns the angle of rotation of the ArUco on the "x" axis, relative to our robot. The second, its rotation around the “y” axis, and the third, around the “z” axis. This method detects the ArUco in the scene if the four corners are inside the image. 
+The rotation vector returns the angle on all three axes, between the ArUco and the Robobo. It also has three components (x, y, z). The first component returns the angle of rotation of the ArUco on the "x" axis, relative to our robot. The second, its rotation around the “y” axis, and the third, around the “z” axis. This method detects the ArUco in the scene if the four corners are inside the image.
+
+IMAGEN ARUCO2
 
 Each value can be accessed individually by typing the following:
 
