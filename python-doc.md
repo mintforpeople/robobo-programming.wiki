@@ -264,7 +264,7 @@ resetLastNote()
 
 Some methods perform advanced methods in computer vision:
 
-[Real-time object identification](https://github.com/mintforpeople/robobo-programming/wiki/Real-time-object-detection)
+[Real-time object identification](https://github.com/mintforpeople/robobo-programming/wiki/Real-time-object-identification)
 
 [Lane detection](https://github.com/mintforpeople/robobo-programming/wiki/Lane-detection-library)
 
