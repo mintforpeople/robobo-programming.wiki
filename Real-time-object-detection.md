@@ -2,6 +2,7 @@
 
 The object detection method uses the frames captured by the smartphone's camera to detect the objects presents in the scene. To use this method, it is necessary to first create an instance of the Robobo class, send the IP of the smartphone and connect it. Then, the `readDetectedObject()` method can be called and it returns an object containing all the information. 
 
+``` python
 readDetectedObject( )
 
 Returns the last object detected by the robot.
@@ -12,9 +13,16 @@ Returns
 Return type
 	DetectedObject
 
+```
+The object detection method is based on the "MobileNet V3" ANN, retrained to adapt it to our educational robotics scope. This ANN can recognize the following tags:
 
+**"Robobo, bowl, laptop, clock, scissors, fork, knife, spoon, cat, dog, remote control, keyboard, book, person, car, traffic light, stop sign, bottle, glass of wine, cup, banana, apple, orange, mouse, cell  phone, vase."**
 
-The steps followed are shown below:
+You can download the model in the next link: [MobileNet V3](https://github.com/mintforpeople/robobo-hri-vision/tree/module_tensorflow/app/src/main/assets)
+
+To use it, you must put the “detect.tflite” and the “labelmap.txt” archives in a smartphone’s folder called  “properties”, at the root path.
+
+The steps that must be followed to use the method are shown below:
 
 ``` python
 IP = "10.113.36.145"
@@ -31,6 +39,10 @@ The object returned by the method contains 6 values:
 * The width of the detection rectangle that contains the object.
 * The height of the detection rectangle that contains the object
 
+The width, the height and the (X,Y) values are used to locate the object in the image and draw the bounding box, as displayed in the following image:
+
+IMAGEN PERROS
+
 Each value can be accessed individually by typing the following:
 
 ``` python
@@ -43,9 +55,6 @@ width = obj.width
 
 ```
 
-The object detection method is based on the "MobileNet V3" ANN, retrained to adapt it to our educational robotics scope. This ANN can recognize the following tags:
-
-**"Robobo, bowl, laptop, clock, scissors, fork, knife, spoon, cat, dog, remote control, keyboard, book, person, car, traffic light, stop sign, bottle, glass of wine, cup, banana, apple, orange, mouse, cell  phone, vase."**
 
 #### Usage example
 
@@ -62,7 +71,7 @@ def SayDetectObject( ):
         SayDetectObject( )
 
 ```
-The following image shows the script output (bottom) when the robot detects a bottle that is placed in front of it as shown in the top part.
+The following image shows the script output (bottom) when the robot detects a bottle that is placed in front of it as shown in the top part. The detection box has been drawn with the values returned by the method (X, Y, height and width):
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/object-detection.jpg" width="500">
