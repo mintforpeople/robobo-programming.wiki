@@ -1,6 +1,20 @@
 # Real-time object detection in Python #
 
-The object detection method uses the frames captured by the smartphone's camera to detect the objects presents in the scene. To use this method, it is necessary to first create an instance of the Robobo class, send the IP of the smartphone and connect it. Then, the `readDetectedObject()` method can be called and it returns an object containing all the information. The steps followed are shown below:
+The object detection method uses the frames captured by the smartphone's camera to detect the objects presents in the scene. To use this method, it is necessary to first create an instance of the Robobo class, send the IP of the smartphone and connect it. Then, the `readDetectedObject()` method can be called and it returns an object containing all the information. 
+
+readDetectedObject( )
+
+Returns the last object detected by the robot.
+
+Returns
+	A DetectedObject object
+
+Return type
+	DetectedObject
+
+
+
+The steps followed are shown below:
 
 ``` python
 IP = "10.113.36.145"
