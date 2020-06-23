@@ -37,7 +37,7 @@ The ID identifies the ArUco marker according to a binary drawing.
 The (x,y) coordinates of the four corners identify the position of the marker in the image, as shown in the following image:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco1.jpg">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco1.jpg" width="500">
 </p>
 
 The translation vector gives us the distance between the ArUco and our robot. It has three terms (x, y, z). The first term provides the distance on the "x" axis between the ArUco and the Robobo. The second one returns the distance on the "y" axis, and the third one on the "z" axis. 
