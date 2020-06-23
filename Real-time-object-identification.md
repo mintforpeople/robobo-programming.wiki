@@ -42,7 +42,7 @@ The object returned by the method contains 6 values:
 The width, the height and the (X,Y) values are used to locate the object in the image and draw the bounding box, as displayed in the following image:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/imagen_perros.jpg" width="700">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/imagen_perros.jpg" width="800">
 </p>
 
 Each value can be accessed individually by typing the following:
