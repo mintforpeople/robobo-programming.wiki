@@ -23,4 +23,4 @@ The following sections provide all the detailed information required to use ROS 
 
 * [Documentation of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services)
 
-* [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors)
+* [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Topics)
