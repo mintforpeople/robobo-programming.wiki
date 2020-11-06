@@ -9,7 +9,7 @@
   * [The Robobo Developer ROS 1 Android app](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Developer)
   * [Using Robobo with ROS 1](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS)
   * [Documentation of Robobo ROS 1 Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services)
-  * [Documentation of Robobo ROS 1 Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors)
+  * [Documentation of Robobo ROS 1 Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Topics)
 * [ROS 2 programming](https://github.com/mintforpeople/robobo-programming/wiki/ROS2)
     * [The Robobo Developer ROS 2 Android app](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Developer-ROS2-Android)
     * [The Robobo Developer ROS 2 iOS app](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Developer-ROS2-iOS)
