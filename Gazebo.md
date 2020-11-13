@@ -1,6 +1,6 @@
 # Gazebo usage example in Python
 
-We have included at https://github.com/mintforpeople/robobo-gazebo-simulator/tree/master/scripts,  a simple example program of the Robobo basic usage, written in Python. The file name is “robobo_validation.py”, and in it, the robot must move inside a squared arena without colliding with the walls for a predefined period. To do it, Robobo uses the infrared sensors and motors of the base (wheels, pan and tilt).
+We have included at https://github.com/mintforpeople/robobo-gazebo-simulator,  a simple example program of the Robobo basic usage, written in Python. The file name is “robobo_validation.py”, and in it, the robot must move inside a squared arena without colliding with the walls for a predefined period. To do it, Robobo uses the infrared sensors and motors of the base (wheels, pan and tilt).
 
 To run this example, first of all, the packages “robobo_gazebo” and “robobo_msgs” must be copied into the src folder of the workspace. Then, the program must be compiled with the Catkin tool.
 
