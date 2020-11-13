@@ -16,7 +16,7 @@
     * [Using Robobo with ROS 2](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS2)
     * [Documentation of Robobo ROS 2 Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services-ROS2)
     * [Documentation of Robobo ROS 2 Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors-ROS2)
-* [Java for Android programming](https://github.com/mintforpeople/robobo-programming/wiki/Java-Android) 
+* [Java Android programming](https://github.com/mintforpeople/robobo-programming/wiki/Java-Android) 
   * [Rob Interface library](https://github.com/mintforpeople/robobo-programming/wiki/rob-interface-library)
   * [Vision library](https://github.com/mintforpeople/robobo-programming/wiki/vision-library)
   * [Sound library](https://github.com/mintforpeople/robobo-programming/wiki/sound-library)
