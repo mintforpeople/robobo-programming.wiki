@@ -1,6 +1,10 @@
-# ROS Programming
+# ROS1 Programming
 
 This user manual describes how to program the Robobo robot using ROS (Robot Operating System). This manual assumes some basic knowledge of the use of ROS and its main concepts, and focuses exclusively on the particular description of how to use Robobo with ROS.
+
+The following file contains a pdf tutorial with all the steps that must be performed in order to install, configure and run ROS in Robobo:
+
+https://github.com/mintforpeople/robobo-programming/wiki/Robobo_ROS_tutorial.pdf
 
 In order to use the Robobo educational robot from ROS (Robot Operating System), it is required to install and use the the [Robobo Developer](https://play.google.com/store/apps/details?id=com.mytechia.robobo.app.ros.robobodeveloper) Android app.  
 

@@ -1,10 +1,10 @@
 # Gazebo model tutorial
 
+The Robobo model can be dowloaded from https://github.com/mintforpeople/robobo-gazebo-simulator. The readme file on the previous link contains written instructions of the model basic usage.
+
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/gazebo_main.png" width=600" 
 </p>
-
-The Robobo model can be dowloaded from https://github.com/mintforpeople/robobo-gazebo-simulator. The readme file on the previous link contains written instructions of the model basic usage.
 
 As starting point, we encourage to watch the following video tutorial:
 
