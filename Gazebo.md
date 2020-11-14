@@ -19,8 +19,48 @@ It contains a detailed explanation of the following aspects:
 
 ## Real vs Simulated 
 
+To run the same script in the real and simulated Robobo is very simple. 
 
+### Real Robobo 
 
+Starting with the real robot, to run a script, the following steps must be performed:
+
+```bash
+$ cd ~/<workspace_name>
+$ source devel/setup.bash
+$ export ROS_MASTER_URI=http://<<robobo_ip>>:11311/
+```
+Then, the script should be saved in the _robobo_examples/src_ folder
+
+Next, the script must be made executable:
+
+```bash
+$ chmod +x <<name_script.py>>
+```
+
+Finally, this script must be executed:
+
+```bash
+$ rosrun robobo_examples <<name_script.py>>
+```
+
+### Simulated Robobo 
+
+The first step is to configure simulation, as explained in https://github.com/mintforpeople/robobo-gazebo-simulator#simulation-configuration  
+
+Then, the model must be launched using:
+
+```bash
+$ cd ~/<workspace_name>
+$ source devel/setup.bash
+$ roslaunch robobo_gazebo robobo.launch
+```
+
+Finally, the script must be executed as in the case of the real one:
+
+```bash
+$ rosrun robobo_examples <<name_script.py>>
+```
 ***
 <!-- 
     ROSIN acknowledgement from the ROSIN press kit
