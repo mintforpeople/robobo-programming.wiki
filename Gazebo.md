@@ -1,6 +1,12 @@
 # Gazebo model tutorial
 
-The Robobo model can be dowloaded from https://github.com/mintforpeople/robobo-gazebo-simulator. The readme file on the previous link contains written instructions of the model basic usage.
+The Robobo model is compatible with Gazebo 7 (ROS Kinetic) or with Gazebo 9 (ROS Melodic). These two version can be dowloaded from:
+
+* Gazebo 7: https://github.com/mintforpeople/robobo-gazebo-simulator
+
+* Gazebo 9: https://github.com/mintforpeople/robobo-gazebo9-simulator
+
+The readme file on the previous links contains written instructions of the model basic usage.
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/gazebo_main.png" width=600" 
