@@ -3,7 +3,7 @@
 This user manual describes how to program the Robobo robot using ROS 2 (Robot Operating System version 2). This manual assumes some basic knowledge of the use of ROS and ROS 2 and its main concepts and focuses exclusively on the particular description of how to use Robobo with ROS 2.
 
 In order to use the Robobo educational robot from ROS 2, it is required to install and use the the 
-<a href="https://play.google.com/store/apps/details?id=com.mintforpeople.robobo.app.ros2.robobodeveloper" target="_blank"> Robobo Developer ROS2 Android app</a> or the Robobo Developer ROS2 iOS app.
+<a href="https://play.google.com/store/apps/details?id=com.mintforpeople.robobo.app.ros2.robobodeveloper" target="_blank"> Robobo Developer ROS2 Android app</a> or the [Robobo Developer ROS2 iOS app](https://apps.apple.com/es/app/robobo-developer/id1482935453).
 
 
 In summary, this manual describes:
