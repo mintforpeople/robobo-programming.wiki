@@ -19,7 +19,7 @@ The App requires to specify the measurements of our ChArUco board (rows, columns
 </p>
 
 
-For calibration, we recommend to use a 8x11 CharUco, that can be obtained from the following website:  [calib.io](https://calib.io/pages/camera-calibration-pattern-generator)
+For calibration, we recommend to use a 8x11 CharUco, that can be obtained from the following website:  [calib.io](https://calib.io/pages/camera-calibration-pattern-generator). The default Aruco tags are from the 4x4_1000 dictionary, with 100mm sides
 
 Detailed information regarding the Charuco calibration process can be found here:
 
