@@ -2,7 +2,7 @@
 
 Before proceeding to carry out any detection with Aruco method in Robobo, it is necessary to calibrate the camera. To do it, we have created a specific Android app that must be installed in the Robobo smartphone:
 
-<a href="https://github.com/mintforpeople/robobo-programming/wiki/calibration-app.zip">download the app</a>
+<a href="http://documentation.theroboboproject.com/util/aruco-calibration-app.apk">download the app</a>
 
 For calibration we need to print a ChArUco, a chessboard combined with ArUcos that tries to combine the benefits of both:
 
