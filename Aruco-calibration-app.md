@@ -21,6 +21,6 @@ The App requires to specify the measurements of our ChArUco board (rows, columns
 
 For calibration, we recommend to use a 8x11 CharUco, that can be obtained from the following website:  [calib.io](https://calib.io/pages/camera-calibration-pattern-generator)
 
-More information regarding the Charuco calibration process can be found here:
+Detailed information regarding the Charuco calibration process can be found here:
 
 [Charuco calibration app](https://github.com/mintforpeople/robobo-hri-vision/blob/module_tensorflow/app/src/main/java/com/mytechia/robobo/framework/vision/TagCalibrationApp.md)
