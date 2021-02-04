@@ -106,7 +106,7 @@ rob.moveWheelsByTime(20, -20, 4)
 
  ## Monitoring Robobo
 
-While you are programming, it's very usefull to know the exact status of Robobo. For this reason, we include a monitoring screen and we recommend to keep it open while working with Robobo. To use it, open the robobo-monitor file included in the project (inside a folder with the same name). The monitoring window will open in your browser.
+While you are programming, it's very usefull to know the exact status of Robobo. For this reason, we include a monitoring screen and we recommend to keep it open while working with Robobo. To use it, open the robobo-monitor file included in the project (inside a folder with the same name) from your file explorer. The monitoring window will open in your browser.
 
 You have to write your device IP and click the _Connect_ button.
 
