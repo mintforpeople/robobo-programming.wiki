@@ -74,15 +74,21 @@ Note that it also shows your **device IP**. This is your smartphone identifier o
 
 Now it's time to finally write our first script.
 
-First, open the robobo&#46;py project from your code editor and open the helloworld.py file.
+First, open the robobo&#46;py project from your code editor and open the helloworld&#46;py file.
 
 Modify the given IP so it connects to your smartphone.
 
-Now, execute the code. To do this in Visual Studio Code, you can select your file in the explorer, right click on it and choose "Run Phython file in terminal". If Robobo LEDs turn green and he says "Hello world", it means you did everything right. Otherwise, something is wrong and you will need to check the previous steps.
+Now, execute the code. To do this in Visual Studio Code, you can select your file in the explorer, right click on it and choose "Run Phython file in terminal". If Robobo LEDs turn green and it says "Hello world", it means you did everything right. Otherwise, something is wrong and you will need to check the previous steps.
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/execute_code.PNG" alt="How to execute your code in Visual Studio Code">
 </p>
+
+ ## Monitoring Robobo
+
+While you are programming, it's very usefull to know the exact status of Robobo. For this reason, we include a monitoring screen and we recommend to keep it open while working with Robobo. To use it, open the robobo-monitor file included in the project (inside a folder with the same name) from your file explorer. The monitoring window will open in your browser.
+
+You have to write your device IP and click the _Connect_ button.
 
 ## Using some functions
 
@@ -102,13 +108,79 @@ We just have to add the following line to our code (anywhere between the connect
 rob.moveWheelsByTime(20, -20, 4)
 ```
 
-<!-- Añadir alguna que requiera imports / utilización de sensores -->
+Save the file, execute your code now, and Robobo should spin.
 
- ## Monitoring Robobo
+Let's complicate things a bit! This time, we are going to make Robobo move straight until it reaches an obstacle, and stop before colliding.
 
-While you are programming, it's very usefull to know the exact status of Robobo. For this reason, we include a monitoring screen and we recommend to keep it open while working with Robobo. To use it, open the robobo-monitor file included in the project (inside a folder with the same name) from your file explorer. The monitoring window will open in your browser.
+Remember we had three functions to make Robobo move wheels. This time, we don't want to move wheels by time as we did in the previous example. We are going to use a different function: _moveWheels_. If you check the **_[Robobo.py library reference](https://mintforpeople.github.io/robobo.py/)_**, you will notice this functions receives two arguments: rSpeed and lSpeed. Both wheels will move at the same speed, for example 10. Delete the line we added before (we don't want Robobo to spin anymore) and add to the code the following line (again, anywhere between the connect and the disconnect functions):
 
-You have to write your device IP and click the _Connect_ button.
+```python
+rob.moveWheels(10, 10)
+```
+
+If we executed the code now, Robobo would move straight forever, but we don't want that. We need to check the distance to any possible obstacle. To do this, we are going to use the front center IR sensor. Again, if we check the **_[Robobo.py library reference](https://mintforpeople.github.io/robobo.py/)_**, we can find the function _readIRSensor_. This function receives one unique parameter, which represents the IR sensor we want to use. How do we do that?
+
+Let's clarify some things. The first line of our code was:
+
+```python
+from Robobo import Robobo
+```
+
+This line imports the Robobo library, and allows us to use all the things defined there. However, some things are defined in other places and we have to import them separately. It's the case of the IR sensors. They are defined in utils, and we can import them with the following line:
+
+```python
+from utils.IR import IR
+```
+
+We always write all the imports at the very beggining of our code, and this allows us to use the imported things at any time (this is, at any place in our code below the imports). We can check which are the available sensors... guess where? Yes! Again in the **_[Robobo.py library reference](https://mintforpeople.github.io/robobo.py/)_**. Don't add it to the code yet, but the function we need to use is this one:
+
+```python
+rob.readIRSensor(IR.FrontC)
+```
+
+This reads the IR sensor we want just once, and returns a value. We need Robobo to read the IR sensor many times, so we are going to use this function in a loop, just like this (now it's writing time):
+
+```python
+while (rob.readIRSensor(IR.FrontC) < 120):
+    rob.wait(0.01)
+
+rob.stopMotors()
+```
+
+The translation of this code would be something like this: _'Robobo checks the IR sensor and compares it to the given value (120), so it knows the distance to nearby objects (note that 120 is not the distance, but the IR value, which is larger for shorter distances). While the distance is large enough, Robobo waits 0.01 seconds and checks the IR sensor again. We can make Robobo wait or we can make it check the IR sensor as many times as it can, but 0.01 seconds is a very short time that makes us save some computational resources and still works for our purpose. In the moment that distance is too short, Robobo stops checking that distance and follows the next instruction, which is stop moving'_.
+
+Our code should look like this right now:
+
+```python
+# This imports the library    
+from Robobo import Robobo
+
+from utils.IR import IR
+
+# This creates an instance of the Robobo class with the indicated IP address
+# You have to modify next line
+rob = Robobo("10.113.36.150")
+
+# This connects to the robobo base
+rob.connect()
+
+# This makes Robobo say "Hello World"
+rob.sayText("Hello world")
+
+rob.moveWheels(10, 10)
+
+while (rob.readIRSensor(IR.FrontC) < 120):
+    rob.wait(0.01)
+
+rob.stopMotors()
+
+# This disconnects from the robobo base
+rob.disconnect()
+```
+
+Let's execute it again and check it works fine. Be careful this time! Robobo can detect obstacles, but still can't detect the end of the surface, so you may have to catch Robobo to prevent it from falling.
+
+<!-- Instrucciones bloqueantes y no bloqueantes -->
 
  ## Sample projects
 
@@ -198,32 +270,40 @@ One possible solution to this challenge is the following, although there are man
   <summary>View source</summary>
   
 ```python
-async function main(){
-    var Robobo = require('./lib/robobo');
+from Robobo import Robobo
+from utils.LED import LED
+from utils.Color import Color
+from utils.IR import IR
+from utils.Emotions import Emotions
+from utils.Sounds import Sounds
  
-    robobo = new Robobo('10.113.36.163');
-    await robobo.connect();
+robobo = Robobo('192.168.0.17')
+robobo.connect()
  
-     var closeIRValue = 30,
-         speed = 30;
+closeIRValue = 30
+speed = 30
  
-    robobo.moveWheels(speed,speed);   
-    while ((robobo.readIRSensor('Front-C') < closeIRValue)and(robobo.readIRSensor('Front-RR') < closeIRValue)and(robobo.readIRSensor('Front-LL') < closeIRValue)) {
-        await robobo.update()
-    }
-    await robobo.stopMotors(); 
+robobo.setLedColorTo(LED.All, Color.OFF)
+robobo.moveWheels(speed, speed)
  
-    robobo.setLedColorTo('all','red');    
-    robobo.setEmotionTo('surprised');
-    robobo.playSound('disconform');    
-    await robobo.moveTiltToBLK(50,15);    
-    speed *= -1; 
-    await robobo.moveWheelsByTimeBLK(speed,speed,2);
-    robobo.sayText("Ups, I almost crash!");
-    robobo.setEmotionTo('normal');
-    robobo.moveTiltTo(75,15); 
-}
-main()
+while (robobo.readIRSensor(IR.FrontC) < closeIRValue)and(robobo.readIRSensor(IR.FrontRR) < closeIRValue)and(robobo.readIRSensor(IR.FrontLL) < closeIRValue):
+    robobo.wait(0.01)
+robobo.stopMotors()
+
+robobo.setLedColorTo(LED.All, Color.RED)
+robobo.setEmotionTo(Emotions.SURPRISED)
+robobo.playSound(Sounds.DISCOMFORT)
+robobo.moveTiltTo(50, 15)
+
+speed *= -1
+
+robobo.moveWheelsByTime(speed, speed, 2)
+
+robobo.sayText("Ups, I almost crash!")
+robobo.setEmotionTo(Emotions.NORMAL)
+robobo.moveTiltTo(75, 15)
+ 
+robobo.disconnect()
 ```
 </details>
 
@@ -263,11 +343,11 @@ robobo.moveTiltTo(75 ,15)
  
 while True:
     robobo.wait(0.01)
-    tap = robobo.readTapSensor();
+    tap = robobo.readTapSensor()
     if tap.zone == 'eye':
         robobo.setEmotionTo(Emotions.ANGRY)
         robobo.moveTiltTo(60,15)
-        robobo.sayText('Don't touch my eye')
+        robobo.sayText('Don\'t touch my eye')
         robobo.wait(1)
         robobo.resetTapSensor()
         robobo.setEmotionTo(Emotions.NORMAL)
