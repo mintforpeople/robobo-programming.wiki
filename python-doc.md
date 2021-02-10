@@ -13,25 +13,33 @@ To program Robobo with Python, in addition to the robotic base, the following el
 
 * A personal **computer** (portable or not).
 * A **smartphone** with the Android 7.0 operating system or higher and with a minimum screen size of 4.7" and a maximum of 5.5" (95 mm maximum thickness).
-* A WI-FI **network** to which the computer and the smartphone can connect, which must have internet connection.
+* A WI-FI **network** to which the computer and the smartphone can connect, which must have internet connection. It also must allow communication between devices.
+
+<p align="center">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/network_config.png" alt="How to allow communication between devices">
+</p>
 
 ## Setting up your computer
+
+You can edit your code in any text editor, but we recommend you to use **Visual Studio Code**, which can be downloaded [here](https://code.visualstudio.com/download).
 
 The library runs with **Python 3**, so it must be installed before using the library. You can download it [here](https://www.python.org/). Make sure you install it with the default settings and add python to path, as shown in the image below.
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/install_python2.png" alt="How to install Python">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/install_python.png" alt="How to install Python">
 </p>
 
-The library depends on the **websocket-client** library, so it also must be installed. To do so, once you have installed Python 3, open your command prompt and type:
+The library depends on the **websocket-client** library, so it also must be installed. To do so, once you have installed Python 3, go to the terminal in Visual Studio Code and type:
 
 ```
 pip install websocket-client
 ```
 
-**Note:** Pip may not be installed. In that case, you'll need to install it from [this link](https://pip.pypa.io/en/stable/installing/). After doing so, close the command prompt and repeat the previous step.
+If you can't see the terminal, click 'View' on the upper menu and select 'Terminal'.
 
-You can edit your code in any text editor, but we recommend you to use **Visual Studio Code**, which can be downloaded [here](https://code.visualstudio.com/download).
+<p align="center">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/install_websocket-client.png" alt="How to install websocket-client">
+</p>
 
 Finally, download the Robobo&#46;py project from the  [repository](https://github.com/mintforpeople/robobo.py) and uncompress it.
 
@@ -43,18 +51,20 @@ Finally, download the Robobo&#46;py project from the  [repository](https://githu
 
 You just need to turn it on by pressing the button on its back. When lit, the LEDs on the front of the Robobo base light up in red.
 
+You can read some basic information about the sensors and actuators on the base [here](http://education.theroboboproject.com/en/robobo-presentation/robobo-base-presentation).
+
 ## Setting up your smartphone
 
 The Robobo **mobile app** can be freely downloaded from the [Google Play store](https://play.google.com/store/apps/details?id=com.mytechia.robobo.app), and must be installed on the smartphone.
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/download_app2.png" alt="How to download the mobile app">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/download_app.png" alt="How to download the mobile app">
 </p>
 
 Match the Robobo base with the smartphone. To do this you must go to the Android option **“Bluetooth”** and select in the list of devices the number of your Robobo base (the password to link them is 1234).
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/bluetooth2.png" alt="How to match base and smartphone">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/bluetooth.png" alt="How to match base and smartphone">
 </p>
 
 Place the smartphone in the Robobo holder so that it is firmly attached to the base.
@@ -76,19 +86,39 @@ Now it's time to finally write our first script.
 
 First, open the robobo&#46;py project from your code editor and open the helloworld&#46;py file.
 
-Modify the given IP so it connects to your smartphone.
+Note the following line:
 
-Now, execute the code. To do this in Visual Studio Code, you can select your file in the explorer, right click on it and choose "Run Phython file in terminal". If Robobo LEDs turn green and it says "Hello world", it means you did everything right. Otherwise, something is wrong and you will need to check the previous steps.
+```
+rob = Robobo("10.113.36.150")
+```
+
+In that line, you are connecting to an IP. You have to modify the given IP so it connects to your smartphone. After that, save the file.
+
+Now, execute the code. To do this in Visual Studio Code, you can select your file in the explorer, right click on it and choose 'Run Phython file in terminal'.
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/execute_code.PNG" alt="How to execute your code in Visual Studio Code">
 </p>
 
+ If Robobo LEDs turn green and it says 'Hello world', it means you did everything right. Otherwise, something is wrong and you will need to check the previous steps. Specifically, make sure:
+ 1. Both your mobile and your computer are connected to the same WIFI network, which allows share accross devices.
+ 2. You wrote the right IP. You can check it again in your mobile app.
+ 3. The Robobo base is connected via bluetooth to your smartphone.
+ 4. You installed the websocket-client library.
+
  ## Monitoring Robobo
 
-While you are programming, it's very usefull to know the exact status of Robobo. For this reason, we include a monitoring screen and we recommend to keep it open while working with Robobo. To use it, open the robobo-monitor file included in the project (inside a folder with the same name) from your file explorer. The monitoring window will open in your browser.
+While you are programming, it's very usefull to know the exact status of Robobo. For this reason, we include a monitoring screen and we recommend to keep it open while working with Robobo. To use it, open the _robobo-monitor&#46;html_ file included in the project (inside a folder with the same name) from your browser.
+
+<p align="center">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/open_file_from_browser.png" alt="How to open a file from a browser">
+</p>
 
 You have to write your device IP and click the _Connect_ button.
+
+<p align="center">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/connect_monitoring_window.png" alt="How to connect your device to the monitoring window">
+</p>
 
 ## Using some functions
 
@@ -138,7 +168,13 @@ We always write all the imports at the very beggining of our code, and this allo
 rob.readIRSensor(IR.FrontC)
 ```
 
-This reads the IR sensor we want just once, and returns a value. We need Robobo to read the IR sensor many times, so we are going to use this function in a loop, just like this (now it's writing time):
+This function reads the IR sensor and returns a value. The value depends on several conditions, such as the ambient lighting. Bring your hand near the sensors and then move it away. Check the monitoring window in order to have an idea of the range of values the IR sensors are returning. We have chosen a 120 value to represent a quite close object. Note that 120 is not the distance, but the IR value, which is larger for shorter distances.
+
+<p align="center">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/monitoring_ir_sensors.png" alt="Monitoring IR sensors">
+</p>
+
+If we call the function once, we will read the IR sensor we want just once, and get a single value. We need Robobo to read the IR sensor many times, so we are going to use this function in a loop, just like this (now it's writing time):
 
 ```python
 while (rob.readIRSensor(IR.FrontC) < 120):
@@ -147,7 +183,7 @@ while (rob.readIRSensor(IR.FrontC) < 120):
 rob.stopMotors()
 ```
 
-The translation of this code would be something like this: _'Robobo checks the IR sensor and compares it to the given value (120), so it knows the distance to nearby objects (note that 120 is not the distance, but the IR value, which is larger for shorter distances). While the distance is large enough, Robobo waits 0.01 seconds and checks the IR sensor again. We can make Robobo wait or we can make it check the IR sensor as many times as it can, but 0.01 seconds is a very short time that makes us save some computational resources and still works for our purpose. In the moment that distance is too short, Robobo stops checking that distance and follows the next instruction, which is stop moving'_.
+The translation of this code would be something like this: _'Robobo checks the front center IR sensor and compares it to the given value (120), so it knows the distance to nearby objects. While the distance is large enough, Robobo waits 0.01 seconds and checks the IR sensor again. We can make Robobo wait or we can make it check the IR sensor as many times as it can, but 0.01 seconds is a very short time that makes us save some computational resources and still works for our purpose. In the moment that distance is too short, Robobo stops checking that distance and follows the next instruction, which is stop moving'_.
 
 Our code should look like this right now:
 
