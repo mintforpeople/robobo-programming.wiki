@@ -7,7 +7,7 @@ This wiki provides a central point of reference for developers using the [Robobo
 
 Robobo is a research and educational robot composed of a robotic platform, the Robobo base, and an Android smartphone. The base is the legs and arms of the robot, providing mobility as well as some sensing capabilities, while the smartphone is the brain of the robot, providing raw processing power and high-level sensing/actuation capabilities.
 
-![The ROBOBO mobile robot](https://github.com/mintforpeople/robobo-programming/wiki/images/robobo.png)
+![The ROBOBO mobile robot](https://github.com/mintforpeople/robobo-programming/wiki/images/robobo_front.png)
 
 ## Programming the Robobo Robot
 
