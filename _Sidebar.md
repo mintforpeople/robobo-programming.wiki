@@ -11,6 +11,5 @@
   * [Gazebo](https://github.com/mintforpeople/robobo-programming/wiki/Gazebo) 
   * [CoppeliaSim](https://github.com/mintforpeople/robobo-programming/wiki/CoppeliaSim)
   * [Unity](https://github.com/mintforpeople/robobo-programming/wiki/Unity) 
-
 * [Java for Android](https://github.com/mintforpeople/robobo-programming/wiki/Java-Android)
 
