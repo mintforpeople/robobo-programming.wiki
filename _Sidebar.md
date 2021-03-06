@@ -2,7 +2,7 @@
 
 ### Table of Contents
 * [Home](https://github.com/mintforpeople/robobo-programming/wiki/Home)
-* [Block programming](https://github.com/mintforpeople/robobo-programming/wiki/Blocks)
+* [Scratch3](https://github.com/mintforpeople/robobo-programming/wiki/Blocks)
 * [Python](https://github.com/mintforpeople/robobo-programming/wiki/python-doc)
 * [ROS](https://github.com/mintforpeople/robobo-programming/wiki/ROSintro)
   * [ROS 1](https://github.com/mintforpeople/robobo-programming/wiki/ROS1)
