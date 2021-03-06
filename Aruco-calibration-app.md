@@ -2,7 +2,7 @@
 
 Before proceeding to carry out any detection with Aruco method in Robobo, it is necessary to calibrate the camera. To do it, we have created a specific Android app that must be installed in the Robobo smartphone:
 
-<a href="https://github.com/mintforpeople/robobo-programming/wiki/calibration-app.zip">download the app</a>
+<a href="https://documentation.theroboboproject.com/util/aruco-calibration-app.apk">download the app</a>
 
 For calibration we need to print a ChArUco, a chessboard combined with ArUcos that tries to combine the benefits of both:
 
@@ -19,8 +19,8 @@ The App requires to specify the measurements of our ChArUco board (rows, columns
 </p>
 
 
-For calibration, we recommend to use a 8x11 CharUco, that can be obtained from the following website:  [calib.io](https://calib.io/pages/camera-calibration-pattern-generator)
+For calibration, we recommend to use a 8x11 CharUco, that can be obtained from the following website:  [calib.io](https://calib.io/pages/camera-calibration-pattern-generator). The default Aruco tags are from the 4x4_1000 dictionary, with 100mm sides
 
-More information regarding the Charuco calibration process can be found here:
+Detailed information regarding the Charuco calibration process can be found here:
 
 [Charuco calibration app](https://github.com/mintforpeople/robobo-hri-vision/blob/module_tensorflow/app/src/main/java/com/mytechia/robobo/framework/vision/TagCalibrationApp.md)
