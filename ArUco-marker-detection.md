@@ -24,7 +24,7 @@ import sys, os
 sys.path.append(os.path.join(os.path.dirname('_file_'), '.', 'robobo.py'))
 from Robobo import Robobo
 
-IP = "192.168.8.116"
+IP = "192.168.8.116" #change depending on your case
 rob = Robobo(IP)
 rob.connect()
 
