@@ -268,3 +268,15 @@ These two topics, */robot/unlock/move* and */robot/unlock/talk* are used in comb
 These topics are used to notify the end of execution of services whose actions may take some time (from milliseconds to even minutes) to complete, like a long movement of the wheels, a long movement of the pan at low speed, or saying a very long "sentence" of text using TTS. In those cases we can associate a unique 'unlockId' to the service call and, when the action finishes, Robobot will notify us by publishing the 'unlockId' in of these topics, depending on the service.
 
 Look for the detailed documentation of each service for more information.
+
+***
+<!-- 
+    NEOTEC acknowledgement
+-->
+
+<p align="center">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/cdti.png" width=400" 
+</p>
+
+_Empresa subvencionada por el CDTI (Presupuestos Generales del Estado a cargo de la aplicación 27.12.467C.74908)
+Concretamente, mediante el programa de Ayudas destinadas a nuevos proyectos empresariales de empresas innovadoras (Programa NEOTEC), al amparo de la Orden ECC/1333/2015, de 2 de julio._
