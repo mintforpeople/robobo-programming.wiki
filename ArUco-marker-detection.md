@@ -56,7 +56,7 @@ The ID identifies the ArUco marker according to a binary drawing.
 The (x,y) coordinates of the four corners identify the position of the marker in the image, as shown in the following image:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco1.jpg" width="500">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco_order.jpg" width="500">
 </p>
 
 The translation vector gives us the distance between the ArUco and our robot. It has three terms (x, y, z). The first term provides the distance on the "x" axis between the ArUco and the Robobo. The second one returns the distance on the "y" axis, and the third one on the "z" axis. 
@@ -97,22 +97,40 @@ The following script shows an example where we call the method `readTag()` and u
 ``` python
 import cv2
 import numpy as np
-import Robobo
-import RoboboVideo
+import sys, os
 
-def drawAruco(id, cor1, cor2, cor3, cor4):
-  
-  try:
-    pts = np.array(((cor1[‘x’], cord1[‘y’], (cor2[‘x’], cord2[‘y’]), (co3[‘x’], cord3[‘y’]),cor4[‘x’],cord4[‘y’])))
-    cv2.polylines(test, [pts], True, (0,255,0), thickness = 2)
-    x, y = int (cord1[‘x’]), int (cord1[‘y’])	
-    cv2.putText(test, str(id), (x, y+20), 1, 1, color = (0,0,255), thickness =1)
-  except IndexError:
-    pass
+sys.path.append(os.path.join(os.path.dirname('_file_'), '.', 'robobo.py'))
+from Robobo import Robobo
+sys.path.append(os.path.join(os.path.dirname('_file_'), '.', 'robobo-python-video-stream-master/robobo_video'))
+from robobo_video.robobo_video import RoboboVideo
 
-  return test
+def drawAruco(image,id, cor1, cor2, cor3, cor4):
+    try:
+        pts = np.array([(cor1['x'], cor1['y']), (cor2['x'], cor2['y']), (cor3['x'], cor3['y']), (cor4['x'], cor4['y'])])
+        cv2.polylines(image, [pts], True, (0, 255, 0), thickness=2)
 
-IP = '192.168.0.17'
+        x, y = int(cor1['x']), int(cor1['y'])
+        cv2.circle(frame,(x,y), 3, (0,0,255),thickness=-1)
+        cv2.putText(image, '1', (x, y + 20), 1, 1, color=(0, 0, 255), thickness=1)
+        x, y = int(cor2['x']), int(cor2['y'])
+        cv2.circle(frame, (x, y), 3, (0, 255, 255), thickness=-1)
+        cv2.putText(image, '2', (x, y + 20), 1, 1, color=(0, 255, 255), thickness=1)
+
+        x, y = int(cor3['x']), int(cor3['y'])
+        cv2.circle(frame, (x, y), 3, (255, 0, 0), thickness=-1)
+        cv2.putText(image, '3', (x, y + 20), 1, 1, color=(255, 0, 0), thickness=1)
+
+        x, y = int(cor4['x']), int(cor4['y'])
+        cv2.circle(frame, (x, y), 3, (255, 0, 255), thickness=-1)
+        cv2.putText(image, '4', (x, y + 20), 1, 1, color=(255, 0, 255), thickness=1)
+        cv2.putText(image, 'ID: '+str(id), (x, y + 40), 1, 1, color=(128, 128, 255), thickness=2)
+
+    except IndexError:
+        pass
+
+    return image
+
+IP = '192.168.8.116'
 rob = Robobo(IP)
 rob.connect()
 video = RoboboVideo(IP)
@@ -120,26 +138,28 @@ video.connect()
 rob.setLaneColorInversion(False)
 
 while True:
-  
-  frame = video.getImage()
-  #obtain the coefficients to the left and right lane and the reverse transformation matrix
-  obj = rob.readTag()
-  img = drawAruco(obj.id, obj.cor1, obj.cor2, obj.cor3, obj.cor4)
-  value = obj.tvecs[‘z’]/10
-  print(f’Distance: {value}\n’)
- 
-  cv2.imshow(‘smartphone camera’, img)
-  if cv2.waitKey(1) & oxFF == ord(‘q’):
-    video.disconnect()
-    cv2.destroyAllwindows()
-    break
+
+    frame = video.getImage()
+    print(frame.shape)
+    # obtain the coefficients to the left and right lane and the reverse transformation matrix
+    obj = rob.readTag()
+    print(obj)
+    img = drawAruco(frame, obj.id, obj.cor1, obj.cor2, obj.cor3, obj.cor4)
+    value = obj.tvecs['z'] / 10
+    print(f'Distance: {value}\n')
+
+    cv2.imshow('smartphone camera', img)
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        video.disconnect()
+        cv2.destroyAllwindows()
+        break
 
 
 ```
-The following image shows the script output (bottom) when the robot detects a Aruco tag that is placed in front of it as shown in the top part.
+The following image shows the result of the scrip when the robot detects a Aruco tag that is placed in front of it:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco_script.jpg" width="600">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco_result.jpg" width="600">
 </p>
 
 

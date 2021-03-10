@@ -49,10 +49,10 @@ As it can be seen, the only difference is the IP address of the robot.
 -->
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/cdti.png" width=600" 
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/cdti.png" width=400" 
 </p>
 
-Empresa subvencionada por el CDTI (Presupuestos Generales del Estado a cargo de la aplicación 27.12.467C.74908)
-Concretamente, mediante el programa de Ayudas destinadas a nuevos proyectos empresariales de empresas innovadoras (Programa NEOTEC), al amparo de la Orden ECC/1333/2015, de 2 de julio.
+_Empresa subvencionada por el CDTI (Presupuestos Generales del Estado a cargo de la aplicación 27.12.467C.74908)
+Concretamente, mediante el programa de Ayudas destinadas a nuevos proyectos empresariales de empresas innovadoras (Programa NEOTEC), al amparo de la Orden ECC/1333/2015, de 2 de julio._
 
 
