@@ -22,7 +22,7 @@ The Robobo robot can be programmed in 3 different levels, depending on the backg
 
 * **_[Block programming](https://github.com/mintforpeople/robobo-programming/wiki/Blocks):_** Block programming is the recommended way for rookie developers. Our Scratch3 environment allows students to create autonomos robotics programs easily. 
 
-* **_[Python programming](https://github.com/mintforpeople/robobo-programming/wiki/python-doc):_** The second level is based on Python, the most popular text-based programming language in robotics. Our Robobo.py library contains more functionalities than the Scratch3 blocks, including advanced computer vision functions. You can write remote programs that can be easily executed on a PC within an IDE (like Visual Studio Code), move the robot remotely and debug the code on the PC.
+* **_[Python programming](https://github.com/mintforpeople/robobo-programming/wiki/python-doc):_** The second level is based on Python, the most popular text-based programming language in robotics. Our _Robobo.py_ library contains more functionalities than the Scratch3 blocks, including advanced computer vision functions. You can write remote programs that can be easily executed on a PC within an IDE (like Visual Studio Code), move the robot remotely and debug the code on the PC.
 
 * **_[ROS programming](https://github.com/mintforpeople/robobo-programming/wiki/ROSintro):_** Robobo is compatible with ROS (Robot Operating System) so that it can be programmed as a remote ROS node. This is the recommended way for university students and researchers in robotics.
 
