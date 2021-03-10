@@ -453,3 +453,15 @@ while True:
 #### Additional challenge
 
 When you have completed the “Spinning Robobo” challenge we propose you a new one where we complicate a little the reaction of Robobo, are you prepared? The goal is to create a program in which Robobo moves its head forward/backward (TILT) or turns its body (moves the wheels) right/left (PAN) depending on the angle of the fling gesture you make on the screen of the Smartphone.
+
+***
+<!-- 
+    NEOTEC acknowledgement
+-->
+
+<p align="center">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/cdti.png" width=400" 
+</p>
+
+_Empresa subvencionada por el CDTI (Presupuestos Generales del Estado a cargo de la aplicación 27.12.467C.74908)
+Concretamente, mediante el programa de Ayudas destinadas a nuevos proyectos empresariales de empresas innovadoras (Programa NEOTEC), al amparo de la Orden ECC/1333/2015, de 2 de julio._
