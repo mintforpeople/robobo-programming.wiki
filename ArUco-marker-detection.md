@@ -56,7 +56,7 @@ The ID identifies the ArUco marker according to a binary drawing.
 The (x,y) coordinates of the four corners identify the position of the marker in the image, as shown in the following image:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco_order.png" width="500">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco_order.png" width="400">
 </p>
 
 The translation vector gives us the distance between the ArUco and our robot. It has three terms (x, y, z). The first term provides the distance on the "x" axis between the ArUco and the Robobo. The second one returns the distance on the "y" axis, and the third one on the "z" axis. 
@@ -64,7 +64,7 @@ The translation vector gives us the distance between the ArUco and our robot. It
 The rotation vector returns the angle on all three axes, between the ArUco and the Robobo. It also has three components (x, y, z). The first component returns the angle of rotation of the ArUco on the "x" axis, relative to our robot. The second, its rotation around the “y” axis, and the third, around the “z” axis. This method detects the ArUco in the scene if the four corners are inside the image.
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco2.jpg" width="600">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco2.jpg" width="400">
 </p>
 
 Each value can be accessed individually by typing the following:
@@ -130,7 +130,7 @@ def drawAruco(image,id, cor1, cor2, cor3, cor4):
 
     return image
 
-IP = '192.168.8.116'
+IP = '192.168.8.116' #change depending on your case
 rob = Robobo(IP)
 rob.connect()
 video = RoboboVideo(IP)
@@ -159,7 +159,7 @@ while True:
 The following image shows the result of the scrip when the robot detects a Aruco tag that is placed in front of it:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco_result.jpg" width="600">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco_result.png" width="400">
 </p>
 
 
