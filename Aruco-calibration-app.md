@@ -4,23 +4,39 @@ Before proceeding to carry out any detection with Aruco method in Robobo, it is 
 
 <a href="https://documentation.theroboboproject.com/util/aruco-calibration-app.apk">download the app</a>
 
-For calibration we need to print a ChArUco, a chessboard combined with ArUcos that tries to combine the benefits of both:
+This app can help you to get a better experience with the OpenCV camera by eliminating some distortions that could be introduced by the lens of the camera. This document will serve as a guide to calibrate the camera correctly.
+
+For calibration, first of all, we need to print a _ChArUco_, a chessboard combined with ArUcos that tries to combine the benefits of both:
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/charuco.jpg" width="600">
 </p>
 
-The app calibrates the camera from a picture of the ChArUco, and it generates a file containing all calibration parameters, called _camera.properties_ inside the _properties_ folder, at the root of our smartphone. 
+The most important part of this process is to obtain a proper Charuco board. You can make one yourself (ie, using Calib.io), ordering one online or getting one on a local camera store. In any case, its fundamental that the board its totally flat and to use a 8x11 Charuco. 
 
-The App requires to specify the measurements of our ChArUco board (rows, columns, square size and marker size). Afterwards, you must take several photos to the ChArUco by pressing the "CAPTURE" button, and then press the "CALIBRATE" button:
+Be careful when you print it to verify that the selected dimensions are not modified by the printer. We recommend to measure the size of the printed aruco with a ruler or similar.
 
-<p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/calibracion_app.jpg" width="400">
-</p>
+## App Use
 
+To use the App and the Charuco board, you should:
+* Place the Charuco board in a flat surface (for instance, in a wall)
+* Modify the properties corresponding with your charuco board on the settings view (Menu -> Settings) and click "Done". Remember that the sizes should be on mm and, if you use the recommended (calib.io), it would not be necessary to modify them because they already appear in the app by default.
+* Choose the camera to be calibrated, front or back (by using the "Change camera" button). 
+* Capture pictures of the Charuco board (by using the "Capture" button). It´s necessary take between 10 and 15 images with different angles.
+* Calibrate the camera using the photos taken (by using the "Calibrate" button).
 
-For calibration, we recommend to use a 8x11 CharUco, that can be obtained from the following website:  [calib.io](https://calib.io/pages/camera-calibration-pattern-generator). The default Aruco tags are from the 4x4_1000 dictionary, with 100mm sides
+## Important Notes
 
-Detailed information regarding the Charuco calibration process can be found here:
+It is important to remember that:
+* The boards needs to be flat.
+* The illumination should be clear.
+* The pictures should contain the Charuco board.
+* The calibration process should be done for each camera.
 
-[Charuco calibration app](https://github.com/mintforpeople/robobo-hri-vision/blob/module_tensorflow/app/src/main/java/com/mytechia/robobo/framework/vision/TagCalibrationApp.md)
+## For Developers
+
+The calibration is carried out by using a Camera Matrix and a Distortion Coefficients Vector. Each calibration saves the obtained value for that camera in the camera.properties file of the Android Sytem. There would be only one matrix and vector for each camera with the names using the following format:
+
+distCoeffs# ... cameraMatrix# ...
+
+Where # it's the camera identifier.
