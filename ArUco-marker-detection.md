@@ -20,12 +20,31 @@ Return type Tag
 The steps followed are shown below:
 
 ``` python
-IP = "10.113.36.145"
-rob = Robobo(IP)
-rob.connect( )
-obj = rob.readTag( )
+import sys, os
+sys.path.append(os.path.join(os.path.dirname('_file_'), '.', 'robobo.py'))
+from Robobo import Robobo
 
+IP = "192.168.8.116"
+rob = Robobo(IP)
+rob.connect()
+
+rob.wait(0.1)
+
+# Adjusting the size of the marker
+# In the case of the example, the marker has a size of 50 mm on each side.
+rob.changeTagSize(50)
+
+# Read and print Aruco
+aruco = rob.readTag()
+print(aruco)
 ```
+
+The following message is displayed when the reading is done. 
+
+``` python
+Aruco, Id:3 cor1:{'x': 274, 'y': 355} cor2:{'x': 205, 'y': 356} cor3:{'x': 204, 'y': 423} cor4:{'x': 271, 'y': 422} tvecs:{'x': 0.01595161310201788, 'y': 90.26916097755098, 'z': 292.41035879251626} rvecs:{'x': -3.0443320209844424, 'y': 0.02413107153862281, 'z': 0.08075085940152558}
+```
+
 The object returned by the method contains 7 values:
 * The ArUco ID.
 * (x,y) coordinates of the four corners.
