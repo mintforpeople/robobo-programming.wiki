@@ -133,7 +133,6 @@ Sensor notifications are only sent when there are changes, this service modifies
 
 ----
 
-***
 <!-- 
     NEOTEC acknowledgement
 -->
