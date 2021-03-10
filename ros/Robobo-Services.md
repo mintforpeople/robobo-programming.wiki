@@ -132,3 +132,15 @@ Sensor notifications are only sent when there are changes, this service modifies
 * *frequency*: String representing the frequency, one of: 'LOW', 'NORMAL', 'HIGH' or 'MAX' (MAX is the default at startup).
 
 ----
+
+***
+<!-- 
+    NEOTEC acknowledgement
+-->
+
+<p align="center">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/cdti.png" width=400" 
+</p>
+
+_Empresa subvencionada por el CDTI (Presupuestos Generales del Estado a cargo de la aplicación 27.12.467C.74908)
+Concretamente, mediante el programa de Ayudas destinadas a nuevos proyectos empresariales de empresas innovadoras (Programa NEOTEC), al amparo de la Orden ECC/1333/2015, de 2 de julio._
