@@ -3,5 +3,7 @@
 For these reasons, it was decided to develop our own simulator using Unity technology, which allows us to create a realistic and computationally light simulation, as well as allowing the simulator to run in a browser. It should be noted here that Unity is used as a development engine for many video games, so it has a usability and aesthetics similar to these, something that makes its acceptance by students is greater. The simulator can be downloaded from:
 
 [MacOS](http://aiplus-app.theroboboproject.com/RoboboSimulator0.1.3Mac.app.zip)
+
 [Windows](http://aiplus-app.theroboboproject.com/RoboboSimulator0.1.3-Win.zip)
+
 [Linux](http://aiplus-app.theroboboproject.com/RoboboSimulator0.1.3-Linux.zip)
