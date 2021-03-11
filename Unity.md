@@ -5,8 +5,6 @@
 
 Markdown | Less | Pretty
 --- | --- | ---
-*Still* | `renders` | **nicely**
-1 | 2 | 3
 
 <p align="left">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity1.png" width=400" 
