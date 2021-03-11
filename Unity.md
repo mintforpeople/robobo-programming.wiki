@@ -17,3 +17,15 @@ For these reasons, it was decided to develop our own simulator using Unity techn
 [Windows](http://aiplus-app.theroboboproject.com/RoboboSimulator0.1.3-Win.zip): unzip the file and execute the file "Robobo Simulator C1.exe"
 
 [Linux](http://aiplus-app.theroboboproject.com/RoboboSimulator0.1.3-Linux.zip): unzip the file and execute the following command from a terminal window in order to provide execution permission to this file: "sudo chmod +x Robobo Simulator C1 0.1.3.x86_64"
+
+***
+<!-- 
+    NEOTEC acknowledgement
+-->
+
+<p align="center">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/cdti.png" width=400" 
+</p>
+
+_Empresa subvencionada por el CDTI (Presupuestos Generales del Estado a cargo de la aplicación 27.12.467C.74908)
+Concretamente, mediante el programa de Ayudas destinadas a nuevos proyectos empresariales de empresas innovadoras (Programa NEOTEC), al amparo de la Orden ECC/1333/2015, de 2 de julio._
