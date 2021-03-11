@@ -3,12 +3,13 @@
 
 3D simulators that allow the use of realistic robot models such as CoppeliaSim or Gazebo are computationally cost software tools, complex to configure and not suitable for the starting educational level. But, on the other hand, if the simulators are too simple, the operation of sensors, motors and the physics of movement itself will be very different from those of the real robot. This means that students do not really learn robotics, since the problems they have to solve are different, so their training is clearly limited. 
 
-<p align="left">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity1.png" width=300" 
-</p> | <p align="right">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity2.png" width=300" 
-</p> |
---- | --- |
+<table>
+  <tr>
+    <td> <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity1.png"  alt="1" width = 360px height = 640px ></td>
+
+    <td><img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity2.png" alt="2" width = 360px height = 640px></td>
+   </tr> 
+</table>
 
 For these reasons, it was decided to develop our own simulator using Unity technology, which allows us to create a realistic and computationally light simulation, as well as allowing the simulator to run in a browser. It should be noted here that Unity is used as a development engine for many video games, so it has a usability and aesthetics similar to these, something that makes its acceptance by students is greater. The simulator can be downloaded from the following links depending on your computer OS:
 
