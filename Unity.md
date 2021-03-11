@@ -5,9 +5,8 @@
 
 <table>
   <tr>
-    <td> <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity1.png"  alt="1" width=600></td>
-
-    <td><img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity2.png" alt="2" width=600></td>
+    <td> <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity1.png" width=400></td>
+    <td><img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity2.png" width=400></td>
    </tr> 
 </table>
 
