@@ -44,7 +44,7 @@ c = obj.coeffs1[“c”]
 
 #### Usage example
 
-The following script shows an example where we call the method `readLanePro()` and extract the two coefficients and the reverse matrix. Those values are sent to a function that allows drawing the lanes that the Robobo is detecting.
+The following script shows an example where we call the method `readLanePro()` and extract the two coefficients and the reverse matrix. Those values are sent to a function that allows drawing the lanes that the Robobo is detecting. This example uses the video streaming library, that must be downloaded from: https://github.com/mintforpeople/robobo-python-video-stream 
 
 ``` python
 import cv2
