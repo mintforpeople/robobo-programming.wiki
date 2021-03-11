@@ -5,10 +5,10 @@ Block programming allows users to "write" programs by joining "puzzle" pieces th
 Robobo supports block programming using the [Scratch](https://scratch.mit.edu) language in *Scratch3*. 
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/monitor.png" width=600" 
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/monitor.png" width=800" 
 </p>
 
 If you want to use block programming with the Robobo robot, we have created a complete portal dedicated to using the Robobo robot as a teaching tool for STEAM subjects. You can find a lot of information in that portal, including:
 
-* [The programming manual of the Robobo robot using Scratch (English version)](http://education.theroboboproject.com/programming-manual).
-* [The programming manual of the Robobo robot using Scratch (Spanish version)](http://education.theroboboproject.com/manual-de-programacion).
+* [The programming manual of the Robobo robot using Scratch (English version)](http://education.theroboboproject.com/en/scratch3).
+* [The programming manual of the Robobo robot using Scratch (Spanish version)](http://education.theroboboproject.com/scratch-3).
