@@ -6,7 +6,7 @@
 <table>
   <tr>
     <td> <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity1.png" width=400></td>
-    <td><img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity2.png" width=400></td>
+    <td><img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity2.png" width=420></td>
    </tr> 
 </table>
 
