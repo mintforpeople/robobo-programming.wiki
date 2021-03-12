@@ -139,6 +139,7 @@ def drawAruco(image,id, cor1, cor2, cor3, cor4):
 IP = '192.168.8.116' #change depending on your case
 rob = Robobo(IP)
 rob.connect()
+rob.startArUcoTagDetection()
 video = RoboboVideo(IP)
 video.connect()
 rob.setLaneColorInversion(False)
@@ -160,7 +161,7 @@ while True:
         cv2.destroyAllwindows()
         break
 
-
+rob.stopArUcoTagDetection()
 ```
 The following image shows the result of the scrip when the robot detects a Aruco tag that is placed in front of it:
 
