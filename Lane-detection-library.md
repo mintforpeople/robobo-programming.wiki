@@ -19,8 +19,13 @@ The steps followed are shown below:
 IP = "10.113.36.145"
 rob = Robobo(IP)
 rob.connect( )
+# Start Lane Detection method
+rob.startLaneDetection()
+
 obj = rob.readLanePro( )
 
+# Stop Lane Detection method
+rob.stopLaneDetection()
 
 ```
 The returned object contains 3 fields:
