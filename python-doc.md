@@ -5,7 +5,7 @@
 
 In this section, you can find basic documentation to install and start using this library, as well as some sample exercises.
 
-For further information you can read the **_[Robobo.py library reference](https://mintforpeople.github.io/robobo.py/)_**, which contents the code documentation.
+If you have already performed these initial steps, you should go directly to the **_[Robobo.py library reference](https://mintforpeople.github.io/robobo.py/)_**, which contents the code documentation.
 
 ## What do you need
 
@@ -250,7 +250,8 @@ from Robobo import Robobo
 from utils.LED import LED
 from utils.Color import Color
 from utils.IR import IR
- 
+
+# You have to modify next line 
 robobo = Robobo('10.113.36.163')
 robobo.connect()
  
@@ -313,6 +314,7 @@ from utils.IR import IR
 from utils.Emotions import Emotions
 from utils.Sounds import Sounds
  
+ # You have to modify next line
 robobo = Robobo('192.168.0.17')
 robobo.connect()
  
@@ -419,7 +421,8 @@ from utils.LED import LED
 from utils.Color import Color
 from utils.Emotions import Emotions
 from utils.Sounds import Sounds
- 
+
+# You have to modify next line
 robobo = Robobo('10.113.36.163')
 robobo.connect()
  
