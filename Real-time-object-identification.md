@@ -28,7 +28,12 @@ The steps that must be followed to use the method are shown below:
 IP = "10.113.36.145"
 rob = Robobo(IP)
 rob.connect( )
+# Start Object Recognition method
+rob.startObjectRecognition()
 obj = rob.readDetectedObject( )
+
+# Stop Object Recognition method
+rob.stopObjectRecognition()
 
 ```
 The object returned by the method contains 6 values:
