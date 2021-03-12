@@ -95,6 +95,7 @@ rob.connect()
 video = RoboboVideo(IP)
 video.connect()
 rob.setLaneColorInversion(False)
+rob.startLaneDetection()
 
 while True:
 
@@ -111,7 +112,7 @@ while True:
     cv2.destroyAllWindows()
     break
 
-
+rob.stopLaneDetection()
 
 ```
 The following image shows the script output (bottom) when the robot detects the lanes in a curve, as shown in the top part. We have used the three coefficients (a,b,c) to draw the two lanes in the original image.
