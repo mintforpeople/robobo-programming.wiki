@@ -42,7 +42,7 @@ Where the available environments for simulation can be loaded. For instance, whe
 
 As it can be observed, the Robobo model is loaded with some elements of this specific environment. By clicking over the Robobo, a new window will appear in the left bottom corner, which displays the first person view from the robot camera, together with the local IP address of the robot.
 
-On the top left corner, three buttons are shown in blue. The left one stops the simulation if it is running, the middle one pauses simulation, and the right one restarts simulation. 
+On the top left corner, three buttons are shown in blue. The left one stops the current simulation and deletes all the pending commands, the middle one pauses simulation, and the right one restarts simulation placing the robot back on the position established by the green arrow on the floor.
 
 ## Connection with Scratch and Python
 
