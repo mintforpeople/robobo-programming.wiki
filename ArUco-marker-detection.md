@@ -30,6 +30,9 @@ rob.connect()
 
 rob.wait(0.1)
 
+# Start Aruco Tag Detection method
+rob.startArUcoTagDetection()
+
 # Adjusting the size of the marker
 # In the case of the example, the marker has a size of 50 mm on each side.
 rob.changeTagSize(50)
@@ -37,6 +40,9 @@ rob.changeTagSize(50)
 # Read and print Aruco
 aruco = rob.readTag()
 print(aruco)
+
+# Stop Aruco Tag Detection method
+rob.stopArUcoTagDetection()
 ```
 
 The following message is displayed when the reading is done. 
