@@ -98,7 +98,7 @@ z = obj.tvecs[“z”]
 
 #### Usage example
 
-The following script shows an example where we call the method `readTag()` and use the four corner coordinates to draw the edge of the marker. With the traslation vector (tvecs), we use the “z” term to show the distance between the ArUco and the Robobo:
+The following script shows an example where we call the method `readTag()` and use the four corner coordinates to draw the edge of the marker. With the traslation vector (tvecs), we use the “z” term to show the distance between the ArUco and the Robobo. This example uses the video streaming library, that must be downloaded from: https://github.com/mintforpeople/robobo-python-video-stream: 
 
 ``` python
 import cv2
