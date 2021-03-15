@@ -62,8 +62,10 @@ The ID identifies the ArUco marker according to a binary drawing.
 The (x,y) coordinates of the four corners identify the position of the marker in the image, as shown in the following image:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco_order.png" width="400">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/aruco_orientation.png" width="400">
 </p>
+
+Bottom image shows the standard nomenclature used by the original Aruco library, where the corners are clockwise labelled with numbers. Top image corresponds to the nomenclature typically used with Robobo, because the frontal camera of the Smartphone returns a mirrored image, so the corners and counterclockwise labelled.
 
 The translation vector gives us the distance between the ArUco and our robot. It has three terms (x, y, z). The first term provides the distance on the "x" axis between the ArUco and the Robobo. The second one returns the distance on the "y" axis, and the third one on the "z" axis. 
 
