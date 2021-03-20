@@ -11,7 +11,7 @@ Robobo supports block programming using the [Scratch](https://scratch.mit.edu) l
 If you want to use block programming with the Robobo robot, we have created a complete portal dedicated to using the Robobo robot as a teaching tool for STEAM subjects. You can find a lot of information in that portal, including:
 
 * [The programming manual of the Robobo robot using Scratch (English version)](http://education.theroboboproject.com/en/scratch3).
-* [The programming manual of the Robobo robot using Scratch (Spanish version)](http://education.theroboboproject.com/scratch-3).
+* [The programming manual of the Robobo robot using Scratch (Spanish version)](http://education.theroboboproject.com/scratch3_es).
 
 ***
 <!-- 
