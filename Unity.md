@@ -37,7 +37,7 @@ By clicking on the *World Select* option, you enter this new window:
 Where the available environments for simulation can be loaded. For instance, when clicking on the _Block_ world, the following environment is shown:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity5.jpg" width=400" 
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity5.png" width=400" 
 </p>
 
 As it can be observed, the Robobo model is loaded with some elements of this specific environment. By clicking over the Robobo, a new window will appear in the left bottom corner, which displays the first person view from the robot camera, together with the local IP address of the robot.
