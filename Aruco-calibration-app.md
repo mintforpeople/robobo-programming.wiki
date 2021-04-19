@@ -20,7 +20,7 @@ Be careful when you print it to verify that the selected dimensions are not modi
 
 To use the App and the Charuco board, you should:
 * Place the Charuco board in a flat surface (for instance, in a wall)
-* Modify the properties corresponding with your charuco board on the settings view (Menu -> Settings) and click "Done". Remember that the sizes should be on mm and, if you use the recommended (calib.io), it would not be necessary to modify them because they already appear in the app by default.
+* Modify the properties corresponding with your charuco board on the settings view (Menu -> Settings) and click "Done". Remember that the sizes should be on mm and, if you use the recommended ([calib.io](https://calib.io/pages/camera-calibration-pattern-generator)), it would not be necessary to modify them because they already appear in the app by default.
 * Choose the camera to be calibrated, front or back (by using the "Change camera" button). 
 * Capture pictures of the Charuco board (by using the "Capture" button). It´s necessary take between 10 and 15 images with different angles.
 * Calibrate the camera using the photos taken (by using the "Calibrate" button).
