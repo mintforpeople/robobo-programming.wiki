@@ -12,7 +12,7 @@ For calibration, first of all, we need to print a _ChArUco_, a chessboard combin
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/charuco.jpg" width="600">
 </p>
 
-The most important part of this process is to obtain a proper Charuco board. You can make one yourself (ie, using Calib.io), ordering one online or getting one on a local camera store. In any case, its fundamental that the board its totally flat and to use a 8x11 Charuco. 
+The most important part of this process is to obtain a proper Charuco board. You can make one yourself (ie, using [calib.io](https://calib.io/pages/camera-calibration-pattern-generator)), ordering one online or getting one on a local camera store. In any case, its fundamental that the board its totally flat and to use a 8x11 Charuco. 
 
 Be careful when you print it to verify that the selected dimensions are not modified by the printer. We recommend to measure the size of the printed aruco with a ruler or similar.
 
