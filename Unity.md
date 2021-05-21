@@ -16,7 +16,7 @@ The simulator is fully functional although it is still in beta version, so some 
 
 [MacOS](http://aiplus-app.theroboboproject.com/RoboboSimulator0.1.9-Mac.app.zip): unzip the file and execute the following command from a terminal window in order to provide execution permission to this file: "chmod -R 777 Robobo Simulator MacOS-2.app"
 
-[Windows](http://aiplus-app.theroboboproject.com/RoboboSimulator0.1.9-Win.zip): unzip the file and execute the file "Robobo Simulator Win64.exe"
+[Windows](http://aiplus-app.theroboboproject.com/RoboboSimulator0.1.9-Win64.zip): unzip the file and execute the file "Robobo Simulator Win64.exe"
 
 [Linux](http://aiplus-app.theroboboproject.com/RoboboSimulator0.1.9-Linux.zip): unzip the file and execute the following command from a terminal window in order to provide execution permission to this file: "sudo chmod +x Robobo Simulator Linux.x86_64"
 
