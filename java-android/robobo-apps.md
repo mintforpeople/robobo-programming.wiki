@@ -168,7 +168,7 @@ The order of definition is relevant, as it is the order in which the modules are
 Once added to the `modules.properties` you can just run the app from Android Studio, or build the new apk file, and run it in an Android smartphone. As previously mentioned, the app will show the tyipical Robobo startup activity, with the list to select a Robobo base and the setup options to change language and calibrate the camera.
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/1573509399-Screenshot_20171027-104254.png" >
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/1573509399-Screenshot_20171027-104254.png" width="50" >
 </p>
 
 
