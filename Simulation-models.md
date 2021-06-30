@@ -12,4 +12,4 @@ For Python users (intermediate level), we have a CoppeliaSim simulation model:
 
 For Scratch and Python users (initial level), we have a simulation model in our specific Unity-based simulator:
 
-* [Robobo Unity simulator](https://github.com/mintforpeople/robobo-programming/wiki/Unity)
+* [RoboboSim](https://github.com/mintforpeople/robobo-programming/wiki/Unity)
