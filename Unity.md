@@ -1,12 +1,12 @@
 
-# Robobo Unity Simulator
+# RoboboSim
 
 3D simulators that allow the use of realistic robot models such as CoppeliaSim or Gazebo are computationally cost software tools, complex to configure and not suitable for the starting educational level. But, on the other hand, if the simulators are too simple, the operation of sensors, motors and the physics of movement itself will be very different from those of the real robot. This means that students do not really learn robotics, since the problems they have to solve are different, so their training is clearly limited. 
 
 <table>
   <tr>
-    <td> <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity1.png" width=400></td>
-    <td><img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity2.png" width=420></td>
+    <td> <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/world1_sim.jpg" width=500></td>
+    <td><img src="https://github.com/mintforpeople/robobo-programming/wiki/images/city_robobosim.jpg" width=500></td>
    </tr> 
 </table>
 
@@ -25,19 +25,19 @@ The simulator is fully functional although it is still in beta version, so some 
 Once launched, the following window will appear:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity3.jpg" width=400" 
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/inicio_robobosim.jpg" width=500" 
 </p>
 
 By clicking on the *World Select* option, you enter this new window:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity4.jpg" width=400" 
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/world_robobosim.jpg" width=500" 
 </p>
 
-Where the available environments for simulation can be loaded. For instance, when clicking on the _Block_ world, the following environment is shown:
+Where the available environments for simulation can be loaded. For instance, when clicking on the _Seesaw_ world, the following environment is shown:
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity5.png" width=400" 
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/rampa_robobosim.jpg" width=500" 
 </p>
 
 As it can be observed, the Robobo model is loaded with some elements of this specific environment. By clicking over the Robobo, a new window will appear in the left bottom corner, which displays the first person view from the robot camera, together with the local IP address of the robot.
@@ -49,7 +49,7 @@ On the top left corner, three buttons are shown in blue. The left one stops the 
 To use this simulator with [Scratch3](http://education.theroboboproject.com/en/scratch3), start it and load one of the available worlds as explained above. Then go to: http://scratch.theroboboproject.com and in the IP address box, write *localhost* and press *connect*. The monitoring window will start showing the sensing values obtained from the simulator
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/unity6.png" width=800" 
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/scratch_robobosim.jpg" width=700" 
 </p>
 
 To use it with [Python](https://github.com/mintforpeople/robobo-programming/wiki/python-doc), you just have to specify the IP address (localhost) in the class creation. as shown in this example:
