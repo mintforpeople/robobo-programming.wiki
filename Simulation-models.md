@@ -8,7 +8,7 @@ For ROS users (advanced level), we have a Gazebo simulation model:
 
 For Python users (intermediate level), we have a CoppeliaSim simulation model:
 
-* [Coppelia Sim](https://github.com/mintforpeople/robobo-programming/wiki/CoppeliaSim)
+* [CoppeliaSim](https://github.com/mintforpeople/robobo-programming/wiki/CoppeliaSim)
 
 For Scratch and Python users (initial level), we have a simulation model in our specific Unity-based simulator:
 
