@@ -6,7 +6,7 @@ https://github.com/mintforpeople/robobo-coppelia-simulator
 
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/coppelia.png" width=600" 
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Coppelia_02.png" width=600" 
 </p>
 
 This model has been created and tested with the EDU version of CoppeliaSim, which can be downloaded from:
@@ -16,6 +16,10 @@ https://www.coppeliarobotics.com/downloads
 Before using the Robobo model, it is recommended to read the user manual and try some basic examples with other robot models:
 
 https://www.coppeliarobotics.com/helpFiles/index.html 
+
+<p align="center">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Coppelia_01.png" width=600" 
+</p>
 
 ## Real vs Simulated 
 
