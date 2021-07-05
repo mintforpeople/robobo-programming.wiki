@@ -1,6 +1,6 @@
 # Welcome to the Robobo Programming Wiki
 
-This wiki provides a central point of reference for developers using the [Robobo educational robot](http://www.theroboboproject.com).
+This wiki provides a central point of reference for developers using the [Robobo educational robot](http://www.theroboboproject.com/en/).
 
 ## The Robobo Educational Robot
 
@@ -40,9 +40,9 @@ We highly recommend to use one of these three programming options, that are cont
 
 If you are interested in using the Robobo educational robot in your school, institution, research, or even at home, you can obtain more information about the robot in the following links:
 
-[The Robobo Project Website](http://www.theroboboproject.com)
+[The Robobo Project Website](http://www.theroboboproject.com/en/)
 
-[The Robobo Education Portal](http://education.theroboboproject.com)
+[The Robobo Education Portal](http://education.theroboboproject.com/en/)
 
 ***
 <!-- 
