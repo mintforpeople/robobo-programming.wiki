@@ -11,7 +11,9 @@ The Robobo Base robotic platform has the next set of sensors and actuators:
 
 Situated as shown in the next figure:
 
-![The Robobo Base robotic platform](https://github.com/mintforpeople/robobo-programming/wiki/images/planta_doble_r1.png)
+<p align="center">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/planta_doble_r1.png" width=350>
+</p>
 
 This module provides an interface to control those sensors and actuators. It does so by implementing a custom Bluetooth serial protocol that allows the smartphone to talk with the Robobo Base and viceversa. Furthermore, it provides a simplified movement module to perform basic movements with the Robobo Base.
 

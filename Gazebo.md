@@ -8,9 +8,13 @@ The Robobo model is compatible with Gazebo 7 (ROS Kinetic) or with Gazebo 9 (ROS
 
 The readme file on the previous links contains written instructions of the model basic usage.
 
-<p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/gazebo_main.png" width=600" 
-</p>
+<table>
+  <tr>
+    <td> <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/gazebo_main.png" width=500></td>
+    <td><img src="https://github.com/mintforpeople/robobo-programming/wiki/images/gazebo_maze.PNG" width=500></td>
+   </tr> 
+</table>
+
 
 As starting point, we encourage to watch the following video tutorial:
 
@@ -67,3 +71,7 @@ Finally, the script must be executed as in the case of the real one:
 ```bash
 $ rosrun robobo_examples <<name_script.py>>
 ```
+
+<p align="center">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/gazebo.PNG" width=600" 
+</p>
