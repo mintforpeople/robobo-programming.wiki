@@ -4,5 +4,5 @@ Self-driving cars and smart city technologies seem to be a very promising field 
 
 The smart city used in this project is a scaled model of a city neighborhood represented, by a rectangular city layout of 3.5m x 4m. This layout is made up of an external two-way road, surrounding a central part that contains a roundabout, where four two-way road sections intersect. 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/IMG_1360_1.jpg" width=700>
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/city01.png" width=750 >
 </p>
