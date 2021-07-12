@@ -56,4 +56,4 @@ This abstract class manages all the startup and shutdown process and the develop
 `stopBehavior()` is called on the stop of the behavior and can be used to free resources.
 `runStep()` is called periodically and can be used to implement sequential behaviors, the period of this function can be configured via the `setPeriod()` method.
 
-A example of this can be found on the [building native apps](https://github.com/mintforpeople/robobo-programming/wiki/Native) wiki page
+A example of this can be found on the [building native apps](https://github.com/mintforpeople/robobo-programming/wiki/robobo-apps) wiki page
