@@ -21,13 +21,15 @@ https://github.com/mintforpeople/robobo-programming/wiki/3dmodels.7z
 
 ## SmartCity, simulators options
 
-When deciding on which simulator to work with, we recommend taking into account the level of knowledge and programming.
+When deciding on which simulator to work with, we recommend taking into account the level of knowledge and programming.ç
+
 * If you want to use **Scratch 3.0**, you should use [RoboboSim](https://github.com/mintforpeople/robobo-programming/wiki/Unity).
 * If your programming level is **Python**, you can decide between [CoppeliaSim](https://github.com/mintforpeople/robobo-coppelia-simulator) or [Gazebo](https://github.com/mintforpeople/robobo-programming/wiki/Gazebo).
 
 ## Associated libraries
 
 The associated libraries, within Python, for recognising objects, lanes, etc. are the following:
+
 * [Object recognition](https://mintforpeople.github.io/robobo.py/_modules/Robobo.html#Robobo.startObjectRecognition)
 * [Lane detection](https://mintforpeople.github.io/robobo.py/robobo.html?highlight=lane%20detection#Robobo.Robobo.startLaneDetection)
 * [Aruco](https://mintforpeople.github.io/robobo.py/robobo.html?highlight=aruco#Robobo.Robobo.readArucoTag)
