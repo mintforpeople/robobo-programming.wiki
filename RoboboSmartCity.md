@@ -21,7 +21,7 @@ https://github.com/mintforpeople/robobo-programming/wiki/3dmodels.7z
 
 ## SmartCity, simulators options
 
-When deciding on which simulator to work with, we recommend taking into account the level of knowledge and programming.ç
+When deciding on which simulator to work with, we recommend taking into account the level of knowledge and programming.
 
 * If you want to use **Scratch 3.0**, you should use [RoboboSim](https://github.com/mintforpeople/robobo-programming/wiki/Unity).
 * If your programming level is **Python**, you can decide between [CoppeliaSim](https://github.com/mintforpeople/robobo-coppelia-simulator) or [Gazebo](https://github.com/mintforpeople/robobo-programming/wiki/Gazebo).
