@@ -30,7 +30,7 @@ When deciding on which simulator to work with, we recommend taking into account 
 
 The associated libraries, within Python, for recognising objects, lanes, etc. are the following:
 
-* [Object recognition](https://mintforpeople.github.io/robobo.py/_modules/Robobo.html#Robobo.startObjectRecognition)
+* [Object recognition](https://mintforpeople.github.io/robobo.py/robobo.html#Robobo.Robobo.startObjectRecognition) 
 * [Lane detection](https://mintforpeople.github.io/robobo.py/robobo.html?highlight=lane%20detection#Robobo.Robobo.startLaneDetection)
 * [Aruco](https://mintforpeople.github.io/robobo.py/robobo.html?highlight=aruco#Robobo.Robobo.readArucoTag)
 * [Streaming](https://mintforpeople.github.io/robobo.py/robobo.html?highlight=stream#Robobo.Robobo.setStreamFps)
