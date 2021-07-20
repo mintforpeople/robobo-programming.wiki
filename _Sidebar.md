@@ -10,6 +10,7 @@
 * [Simulation models](https://github.com/mintforpeople/robobo-programming/wiki/Simulation-models) 
   * [Gazebo](https://github.com/mintforpeople/robobo-programming/wiki/Gazebo) 
   * [CoppeliaSim](https://github.com/mintforpeople/robobo-programming/wiki/CoppeliaSim)
-  * [RoboboSim](https://github.com/mintforpeople/robobo-programming/wiki/Unity) 
+  * [RoboboSim](https://github.com/mintforpeople/robobo-programming/wiki/Unity)
+* [Smart City Framework](https://github.com/mintforpeople/robobo-programming/wiki/RoboboSmartCity) 
 * [Java for Android](https://github.com/mintforpeople/robobo-programming/wiki/Java-Android)
 
