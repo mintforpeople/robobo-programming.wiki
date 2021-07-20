@@ -2,7 +2,7 @@
 
 Before proceeding to carry out any detection with Aruco method in Robobo, it is necessary to calibrate the camera. To do it, we have created a specific Android app that must be installed in the Robobo smartphone:
 
-<a href="https://documentation.theroboboproject.com/util/aruco-calibration-app.apk">download the app</a>
+<a href="https://documentation.theroboboproject.com/util/aruco-calibration-app.apk">Download the app</a>
 
 This app can help you to get a better experience with the OpenCV camera by eliminating some distortions that could be introduced by the lens of the camera. This document will serve as a guide to calibrate the camera correctly.
 
