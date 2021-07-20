@@ -38,7 +38,7 @@ In order to work properly, the camera must be calibrated, because the sensors an
 6. Tap on the "PREVIEW" button to check if the colour is calibrated properly. You will be able to see the object in the same way as the smartphone camera does.
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-preview.png" width="300" alt="Green Preview">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/Camera%20Calibration/green-preview.jpg" width="300" alt="Green Preview">
 </p>
 
 7. When the preview shows a clear shape corresponding to the goal object, we'll carry out the same process to calibrate the rest of the colours (steps from 4 to 7).
