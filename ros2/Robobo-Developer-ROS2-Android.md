@@ -10,8 +10,9 @@ Installation of the Robobo Developer ROS2 application for Android must be done d
 
 https://play.google.com/store/apps/details?id=com.mintforpeople.robobo.app.ros2.robobodeveloper
 
+<p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros2-android-app.png">
-
+</p>
 
 ## Execution
 
