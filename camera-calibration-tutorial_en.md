@@ -42,5 +42,6 @@ In order to work properly, the camera must be calibrated, because the sensors an
 </p>
 
 7. When the preview shows a clear shape corresponding to the goal object, we'll carry out the same process to calibrate the rest of the colours (steps from 4 to 7).
+</br>
 
 8. Finally, tap on the "SAVE" button to save the calibration. This action saves the data and finishes the calibration session.
