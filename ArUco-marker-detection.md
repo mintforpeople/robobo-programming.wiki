@@ -4,7 +4,7 @@ An ArUco marker is used as artificial beacon in robotics for location. The metho
 
 To work properly, first of all, Robobo users must perform a calibration process, as explained here:
 
-[Aruco calibration app](https://github.com/mintforpeople/robobo-programming/wiki/Aruco-calibration-app)
+[ArUco calibration app](https://github.com/mintforpeople/robobo-programming/wiki/Aruco-calibration-app)
 
 ArUco detection uses the frames captured by the smartphone's camera to detect the markers presents in the scene. To use this method it is necessary to first create an instance of the Robobo class, send the IP of our smartphone, and connect it. Then, the `readTag()` method is called and it returns an object containing all the information.
 ``` python
