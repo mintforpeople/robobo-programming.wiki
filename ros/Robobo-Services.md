@@ -53,14 +53,23 @@ Allows to move the pan, the tilt, or both with one call. Each of the movement co
 
 ***Arguments***
 
-* *panPos*: Angle to position the pan at. Range: 11 .. 343.
-* *panSpeed*: Movement speed for the pan mechanism. Range: 0 .. 100.
+* *panPos*: Angle to position the pan at. Range: 10 ... 345.
+* *panSpeed*: Movement speed for the pan mechanism. Range: -0 ... 100.
 * *panUnlockId*: A unique 'blockid' for end-of-movement notification at /robot/unlock/move topic. Must be greater that 0 to move.
-* *tiltPos*: Angle to position the tilt at. Range: 26 .. 109.
-* *tiltSpeed*: Movement speed for the tilt mechanism. Range: 0 .. 100.
+* *tiltPos*: Angle to position the tilt at. Range: 5 ... 110.
+* *tiltSpeed*: Movement speed for the tilt mechanism. Range: 0 ... 100.
 * *tiltUnlockId*: A unique 'blockid' for end-of-movement notification at /robot/unlock/move topic. Must be greater that 0 to move.
 
-At the end of each movement (pan and tilt) an unlock message with 'unlockId = panUnlockId' or 'unlockId = tiltUnlockId' will be published in '/robot/unlock/move' to notify the end of the movement event.
+---
+
+## **/robot/setModule** ##
+
+Service of type 'robobo_msgs/SetModule' that commands the robot to load a specific module of Robobo, like the tag, object-detection and lane-detection modules.
+
+***Arguments***
+
+* *Module name*: String representing the possible module: ‘tag’, ‘object-detection’, ‘lane-detection’.
+* *State*: If we want the module activated or not: Bool(1) on, Bool(0) off.
 
 ---
 
