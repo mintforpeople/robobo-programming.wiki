@@ -1,3 +1,5 @@
+
+| [What do you need](#what-do-you-need) - [Setting up your computer](#setting-up-your-computer) - [Setting up your Robobo robot](#setting-up-your-robobo-robot) - [Monitoring Robobo](#monitoring-robobo) - [Sample projects](#sample-projects) |
 # Robobo and python
  
 [_Robobo.py_](https://github.com/mintforpeople/robobo.py) is the library used to create programs for the Robobo educational robot in the Python language.
