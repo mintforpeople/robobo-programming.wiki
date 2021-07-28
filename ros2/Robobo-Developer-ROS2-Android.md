@@ -1,4 +1,4 @@
-# The Robobo Developer app
+# Robobo Developer ROS2 app
 
 The main element that makes a Robobo a robot compatible with ROS 2 in the Android platform is the application Robobo Developer ROS2.
 

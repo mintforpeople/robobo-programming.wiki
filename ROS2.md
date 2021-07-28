@@ -1,4 +1,4 @@
-# ROS 2 Programming
+# ROS 2
 
 This user manual describes how to program the Robobo robot using ROS 2 (Robot Operating System version 2). This manual assumes some basic knowledge of the use of ROS and ROS 2 and its main concepts and focuses exclusively on the particular description of how to use Robobo with ROS 2.
 
@@ -13,11 +13,11 @@ In summary, this manual describes:
 As you will see in this manual, ROS 2 programs for the Robobo robot can not be run "inside" the robot, they must be run in a remote computer (or even a Raspberry Pi or any other small computer). Robobo exposes different ROS 2 nodes so that developers can write ROS 2 programs as remote nodes that interact with Robobo.
 
 The following sections provide all the detailed information required to use ROS with Robobo:
-* [The Robobo Developer ROS 2 Android app](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Developer-ROS2-Android)
+* [Robobo Developer ROS 2 app](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Developer-ROS2-Android)
 
-* [Using Robobo with ROS 2](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS2)
-* [Documentation of Robobo ROS 2 Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services-ROS2)
-* [Documentation of Robobo ROS 2 Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors-ROS2)
+* [Configuration](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS2)
+* [Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services-ROS2)
+* [Robobo Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors-ROS2)
 
 
 ***

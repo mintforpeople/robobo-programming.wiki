@@ -1,4 +1,4 @@
-# ROS1 Programming
+# ROS1
 
 This user manual describes how to program the Robobo robot using ROS (Robot Operating System). This manual assumes some basic knowledge of the use of ROS and its main concepts, and focuses exclusively on the particular description of how to use Robobo with ROS.
 
@@ -21,13 +21,13 @@ As you will see in this manual, ROS programs for the Robobo robot can not be run
 
 The following sections provide all the detailed information required to use ROS with Robobo:
 
-* [The Robobo Developer Android app](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Developer)
+* [Robobo Developer app](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Developer)
 
-* [Using Robobo with ROS](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS)
+* [Configuration](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS)
 
-* [Documentation of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services)
+* [Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services)
 
-* [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Topics)
+* [Robobo Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Topics)
 
 ***
 <!-- 

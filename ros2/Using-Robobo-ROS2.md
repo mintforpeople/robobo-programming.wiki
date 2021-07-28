@@ -1,4 +1,4 @@
-# Using Robobo from ROS
+# Configuration
 
 The application Robobo Developer ROS2 for Android and iOS devices contains an implementation of the Robobo remote control system that converts the Robobo into a ROS 2 compatible robot.
 

@@ -1,4 +1,4 @@
-# Gazebo model tutorial
+# Gazebo
 
 The Robobo model is compatible with Gazebo 7 (ROS Kinetic) or with Gazebo 9 (ROS Melodic). These two version can be dowloaded from:
 

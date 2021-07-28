@@ -1,4 +1,4 @@
-# Camera calibration tutorial #
+# Color calibration tutorial #
 
 In order to work properly, the camera must be calibrated, because the sensors and optics of each smartphone are different. Although the Robobo application comes with a default calibration, this might not work successfully on some devices.
 

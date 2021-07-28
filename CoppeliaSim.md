@@ -1,4 +1,4 @@
-# CoppeliaSim model tutorial
+# CoppeliaSim
 
 The Robobo model is compatible with CoppeliaSim. Instructions about how to download the model and configure it, can be found at:
 

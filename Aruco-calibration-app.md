@@ -1,4 +1,4 @@
-# ArUco calibration app #
+# ArUco calibration #
 
 Before proceeding to carry out any detection with Aruco method in Robobo, it is necessary to calibrate the camera. To do it, we have created a specific Android app that must be installed in the Robobo smartphone:
 

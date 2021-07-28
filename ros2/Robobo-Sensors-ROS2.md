@@ -1,4 +1,4 @@
-# Robobo Sensor Topics
+# Robobo Topics
 
 The Robobo robot publishes all its sensors as ROS 2 topics. This allows a ROS 2 client program to be subscribed just to the sensors it is interested in.
 

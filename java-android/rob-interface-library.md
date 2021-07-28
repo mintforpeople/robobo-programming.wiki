@@ -1,4 +1,4 @@
-# How to use the ROBOBO Rob Interface Module to control the ROBOBO BASE #
+# Rob Interface library #
 
 If there is a base module in the ROBOBO Framework, it is the ROB Interface Module. It provides the connection between the smartphone and the Robobo Base.
 
