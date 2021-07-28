@@ -1,8 +1,8 @@
 # Gazebo
 
-The Robobo model is compatible with Gazebo 9 (ROS Melodic). These two versions can be downloaded from:
+The Robobo model is compatible with Gazebo 11 (ROS Noetic). These two versions can be downloaded from:
 
-* Gazebo 9: https://github.com/mintforpeople/robobo-gazebo-simulator
+* Gazebo 11: https://github.com/mintforpeople/robobo-gazebo-simulator
 
 The readme file on the previous links contains written instructions of the model basic usage.
 
