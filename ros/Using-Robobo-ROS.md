@@ -1,20 +1,20 @@
-# Using Robobo from ROS
+# Configuration
 
 ## Introduction
-<p align="justify">
-As explained briefly in the previous section, the application [Robobo Developer](https://play.google.com/store/apps/details?id=com.mytechia.robobo.app.ros.robobodeveloper) contains an implementation of the Robobo remote control system, implemented in Java + Rosjava, that connects the remote control system with a ROS Master, thus converting the Robobo into a 'node' that other ROS 'nodes' can use.
-</p>
 
-<p align="justify">
+As explained briefly in the previous section, the application [Robobo Developer](https://play.google.com/store/apps/details?id=com.mytechia.robobo.app.ros.robobodeveloper) contains an implementation of the Robobo remote control system, implemented in Java + Rosjava, that connects the remote control system with a ROS Master, thus converting the Robobo into a 'node' that other ROS 'nodes' can use.
+
+
+
 To achieve this, the Robobo Developer application, after having created its own ROS Master, or having connected to an existing one, will create the following ROS elements:
-</p>
+
 
 * A set of topics where Robobo publishes notifications of changes in the values of its sensors and other functionalities. More information at [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Topics).
 * A set of services that allow any ROS node to command/actuate the robot. More information at [Documentaton of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services).
 
-<p align="justify">
+
 These topics and services use a combination of custom and standard ROS message types, thus in order for other ROS nodes to use Robobo, it is required for them to know and use Robobo's own messages and services package.
-</p>
+
 
 ## Installation of 'robobo_msgs' the Robobo message package for ROS
 
@@ -25,13 +25,13 @@ Clone the repository [robobo-ros-msgs](https://github.com/mintforpeople/robobo-r
 3. At the root directory of your workspace run 'catkin_make install'.
 4. And finally run 'source devel/setup.bash'.  
 
-<p align="justify">
+
 After executing these steps you will have installed the required message types, and thus you should be able to use 'rostopic' and 'rossservice' commands to explore and play with the Robobo topics and services.
-</p>
+
 
 ## Setting a connection with the Robobo ROS master
-<p align="justify">
-As mentioned, the application creates its  own a ROS master in the smartphone. If you want to use it, the ROS nodes  must use the smartphone's IP address as ROS Master URI.</p>
+
+As mentioned, the application creates its  own a ROS master in the smartphone. If you want to use it, the ROS nodes  must use the smartphone's IP address as ROS Master URI.
 * For example, if the smartphone's IP address is 192.168.0.18, the environment variable: ROS_MASTER_URI must be set with the value http://192.168.0.18:11311.
 * The application uses the port 11311, the same port used by ROS by default. Then:
 

@@ -1,19 +1,13 @@
 # The Robobo Developer app
-<p align="justify">
+
 The main element that makes a Robobo a robot compatible with ROS is the application [Robobo Developer](https://play.google.com/store/apps/details?id=com.mytechia.robobo.app.ros.robobodeveloper).
-</p>
 
-<p align="justify">
 This application implements a proxy over the Robobo framework that makes it compatible with the ROS communications system.
-</p>
 
-<p align="justify">
 Robobo publishes all their sensors, in raw format, using a set of ROS topics, one for each sensor. A detailed explanation of each topic can be found at [Documentation of Robobo Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Topics).
-</p>
 
-<p align="justify">
 Regarding robot actuation, Robobo provides a set of ROS service to command its movement and other actions. A detailed explanation can be found at [Documentation of Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services).
-</p>
+
 
 ## Instalation
 
@@ -32,7 +26,7 @@ When you first run the application, it will ask for permission to take photos, r
 After that, the application shows the Pairing page.
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/1573509399-Screenshot_20171027-104254.png">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/1573509399-Screenshot_20171027-104254.png"  width=250>
 </p>
 
 <p align="justify">
@@ -43,13 +37,13 @@ To run the application, select the desired robobo robotic base (i.e: ROB_P09) in
 </p>
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros_robobodeveloper.jpg">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros_robobodeveloper.jpg" width=250>
 </p>
 
 After this, all modules must be running, including the Robobo module which publishes the topics and starts all available services
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/app_ros_robobodeveloper.jpg">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/app_ros_robobodeveloper.jpg" width=250>
 </p>
 
 <p align="justify">
@@ -57,5 +51,5 @@ On the contrary, if you prefer to use your own computer or another device as a R
 </p>
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/3860222323-Screenshot_20171027-104328.png">
+<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/3860222323-Screenshot_20171027-104328.png" width=250>
 </p>
