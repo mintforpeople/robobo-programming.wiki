@@ -174,8 +174,9 @@ A message of type ‘vision_msgs/Detection2DArray’
 `rostopic echo /robot/camera/camera_info`
 
 To utilize this topic, a service must be called:
-`rosservice call /robot/setModule "moduleName:  data: 'face-detection'
-moduleState: data: true" error:data: 0`
+
+`rosservice call /robot/setModule "moduleName:  data: 'face-detection'moduleState: data: true" error:data: 0`
+
 Available modules to call are ‘lane’, ‘line’, ‘line-stats’, ‘object-recognition’, ‘qr-tracking’, ‘tag’
 
 ----
@@ -192,14 +193,22 @@ Possible values are: happy, laughing, sad, angry, surprised, normal.
 ***Example***
 
 `rostopic echo /robot/emotion`
+
 To test it, make a call to the emotion service:
+
 `rosservice call /robot/setEmotion`
+
 or publishing a topic for changing the emotion. To do that, first, it is needed to set the ROS Hostname of the machine where the topic is executetd. Thus, in another terminal, run:
+
 `ifconfig`
+
 Then set the ROS Hostname according to the obtained IP. For example:
+
 `export ROS_HOSTNAME=192.168.0.12`
+
 This must be done when we would like to “publish” some information in a topic of Robobo (to give some order by means of the topics).
 Then, we can publish the desired information in the topic.
+
 `rostopic pub /robot/set_emotion robobo_msgs/SetEmotionCommand "emotion:  data: 'write here the desired emotion'"`
 
 ----
@@ -319,8 +328,11 @@ Allows to move the pan, the tilt, or both with one call. Each of the movement co
 ***Example***
 
 Remember to set the ROS hostname first: 
+
 `export ROS_HOSTNAME=192.168.0.12` 
+
 And then: 
+
 `rostopic pub /robot/move_pan_tilt robobo_msgs/MovePanTiltCommand "panPos:{data: 0} panSpeed: {data: 0} panUnlockId: {data: 0} tiltPos: {data: 0} tiltSpeed: {data: 0} tiltUnlockId: {data: 0}"`
 
 ---
@@ -340,9 +352,11 @@ A message of type 'robobo_msgs/Wheels' with the next fields:
 ***Example***
 
 Remember to set the ROS hostname first:
+
 `export ROS_HOSTNAME=192.168.0.12` 
-And then: `rostopic pub /robot/move_wheels robobo_msgs/MoveWheelsCommand "lspeed:
-  data: 0 rspeed:data: 0 time:  data: 0 unlockid:  data: 0"`
+
+And then: 
+`rostopic pub /robot/move_wheels robobo_msgs/MoveWheelsCommand "lspeed: data: 0 rspeed:data: 0 time:  data: 0 unlockid:  data: 0"`
 
 ---
 
@@ -402,9 +416,9 @@ A message of type ‘robobo_msgs/PlaySoundCommand’.
 ***Example***
 
 
-`rostopic pub /robot/play_sound robobo_msgs/PlaySoundCommand "sound:
-  data: '(write here whatever sound from the list of below)'"` 
-  moan, purr, angry, approve, disapprove, discomfort, doubtful, laugh, likes, mumble, ouch, thinking.
+`rostopic pub /robot/play_sound robobo_msgs/PlaySoundCommand "sound:  data: '(write here whatever sound from the list of below)'"` 
+
+moan, purr, angry, approve, disapprove, discomfort, doubtful, laugh, likes, mumble, ouch, thinking.
 
 ---
 
@@ -449,8 +463,11 @@ A message of type 'robobo_msgs/ResetWheels'.
 ***Example***
 
 Remember to set the ROS hostname first:
+
 `export ROS_HOSTNAME=192.168.0.12`
+
 And then:
+
 `rostopic pub /robot/reset_wheels robobo_msgs/ResetWheelsCommand "{}"`
 
 ---
@@ -544,10 +561,15 @@ Message of type ‘aruco_ros/MarkerArray.msg’ where it returns a matix with th
 ***Example***
 
 To utilize this ArUco detection library, first, activate the module of tag recognition by:
+
 `rosservice call /robot/setModule "moduleName: data: 'tag' moduleState: data: true"`
+
 or
+
 `rostopic pub /robot/module_control robobo_msgs/ModuleControlCommand "module_name: 'tag''on': true"`
+
 To suscribe to this topic, in other terminal run:
+
 `rostopic echo /robot/tag`
 
 ---
@@ -563,8 +585,11 @@ Message of type ‘robobo_msgs/TalkCommand’
 ***Example***
 
 This topic can be utilized both as a “listener”
+
 `rostopic echo /robot/talk`
+
 or as a “publisher”
+
 `rostopic pub /robot/talk robobo_msgs/TalkCommand "text: data: '(write here the text)'"`
 
 ---
