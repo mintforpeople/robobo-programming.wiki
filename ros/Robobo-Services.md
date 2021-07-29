@@ -33,6 +33,10 @@ When the requested movement command finishes moving, a notification is published
 * *time*: Duration of the movement in milliseconds.
 * *blockid*: A unique 'blockid' for end-of-movement notification at /robot/unlock/move topic.
 
+***Example:***
+
+`rosservice call /robot/movePanTilt "panPos: {data: 50} panSpeed: {data: 10} panUnlockId: {data: 1} tiltPos: {data: 90} tiltSpeed: {data: 20} tiltUnlockId: {data: 2}`
+
 ---
 
 ## **/robot/resetWheels** ##
@@ -42,6 +46,10 @@ Service of type 'robobo_msgs/ResetWheels' to reset the wheel encoder positions t
 ***Arguments***
 
 No arguments.
+
+***Example:***
+
+`rosservice call /robot/resetWheels`
 
 ---
 
@@ -60,6 +68,10 @@ Allows to move the pan, the tilt, or both with one call. Each of the movement co
 * *tiltSpeed*: Movement speed for the tilt mechanism. Range: 0 ... 100.
 * *tiltUnlockId*: A unique 'blockid' for end-of-movement notification at /robot/unlock/move topic. Must be greater that 0 to move.
 
+***Example:***
+
+`rosservice call /robot/moveWheels "lspeed:  data: 50 rspeed:  data: 20 time:  data: 1000 unlockid:  data: 1"`
+
 ---
 
 ## **/robot/setModule** ##
@@ -70,6 +82,10 @@ Service of type 'robobo_msgs/SetModule' that commands the robot to load a specif
 
 * *Module name*: String representing the possible module: ‘tag’, ‘object-detection’, ‘lane-detection’.
 * *State*: If we want the module activated or not: Bool(1) on, Bool(0) off.
+
+***Example:***
+
+`rosservice call /robot/setModule "moduleName:  data: 'tag' moduleState:  data: true"`
 
 ---
 
@@ -83,6 +99,10 @@ When the robot finishes 'talking' a message is published in the '/robot/unlock/t
 
 * *text*: Text to be spoken. 
 
+***Example:***
+
+`rosservice call /robot/talk "text: data: 'jajajajajaja'"`
+
 ----
 
 ## **/robot/playSound** ##
@@ -93,6 +113,9 @@ Service of type 'robobo_msgs/PlaySound' that commands the robot to play an 'emot
 
 * *sound*: Sound to play. Possible values are: moan, purr, angry, approve, disapprove, discomfort, doubtful, laugh, likes, mumble, ouch, thinking, various.
 
+***Example:***
+
+`rosservice call /robot/playSound "sound: data: 'ouch'"`
 
 ----
 
@@ -105,6 +128,10 @@ Service of type 'robobo_msgs/SetCamera' that commands the robot to change the ac
 
 * *camera*: '1' for the front camera or '2' to select the back camera. 
 
+***Example:***
+
+`rosservice call /robot/setCamera "camera: data: 1"`
+
 ----
 
 ## **/robot/setEmotion** ##
@@ -114,6 +141,10 @@ Service of type 'robobo_msgs/SetEmotion' that commands the robot to change the f
 ***Arguments***
 
 * *emotion*: String representing the new emotion. Possible values are: happy, laughing, sad, angry, surprised, normal.
+
+***Example:***
+
+`rosservice call /robot/setEmotion "emotion:  data: 'angry'"`
 
 ---
 
@@ -127,6 +158,11 @@ Service of type 'robobo_msgs/SetLed' that commands the robot to change the color
 * *id*: String representing the 'id' of the led to change color. Possible values are: Front-C, Front-R, Front-RR, Front-L, Front-LL, Front-C, Back-R, Back-L, all.
 * *color*: String representing the color color. Posible values are: white, red, blue, cyan, magenta, yellow, green, orange, off.
 
+***Example:***
+
+`rosservice call /robot/setLed "id:  data: 'Front-R' color:  data: 'green'"`
+
+
 ----
 
 
@@ -139,6 +175,10 @@ Sensor notifications are only sent when there are changes, this service modifies
 ***Arguments***
 
 * *frequency*: String representing the frequency, one of: 'LOW', 'NORMAL', 'HIGH' or 'MAX' (MAX is the default at startup).
+
+***Example:***
+
+`rosservice call /robot/setSensorFrequency "frequency: data: 20"`
 
 ----
 
