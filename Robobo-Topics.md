@@ -27,7 +27,7 @@ The different rostopics implemented in Robobo are:
 * **/robot/move_wheels**: Move the wheels of Robobo.
 * **/robot/orientation**: Gyroscope sensor. Quaternion values.
 * **/robot/orientation_euler**: Gyroscope sensor. Euler angles.
-* **/robot/pan: Notifies changes in the position of the pan mechanism of the Robobo base.
+* **/robot/pan**: Notifies changes in the position of the pan mechanism of the Robobo base.
 * **/robot/play_sound**: The Robobo plays a predefined sound.
 * **/robot/qr/change**: Notifies a change when detecting a new Qr.
 * **/robot/qr/status**: Notifies information about the detected Qr.
