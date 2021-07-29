@@ -172,6 +172,7 @@ A message of type ‘vision_msgs/Detection2DArray’
 ***Example***
 
 `rostopic echo /robot/camera/camera_info`
+
 To utilize this topic, a service must be called:
 `rosservice call /robot/setModule "moduleName:  data: 'face-detection'
 moduleState: data: true" error:data: 0`
