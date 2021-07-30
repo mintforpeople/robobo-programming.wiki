@@ -40,11 +40,11 @@ If you can't see the terminal, click 'View' on the upper menu and select 'Termin
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/install_websocket-client.png" alt="How to install websocket-client">
 </p>
 
-Finally, download the Robobo&#46;py project from the  [repository](https://github.com/mintforpeople/robobo.py) and uncompress it.
+Finally, instal:
 
-<p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/download_repo.PNG" alt="How to download from the repo">
-</p>
+```
+pip install robobopy
+```
 
 ## Setting up your Robobo robot
 
@@ -107,7 +107,13 @@ Now, execute the code. To do this in Visual Studio Code, you can select your fil
 
  ## Monitoring Robobo
 
-While you are programming, it's very usefull to know the exact status of Robobo. For this reason, we include a monitoring screen and we recommend to keep it open while working with Robobo. To use it, open the _robobo-monitor&#46;html_ file included in the project (inside a folder with the same name) from your browser.
+While you are programming, it's very usefull to know the exact status of Robobo. For this reason, we include a monitoring screen and we recommend to keep it open while working with Robobo.
+
+We have an online monitor accessible through the url: http://monitor.theroboboproject.com/  
+
+If you want to use it offline, you can download it from the following repository:  https://github.com/mintforpeople/robobo-monitor
+
+ To use it, open the _index&#46;html_ file included in the project (inside a folder with the same name) from your browser.
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/open_file_from_browser.png" alt="How to open a file from a browser">
