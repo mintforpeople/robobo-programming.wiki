@@ -57,7 +57,7 @@ To use it with [Python](https://github.com/mintforpeople/robobo-programming/wiki
 ```python
 
 # This imports the library    
-from Robobo import Robobo
+from robobopy.Robobo import Robobo
 
 # This creates an instance of the Robobo class with the localhost IP address
 rob = Robobo("localhost")
