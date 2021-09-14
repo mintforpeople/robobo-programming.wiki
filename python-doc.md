@@ -158,16 +158,16 @@ If we executed the code now, Robobo would move straight forever, but we don't wa
 Let's clarify some things. The first line of our code was:
 
 ```python
-from Robobo import Robobo
+from robobopy.Robobo import Robobo
 ```
 
 This line imports the Robobo library, and allows us to use all the things defined there. However, some things are defined in other places and we have to import them separately. It's the case of the IR sensors. They are defined in utils, and we can import them with the following line:
 
 ```python
-from utils.IR import IR
+from robobopy.utils.IR import IR
 ```
 
-We always write all the imports at the very beggining of our code, and this allows us to use the imported things at any time (this is, at any place in our code below the imports). We can check which are the available sensors... guess where? Yes! Again in the **_[Robobo.py library reference](https://mintforpeople.github.io/robobo.py/)_**. Don't add it to the code yet, but the function we need to use is this one:
+We always write all the imports at the very beginning of our code, and this allows us to use the imported things at any time (this is, at any place in our code below the imports). We can check which are the available sensors... guess where? Yes! Again in the **_[Robobo.py library reference](https://mintforpeople.github.io/robobo.py/)_**. Don't add it to the code yet, but the function we need to use is this one:
 
 ```python
 rob.readIRSensor(IR.FrontC)
@@ -194,9 +194,9 @@ Our code should look like this right now:
 
 ```python
 # This imports the library    
-from Robobo import Robobo
+from robobopy.Robobo import Robobo
 
-from utils.IR import IR
+from robobopy.utils.IR import IR
 
 # This creates an instance of the Robobo class with the indicated IP address
 # You have to modify next line
@@ -251,10 +251,10 @@ A possible solution to this challenge is the following, although there are many 
   
 ```python
 
-from Robobo import Robobo
-from utils.LED import LED
-from utils.Color import Color
-from utils.IR import IR
+from robobopy.Robobo import Robobo
+from robobopy.utils.LED import LED
+from robobopy.utils.Color import Color
+from robobopy.utils.IR import IR
 
 # You have to modify next line 
 robobo = Robobo('10.113.36.163')
@@ -312,12 +312,12 @@ One possible solution to this challenge is the following, although there are man
   <summary>View source</summary>
   
 ```python
-from Robobo import Robobo
-from utils.LED import LED
-from utils.Color import Color
-from utils.IR import IR
-from utils.Emotions import Emotions
-from utils.Sounds import Sounds
+from robobopy.Robobo import Robobo
+from robobopy.utils.LED import LED
+from robobopy.utils.Color import Color
+from robobopy.utils.IR import IR
+from robobopy.utils.Emotions import Emotions
+from robobopy.utils.Sounds import Sounds
  
  # You have to modify next line
 robobo = Robobo('192.168.0.17')
@@ -374,8 +374,8 @@ One possible solution to this challenge is the following, although there are man
   <summary>View source</summary>
   
 ```python
-from Robobo import Robobo
-from utils.Emotions import Emotions
+from robobopy.Robobo import Robobo
+from robobopy.utils.Emotions import Emotions
  
 robobo = Robobo('10.113.36.163')
 robobo.connect()
@@ -421,11 +421,11 @@ A possible solution to this challenge is the following, although there are many 
   <summary>View source</summary>
   
 ```python
-from Robobo import Robobo
-from utils.LED import LED
-from utils.Color import Color
-from utils.Emotions import Emotions
-from utils.Sounds import Sounds
+from robobopy.Robobo import Robobo
+from robobopy.utils.LED import LED
+from robobopy.utils.Color import Color
+from robobopy.utils.Emotions import Emotions
+from robobopy.utils.Sounds import Sounds
 
 # You have to modify next line
 robobo = Robobo('10.113.36.163')
