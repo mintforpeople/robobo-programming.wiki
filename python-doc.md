@@ -28,23 +28,14 @@ The library runs with **Python 3**, so it must be installed before using the lib
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/install_python.png" alt="How to install Python">
 </p>
 
-The library depends on the **websocket-client** library, so it also must be installed. To do so, once you have installed Python 3, go to the terminal in Visual Studio Code and type:
-
-```
-pip install websocket-client
-```
-
-If you can't see the terminal, click 'View' on the upper menu and select 'Terminal'.
-
-<p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/install_websocket-client.png" alt="How to install websocket-client">
-</p>
-
-Finally, instal:
+The library depends on the **websocket-client** library, so it also must be installed. To do so, once you have installed Python 3, go to the terminal in Visual Studio Code and type the following command to install the robobopy library:
 
 ```
 pip install robobopy
 ```
+
+If you can't see the terminal, click 'View' on the upper menu and select 'Terminal'.
+
 
 ## Setting up your Robobo robot
 
