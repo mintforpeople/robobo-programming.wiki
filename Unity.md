@@ -18,7 +18,7 @@ The simulator is fully functional although it is still in beta version, so some 
 
 [Windows](https://aiplus-app.theroboboproject.com/RoboboSimulator-1.1.5-CE-Win64.zip): unzip the file and execute the file "Robobo Simulator Win64.exe"
 
-[Linux](https://aiplus-app.theroboboproject.com/RoboboSimulator-1.1.3-CE-Linux.zip): unzip the file and execute the "Robobo Simulator Linux.x86_64" by double clicking or through a window terminal
+[Linux](https://aiplus-app.theroboboproject.com/RoboboSimulator-1.1.5-CE-Linux.zip): unzip the file and execute the "Robobo Simulator Linux.x86_64" by double clicking or through a window terminal
 
 ## Basic use
 
