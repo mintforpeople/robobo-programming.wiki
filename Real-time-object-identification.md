@@ -74,8 +74,8 @@ def SayDetectObject( ):
     print(text)
     rob.sayText(text)
 
-    for i in range(10):
-        SayDetectObject( )
+for i in range(10):
+    SayDetectObject( )
 
 ```
 The following image shows the script output (bottom) when the robot detects a bottle that is placed in front of it as shown in the top part. The detection box has been drawn with the values returned by the method (X, Y, height and width):
