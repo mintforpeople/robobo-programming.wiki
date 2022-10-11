@@ -10,15 +10,15 @@
    </tr> 
 </table>
 
-For these reasons, it was decided to develop our own simulator using Unity technology, which allows us to create a realistic and computationally light simulation, as well as allowing the simulator to run in a browser. It should be noted here that Unity is used as a development engine for many video games, so it has usability and aesthetics similar to these, something that makes its acceptance by students greater. 
+For these reasons, it was decided to develop our own simulator using Unity technology, which allows us to create a realistic and computationally light simulation, as well as allow the simulator to run in a browser. It should be noted here that Unity is used as a development engine for many video games, so it has usability and aesthetics similar to these, something that makes its acceptance by students greater. 
 
 The simulator is fully functional although it is still in beta version, so some bugs could arise. The last version can be downloaded from the following links depending on your computer OS:
 
-[MacOS](https://aiplus-app.theroboboproject.com/RoboboSimulator-2.5.0-CE-Mac.zip): unzip the file and execute the app file. It could be necessary to launch it by pressing the CTRL button while double clicking on the file, only for the first time.
+[MacOS](https://aiplus-app.theroboboproject.com/RoboboSimulator-2.5.1-CE-Mac.zip): unzip the file and execute the app file. It could be necessary to launch it by pressing the CTRL button while double clicking on the file, only for the first time.
 
-[Windows](https://aiplus-app.theroboboproject.com/RoboboSimulator-2.5.0-CE-Win64.zip): unzip the file and execute the file "Robobo Simulator Win64.exe"
+[Windows](https://aiplus-app.theroboboproject.com/RoboboSimulator-2.5.1-CE-Win64.zip): unzip the file and execute the file "Robobo Simulator Win64.exe"
 
-[Linux](https://aiplus-app.theroboboproject.com/RoboboSimulator-2.5.0-CE-Linux.zip): unzip the file and execute the "Robobo Simulator Linux.x86_64" by double clicking or through a window terminal
+[Linux](https://aiplus-app.theroboboproject.com/RoboboSimulator-2.5.1-CE-Linux.zip): unzip the file and execute the "Robobo Simulator Linux.x86_64" by double clicking or through a window terminal
 
 ## Basic use
 
