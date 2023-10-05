@@ -30,6 +30,7 @@
     * [Gazebo](https://github.com/mintforpeople/robobo-programming/wiki/Gazebo) 
     * [CoppeliaSim](https://github.com/mintforpeople/robobo-programming/wiki/CoppeliaSim)
     * [RoboboSim](https://github.com/mintforpeople/robobo-programming/wiki/Unity)
+        * [robobsim.py library](https://github.com/mintforpeople/robobo-programming/wiki/robobosimpy)
 
 #### Robobo Challenges
 * [Smart City Framework](https://github.com/mintforpeople/robobo-programming/wiki/RoboboSmartCity)
