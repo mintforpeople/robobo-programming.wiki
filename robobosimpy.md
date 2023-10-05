@@ -38,8 +38,8 @@ Sets the location of the specified robot.
 
 **Parameters**:
 - robot_id (int): The ID of the robot. This parameter is incremental and starts at 0.
-- position (dict): Dictionary with the coordinates (x, y, z) of the target position. If not specified, the position is maintained.
-- rotation (dict): The ID of the robot. This parameter is incremental and starts at 0.
+- position (dict): Dictionary with the coordinates (x, y, z) of the target position. If not specified, the current position is kept.
+- rotation (dict): The ID of the robot. This parameter is incremental and starts at 0. If not specified, the current rotation is kept.
 
 
 ## Sample code
