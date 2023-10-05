@@ -20,7 +20,6 @@ pip install robobosim
 ## Library methods description
 
 ### connect()
--------------
 Establishes the connection to the simulator.
 
 **Parameters**:
@@ -28,7 +27,6 @@ Establishes the connection to the simulator.
 
 
 ### getRobotLocation(robot_id)
----------------------------
 Returns the location, in global coordinates, of the specified robot.
 
 **Parameters**:
@@ -36,7 +34,6 @@ Returns the location, in global coordinates, of the specified robot.
 
 
 ### setRobotLocation(robot_id, position=None, rotation=None)
---------------------------------------------------------
 Sets the location of the specified robot.
 
 **Parameters**:
