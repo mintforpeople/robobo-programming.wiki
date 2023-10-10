@@ -65,7 +65,7 @@ sim.wait(0.5)
 pos = loc['position']
 pos["x"] -= 20
 sim.setRobotLocation(0, loc['position'])
-sim.wait(0.5)
+sim.wait(1)
 
 # Reset the simulation
 sim.resetSimulation()
