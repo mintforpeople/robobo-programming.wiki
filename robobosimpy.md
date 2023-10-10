@@ -41,6 +41,11 @@ Sets the location of the specified robot.
 - position (dict): Dictionary with the coordinates (x, y, z) of the target position. If not specified, the current position is kept.
 - rotation (dict): The ID of the robot. This parameter is incremental and starts at 0. If not specified, the current rotation is kept.
 
+### resetSimulation()
+Resets the state of the current simulation running on RoboboSim.
+
+**Parameters**:
+- This method does not receive any parameters.
 
 ## Sample code
 
