@@ -47,7 +47,7 @@ The simulator is fully functional although it is still in beta version, so some 
 
 ### Connection from Scratch
 
-Once you [launched the simulator](#first-steps):
+Once you launched the simulator:
 
 - Launch Chrome or Firefox and open our Scratch 3 interface: http://scratch.theroboboproject.com 
 - Connect Scratch 3 and RoboboSim:
