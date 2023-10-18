@@ -33,7 +33,7 @@
         * [Download](#download)
         * [First steps](#first-steps)
         * [RoboboSim Interface](#robobosim-interface)
-        * [RoboboSim.py Library](#robobosim-library)
+        * [RoboboSim.py Library](https://github.com/mintforpeople/robobo-programming/wiki/robobosimpy)
 
 #### Robobo Challenges
 * [Smart City Framework](https://github.com/mintforpeople/robobo-programming/wiki/RoboboSmartCity)

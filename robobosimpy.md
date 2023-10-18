@@ -1,4 +1,4 @@
-# robobosim.py library
+# Robobosim.py library
 
 Robobosim.py is the library used to directly interact with the functions exclusive to the [simulator](https://github.com/mintforpeople/robobo-programming/wiki/Unity) for the Robobo educational robot (http://www.theroboboproject.com) in the Python language.
 
