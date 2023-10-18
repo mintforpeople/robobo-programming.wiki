@@ -58,7 +58,8 @@ Once you launched the simulator:
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/scratch_connection.png" width="400" 
 </p>
 
-If you need further information about the use of Robobo with Scracth you can check the <a target="_blank" href="http://education.theroboboproject.com/en/scratch3">Scratch documentation</a>.
+If you need further information about the use of Robobo with Scracth you can check the [Scratch documentation](http://education.theroboboproject.com/en/scratch3).
+
 
 ### Connection from Python
 
