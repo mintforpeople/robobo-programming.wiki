@@ -1,12 +1,5 @@
 
 # RoboboSim
-<center>
-
-| [Introduction](#introduction) - [Download](#download) - [First steps](#first-steps) - [RoboboSim Interface](#robobosim-interface) - [RoboboSim Library](#robobosim-library) - [Acknowledgement](#acknowledgement)
-|-|
-
-</center>
-
 
 ## Introduction
 
