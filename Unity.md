@@ -133,6 +133,12 @@ Meaning of the icons, from left to right:
 - **Centered/Free**: Toggles the control mode of the camera to be always located on the position of the robot in the world, following it when it moves, or to be fixed on the desired point, being able to move and rotate it with the mouse.
 - **Robobo's Eye**: Activates and deactivates the robot's perspective interface, which allows us to see the phone's camera and Robobo's expression in real time, as well as interacting on Robobo's face with the mouse, simulating touches and gestures on the phone's screen.
 
+## Tutorial with first steps
+ 
+You can follow the steps in this pdf file to configure RoboboSim in Python, and start solving some basic challenges
+
+[RoboboSim QuickStart](https://github.com/mintforpeople/robobo-programming/wiki/RoboboSim.pdf)
+
 ## RoboboSim library
 
 The simulator provides a Python library named Robobosim.py that can be used to directly interact with the simulator. More information can be found in the [Robobosim.py library documentation](https://github.com/mintforpeople/robobo-programming/wiki/robobosimpy).
