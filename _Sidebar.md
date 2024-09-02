@@ -30,9 +30,9 @@
     * [Gazebo](https://github.com/mintforpeople/robobo-programming/wiki/Gazebo) 
     * [CoppeliaSim](https://github.com/mintforpeople/robobo-programming/wiki/CoppeliaSim)
     * [RoboboSim](https://github.com/mintforpeople/robobo-programming/wiki/Unity)
-        * [Download](#download)
-        * [First steps](#first-steps)
-        * [RoboboSim Interface](#robobosim-interface)
+        * [Download](https://github.com/mintforpeople/robobo-programming/wiki/Unity#download)
+        * [First steps](https://github.com/mintforpeople/robobo-programming/wiki/Unity#first-steps)
+        * [RoboboSim Interface](https://github.com/mintforpeople/robobo-programming/wiki/Unity#robobosim-interface)
         * [RoboboSim.py Library](https://github.com/mintforpeople/robobo-programming/wiki/robobosimpy)
 
 #### Robobo Challenges
