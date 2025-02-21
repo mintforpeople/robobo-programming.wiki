@@ -18,11 +18,11 @@ For these reasons, it was decided to develop our own simulator using Unity techn
 
 The simulator is fully functional although it is still in beta version, so some bugs could arise. The last version can be downloaded from the following links depending on your computer OS:
 
-[MacOS](https://aiplus-app.theroboboproject.com/RoboboSimulator-2.15.4fix2-CE-Mac.zip): unzip the file and execute the app file. It could be necessary to launch it by pressing the CTRL button while double clicking on the file, only for the first time.
+[MacOS](https://aiplus-app.theroboboproject.com/RoboboSimulator-2.16-CE-Mac.zip): unzip the file and execute the app file. It could be necessary to launch it by pressing the CTRL button while double clicking on the file, only for the first time.
 
-[Windows](https://aiplus-app.theroboboproject.com/RoboboSimulator-2.15.4fix2-CE-Win64.zip): unzip the file and execute the file "Robobo Simulator Win64.exe"
+[Windows](https://aiplus-app.theroboboproject.com/RoboboSimulator-2.16-CE-Win64.zip): unzip the file and execute the file "Robobo Simulator Win64.exe"
 
-[Linux](https://aiplus-app.theroboboproject.com/RoboboSimulator-2.15.4fix2-CE-Linux.zip): unzip the file and execute the "Robobo Simulator Linux.x86_64" by double clicking or through a window terminal
+[Linux](https://aiplus-app.theroboboproject.com/RoboboSimulator-2.16-CE-Linux.zip): unzip the file and execute the "Robobo Simulator Linux.x86_64" by double clicking or through a window terminal
 
 ## First steps
 
