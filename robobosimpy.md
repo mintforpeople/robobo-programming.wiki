@@ -149,18 +149,21 @@ sim = RoboboSim(IP)
 sim.connect()
 
 sim.wait(0.5)
+
 # Get the interactable objects of the scene
+# These come as a dict that can be indexed by the object's name
+# For the sake of simplicity we'll just convert it to a list and grab the first one available
 objects = sim.getObjects()
-if objects != None and len(objects) > 0:
+if objects is not None and len(objects) > 0:
     # Get the first object of the list, provided that there is at least one
-    object_one = objects[0]
+    object_one = list(objects)[0]
     print(object_one)
     # Get the object's absolute position
     loc = sim.getObjectLocation(object_one)
     print(loc["position"])
     sim.wait(0.5)
 
-    # Move the selected object +50mm in the X axis
+    # Move the selected object +50 mm along the X axis
     pos = loc['position']
     pos["x"] += 50
     sim.setObjectLocation(object_one, loc['position'])
