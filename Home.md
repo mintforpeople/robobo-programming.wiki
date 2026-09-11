@@ -30,7 +30,7 @@ We highly recommend to use one of these three programming options, that are cont
 
 ## Important considerations
 
-1. All the previous languages are compatible with _Android_ smartphones. iOS devices can be used in Robobo only through ROS2.
+1. All the previous languages and ROS 2 virtual nodes are compatible with _Android_ smartphones.
 
 2. The _block programs_, _python programs_ and _ROS programs_ run in a computer that remotely commands the robot. Only _Native programs_ can be run onboard the robot's smartphone, and thus make it fully autonomous. In this case, Java Android should be used. 
 

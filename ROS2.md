@@ -1,42 +1,46 @@
 # ROS 2
 
-This user manual describes how to program the Robobo robot using ROS 2 (Robot Operating System version 2). This manual assumes some basic knowledge of the use of ROS and ROS 2 and its main concepts and focuses exclusively on the particular description of how to use Robobo with ROS 2.
+This user manual describes how to program the Robobo robot using **ROS 2 (Robot Operating System 2)** with the modern [robobo_ros2](https://github.com/rodrigo-mintin/robobo_ros2) repository.
 
-In order to use the Robobo educational robot from ROS 2, it is required to install and use the the 
-<a href="https://play.google.com/store/apps/details?id=com.mintforpeople.robobo.app.ros2.robobodeveloper" target="_blank"> Robobo Developer ROS2 Android app</a>.
+The `robobo_ros2` project implements high-performance **Virtual ROS 2 Nodes** written in Python (`rclpy`) tested on modern distributions such as **ROS 2 Jazzy** and **ROS 2 Humble**. It connects seamlessly to the entire Robobo ecosystem:
+* **Physical Robobo Robots:** Connects over Wi-Fi/IP to the official Robobo mobile app running on an Android smartphone mounted on the robotic base.
+* **Unity Robobo Simulator:** Fully compatible with the [Unity Robobo Simulator (RoboboSim)](https://github.com/mintforpeople/robobo-programming/wiki/Unity). The simulator is accessible through its IP address:
+  - **`localhost`** or **`127.0.0.1`** when running ROS 2 natively on the same host machine.
+  - **`host.docker.internal`** when the ROS 2 virtual nodes are launched from within a **Docker container** to bridge into the simulator running on the host OS.
+  - Supports single-robot and multi-robot simulations using the `robot_id` parameter.
 
+---
 
-In summary, this manual describes:
-* How to install and configure the Robobo Developer ROS2 apps on Android or iOS smartphones. These applications make the Robobo robot compatible with ROS 2.
-* List and describe all the messages that can be exchanged between a ROS 2 program and the robot, in order to control its actuators and access its sensors.
+## What's Included?
 
-As you will see in this manual, ROS 2 programs for the Robobo robot can not be run "inside" the robot, they must be run in a remote computer (or even a Raspberry Pi or any other small computer). Robobo exposes different ROS 2 nodes so that developers can write ROS 2 programs as remote nodes that interact with Robobo.
+* **Robotic Base (ROB):** 
+  - Standard differential drive velocity control (`cmd_vel`) with safety watchdog timeout.
+  - Odometry publisher (`odom`) and dynamic TF broadcaster (`odom` $\rightarrow$ `base_footprint`).
+  - 8 Infrared (IR) distance sensors (published as raw readings and standard `sensor_msgs/Range`).
+  - Base battery level monitoring.
+  - Pan and tilt motor position monitoring, synchronous services, and asynchronous actions with progress feedback.
+  - Wheel position encoders, speed monitoring, and movement services/actions (`MoveWheelsTime`, `MoveWheelsDegrees`, etc.).
+  - Multi-LED RGB color control services.
 
-The following sections provide all the detailed information required to use ROS with Robobo:
-* [Robobo Developer ROS 2 app](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Developer-ROS2-Android)
+* **Smartphone Modules:**
+  - Standard ROS 2 IMU (`sensor_msgs/Imu`) with orientation quaternions and linear acceleration.
+  - Camera video streaming (`sensor_msgs/Image` and `sensor_msgs/CameraInfo`) with front/back camera switching.
+  - Computer vision pipelines: ArUco marker tracking, QR code detection, color blob tracking, and real-time object recognition.
+  - Audio and speech: Text-to-Speech (`say_text`), sound effects, musical notes playback, ambient noise SPL level (dB), and musical note detection.
+  - Interaction: Touchscreen tap and fling gesture event detection, and facial emotion display.
 
-* [Configuration](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS2)
-* [Robobo Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services-ROS2)
-* [Robobo Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors-ROS2)
+---
 
+## Documentation Sections
 
-***
-<!-- 
-    ROSIN acknowledgement from the ROSIN press kit
-    @ https://github.com/rosin-project/press_kit
--->
+* **[Configuration & Quickstart](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS2)**  
+  Installation of `robobo_ros2` and `robobo_ros2_interfaces`, workspace setup, launch files, parameter configuration, Docker vs host Unity simulator IP setup, running the demo, and CLI usage.
 
-<a href="http://rosin-project.eu">
-  <img src="http://rosin-project.eu/wp-content/uploads/rosin_ack_logo_wide.png" 
-       alt="rosin_logo" height="60" >
-</a>
+* **[Robobo Topics and Sensors](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors-ROS2)**  
+  Complete reference for all published topics, message formats, sensor ranges, frame IDs, and data structures.
 
-Supported by ROSIN - ROS-Industrial Quality-Assured Robot Software Components.  
-More information: <a href="http://rosin-project.eu">rosin-project.eu</a>
+* **[Robobo Services and Actions](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services-ROS2)**  
+  Comprehensive catalog of all ROS 2 services and actions for base actuation, movement, audio, camera, vision, and emotion control.
 
-<img src="http://rosin-project.eu/wp-content/uploads/rosin_eu_flag.jpg" 
-     alt="eu_flag" height="45" align="left" >  
-
-This project has received funding from the European Union’s Horizon 2020  
-research and innovation programme under grant agreement no. 732287. 
-
+* **[Android Setup](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Developer-ROS2-Android)**  
+  Guide to setting up the Robobo Android application, Bluetooth pairing, and network connection.

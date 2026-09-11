@@ -1,152 +1,426 @@
-# Robobo Services
+# Robobo ROS 2 Services and Actions
 
-Robobo provides a set of ROS 2 services in order to command the robot.
-The following command/actuation services are available:
+In [robobo_ros2](https://github.com/rodrigo-mintin/robobo_ros2), robot actuation and control are exposed through **ROS 2 Services** and **ROS 2 Actions**.
 
-
-* **/move_wheels**: Moves the wheels of the Robobo base.
-* **/reset_wheels**: Resets the encoders of the wheels to 0.
-* **/move_pantilt**: Moves the Pan and/or Tilt mechanisms of the Robobo base.
-* **/talk**: Says a text using the Text-to-Speech engine of the robot.
-* **/play_sound**: Plays a sound from a predefined set of sounds.
-* **/set_camera**: Selects the camera, front or back.
-* **/set_emotion**: Changes the emotion (face) of the robot.
-* **/set_led**: Changes the color of one led of the Robobo base.
-* **/set_sensor_frequency**: Changes the notification frequency of all the sensors (topics) of the Robobo robot.
-
-The complete list of services can be obtained with the "ros2 service list" command, which is also a powerful tool to explore and try the different services.
-
-It is important to note that, in general, any new call to one particular service will immediately cancel a previous unfished order. So, for example, if we call 'move_wheels' when a previous movement command is not finished, Robobo will start executing the new command, thus changing the movement without stopping.
-
-***
-
-## **/move_wheels** ##
-
-Service of type 'robobo_msgs/MoveWheels' that commands the robot to move the wheels at a specified 'speed' during some 'time'.
-
-When the requested movement command finishes moving, a notification is published in the topic '/unlock/move', so that clients can know when a movement has finished. In order to use this functionality, clients must provide a unique 'blockid' for each MoveWheels request, and monitor the '/robot/unlock/move' topic until an unlock message is published with the specified 'blockid'.
-
-***Arguments***
-
-* *lspeed*: Speed of the left wheel in the range 0..100.
-* *rspeed*: Speed of the right wheel in the range 0..100.
-* *time*: Duration of the movement in milliseconds.
-* *blockid*: A unique 'blockid' for end-of-movement notification at /unlock/move topic.
+* **Services** are synchronous request/response interfaces suitable for quick configuration, parameter updates, or immediate actions.
+* **Actions** are asynchronous, goal-oriented interfaces suited for longer-duration robot movements. They provide continuous feedback (e.g. progress percentage, elapsed time, current angle), support preemptive cancellation, and report final success status.
 
 ---
 
-## **/reset_wheels** ##
+## Namespace Organization
 
-Service of type 'robobo_msgs/ResetWheels' to reset the wheel encoder positions to 0. After calling this service both encoders (topic /wheels) will start again in position 0.
-
-***Arguments***
-
-No arguments.
-
----
-
-## **/move_pantilt** ##
-
-Service of type 'robobo_msgs/MovePanTilt' that commands the robot to move the smartphone holder in the vertical (tilt) and horizontal (pan) axis.
-
-Allows to move the pan, the tilt, or both with one call. Each of the movement commands is only executed if its unlockId is greater than 0. So, if you only want to move the pan, let the 'tiltUnlockid = 0', and if you only want to move the tilt, let 'panUnlockId = 0'.
-
-***Arguments***
-
-* *panPos*: Angle to position the pan at. Range: 11 .. 343.
-* *panSpeed*: Movement speed for the pan mechanism. Range: 0 .. 100.
-* *panUnlockId*: A unique 'blockid' for end-of-movement notification at /unlock/move topic. Must be greater that 0 to move.
-* *tiltPos*: Angle to position the tilt at. Range: 26 .. 109.
-* *tiltSpeed*: Movement speed for the tilt mechanism. Range: 0 .. 100.
-* *tiltUnlockId*: A unique 'blockid' for end-of-movement notification at /unlock/move topic. Must be greater that 0 to move.
-
-At the end of each movement (pan and tilt) an unlock message with 'unlockId = panUnlockId' or 'unlockId = tiltUnlockId' will be published in '/unlock/move' to notify the end of the movement event.
+All services and actions are structured under the robot's namespace:
+```
+/robobo/robot_<robot_name>/base/...
+/robobo/robot_<robot_name>/smartphone/...
+```
+*(Default assumes `<robot_name>` is `'0'`)*.
 
 ---
 
-## **/talk** ##
+## Quick Reference Summary
 
-Service of type 'robobo_msgs/Talk' that commands the robot to say a text using Text-to-Speech (TTS).
+### Base Services (`/robobo/robot_<name>/base/...`)
 
-When the robot finishes 'talking' a message is published in the '/unlock/talk' topic to notify interested subscribers. This can be used to, for example, queue one talk command after another.
+| Service Name | Type | Description |
+|---|---|---|
+| `/set_led` | `robobo_ros2_interfaces/srv/SetLed` | Sets color of specific or all base LEDs. |
+| `/move_pan` | `robobo_ros2_interfaces/srv/MovePan` | Commands pan motor to target angle at specified speed. |
+| `/move_tilt` | `robobo_ros2_interfaces/srv/MoveTilt` | Commands tilt motor to target angle at specified speed. |
+| `/move_wheels` | `robobo_ros2_interfaces/srv/MoveWheels` | Commands continuous left and right wheel speeds. |
+| `/move_wheels_time` | `robobo_ros2_interfaces/srv/MoveWheelsTime` | Commands timed wheel movement for a duration (blocking). |
+| `/move_wheels_degrees` | `robobo_ros2_interfaces/srv/MoveWheelsDegrees` | Rotates a specific wheel by target degrees at a speed. |
+| `/stop_wheels` | `robobo_ros2_interfaces/srv/StopWheels` | Immediately stops both wheel motors. |
+| `/reset_wheel_encoders` | `robobo_ros2_interfaces/srv/ResetWheelEncoders` | Resets wheel encoder positions to zero. |
 
-***Arguments***
+### Base Actions (`/robobo/robot_<name>/base/...`)
 
-* *text*: Text to be spoken. 
+| Action Name | Type | Description |
+|---|---|---|
+| `/move_wheels_time` | `robobo_ros2_interfaces/action/MoveWheelsTime` | Asynchronous timed wheel movement with progress and time elapsed feedback. |
+| `/move_pan` | `robobo_ros2_interfaces/action/MovePan` | Asynchronous pan movement with current angle and progress feedback. |
+| `/move_tilt` | `robobo_ros2_interfaces/action/MoveTilt` | Asynchronous tilt movement with current angle and progress feedback. |
 
-----
+### Smartphone Services (`/robobo/robot_<name>/smartphone/...`)
 
-## **/play_sound** ##
-
-Service of type 'robobo_msgs/PlaySound' that commands the robot to play an 'emotion sound' from a set of predefined sounds. 
-
-***Arguments***
-
-* *sound*: Sound to play. Possible values are: moan, purr, angry, approve, disapprove, discomfort, doubtful, laugh, likes, mumble, ouch, thinking, various.
-
-
-----
-
-
-### **/set_camera** ##
-
-Service of type 'robobo_msgs/SetCamera' that commands the robot to change the active camera streamed to '/camera/image/compressed' topic. It is possible to change the camera 'on the fly'.
-
-***Arguments***
-
-* *camera*: '1' for the front camera or '2' to select the back camera. 
-
-----
-
-## **/set_emotion** ##
-
-Service of type 'robobo_msgs/SetEmotion' that commands the robot to change the face shown in the screen.
-
-***Arguments***
-
-* *emotion*: String representing the new emotion. Possible values are: happy, laughing, sad, angry, surprised, normal.
+| Service Name | Type | Description |
+|---|---|---|
+| `/set_emotion` | `robobo_ros2_interfaces/srv/SetEmotion` | Sets the emotional expression on the screen. |
+| `/play_sound` | `robobo_ros2_interfaces/srv/PlaySound` | Plays a predefined sound effect. |
+| `/play_note` | `robobo_ros2_interfaces/srv/PlayNote` | Plays a musical note by frequency/index and duration. |
+| `/say_text` | `robobo_ros2_interfaces/srv/SayText` | Uses Text-to-Speech (TTS) to speak a phrase. |
+| `/camera/set_camera` | `robobo_ros2_interfaces/srv/SetCamera` | Switches between `'front'` and `'back'` cameras. |
+| `/camera/start_camera` | `robobo_ros2_interfaces/srv/StartCamera` | Starts camera streaming. |
+| `/camera/stop_camera` | `robobo_ros2_interfaces/srv/StopCamera` | Stops camera streaming. |
+| `/set_active_color_blobs` | `robobo_ros2_interfaces/srv/SetActiveColorBlobs` | Enables or disables tracking for red, green, blue, and custom blobs. |
+| `/reset_color_blobs` | `robobo_ros2_interfaces/srv/ResetColorBlobs` | Resets the color blob detector. |
+| `/start_object_recognition` | `robobo_ros2_interfaces/srv/StartObjectRecognition` | Activates real-time object classification. |
+| `/stop_object_recognition` | `robobo_ros2_interfaces/srv/StopObjectRecognition` | Deactivates object classification. |
+| `/reset_tap_sensor` | `robobo_ros2_interfaces/srv/ResetTapSensor` | Clears last detected tap event. |
+| `/reset_fling_sensor` | `robobo_ros2_interfaces/srv/ResetFlingSensor` | Clears last detected fling gesture. |
 
 ---
 
+## Base Services in Detail
 
-## **/set_led** ##
+### 1. `/set_led`
+* **Path:** `/robobo/robot_<name>/base/set_led`
+* **Type:** `robobo_ros2_interfaces/srv/SetLed`
+* **Definition:**
+  ```
+  string color      # Target color name
+  string led        # Target LED identifier
+  ---
+  bool success      # True if accepted
+  string message    # Status message
+  ```
+* **Valid `led` values:** `'All'`, `'Front-C'`, `'Front-R'`, `'Front-L'`, `'Front-RR'`, `'Front-LL'`, `'Back-C'`, `'Back-R'`, `'Back-L'`.
+* **Valid `color` values:** `'white'`, `'red'`, `'blue'`, `'cyan'`, `'magenta'`, `'yellow'`, `'green'`, `'orange'`, `'off'`.
 
-Service of type 'robobo_msgs/SetLed' that commands the robot to change the color of one LED of the base.
+**CLI Example:**
+```bash
+ros2 service call /robobo/robot_0/base/set_led robobo_ros2_interfaces/srv/SetLed "{led: 'Front-C', color: 'RED'}"
+```
 
-***Arguments***
+---
 
-* *id*: String representing the 'id' of the led to change color. Possible values are: Front-C, Front-R, Front-RR, Front-L, Front-LL, Front-C, Back-R, Back-L, all.
-* *color*: String representing the color. Possible values are: white, red, blue, cyan, magenta, yellow, green, orange, off.
+### 2. `/move_pan` & `/move_tilt`
+* **Paths:**
+  - `/robobo/robot_<name>/base/move_pan` (`robobo_ros2_interfaces/srv/MovePan`)
+  - `/robobo/robot_<name>/base/move_tilt` (`robobo_ros2_interfaces/srv/MoveTilt`)
+* **MovePan Definition:**
+  ```
+  int32 angle       # Pan angle
+  int32 speed       # Speed (1–100, default 50)
+  ---
+  bool success
+  ```
+* **MoveTilt Definition:**
+  ```
+  float32 angle     # Tilt angle
+  float32 speed     # Speed (1–100, default 50)
+  ---
+  bool success
+  ```
 
-----
+**CLI Example:**
+```bash
+ros2 service call /robobo/robot_0/base/move_pan robobo_ros2_interfaces/srv/MovePan "{angle: 45, speed: 30}"
+ros2 service call /robobo/robot_0/base/move_tilt robobo_ros2_interfaces/srv/MoveTilt "{angle: 20.0, speed: 25.0}"
+```
 
+---
 
-## **/set_sensor_frequency** ##
+### 3. `/move_wheels`
+* **Path:** `/robobo/robot_<name>/base/move_wheels`
+* **Type:** `robobo_ros2_interfaces/srv/MoveWheels`
+* **Definition:**
+  ```
+  float32 right_speed   # Right wheel speed (-100.0 to 100.0)
+  float32 left_speed    # Left wheel speed (-100.0 to 100.0)
+  ---
+  bool success
+  ```
 
-Service of type 'robobo_msgs/SetSensorFrequency' that commands the robot to change the frequency of notification of all the sensors of the robot. 
+**CLI Example:**
+```bash
+ros2 service call /robobo/robot_0/base/move_wheels robobo_ros2_interfaces/srv/MoveWheels "{right_speed: 30.0, left_speed: 30.0}"
+```
 
-Sensor notifications are only sent when there are changes, this service modifies the thresholds used to filter notifications in order to reduce network bandwidth. A higher notification frequency reduces the filter thresholds and completely eliminates them at MAX value. Furthermore, in some sensors, high frequencies also modify the maximum number of messages per second of a particular sensor. Again, MAX runs the sensors at full speed.
+---
 
-***Arguments***
+### 4. `/move_wheels_time`
+* **Path:** `/robobo/robot_<name>/base/move_wheels_time`
+* **Type:** `robobo_ros2_interfaces/srv/MoveWheelsTime`
+* **Definition:**
+  ```
+  float32 right_speed   # Right wheel speed (-100.0 to 100.0)
+  float32 left_speed    # Left wheel speed (-100.0 to 100.0)
+  float32 time          # Duration in seconds
+  ---
+  bool success
+  ```
 
-* *frequency*: String representing the frequency, one of: 'LOW', 'NORMAL', 'HIGH' or 'MAX' (MAX is the default at startup).
+---
 
-***
-<!-- 
-    ROSIN acknowledgment from the ROSIN press kit
-    @ https://github.com/rosin-project/press_kit
--->
+### 5. `/move_wheels_degrees`
+* **Path:** `/robobo/robot_<name>/base/move_wheels_degrees`
+* **Type:** `robobo_ros2_interfaces/srv/MoveWheelsDegrees`
+* **Definition:**
+  ```
+  string wheel      # 'L' (Left) or 'R' (Right)
+  float32 speed     # Movement speed (1.0 to 100.0)
+  float32 degrees   # Number of degrees to rotate
+  ---
+  bool success
+  ```
 
-<a href="http://rosin-project.eu">
-  <img src="http://rosin-project.eu/wp-content/uploads/rosin_ack_logo_wide.png" 
-       alt="rosin_logo" height="60" >
-</a>
+**CLI Example:**
+```bash
+ros2 service call /robobo/robot_0/base/move_wheels_degrees robobo_ros2_interfaces/srv/MoveWheelsDegrees "{wheel: 'R', speed: 20.0, degrees: 360.0}"
+```
 
-Supported by ROSIN - ROS-Industrial Quality-Assured Robot Software Components.  
-More information: <a href="http://rosin-project.eu">rosin-project.eu</a>
+---
 
-<img src="http://rosin-project.eu/wp-content/uploads/rosin_eu_flag.jpg" 
-     alt="eu_flag" height="45" align="left" >  
+### 6. `/stop_wheels`
+* **Path:** `/robobo/robot_<name>/base/stop_wheels`
+* **Type:** `robobo_ros2_interfaces/srv/StopWheels`
+* **Definition:**
+  ```
+  ---
+  bool success
+  ```
 
-This project has received funding from the European Union’s Horizon 2020  
-research and innovation programme under grant agreement no. 732287. 
+---
+
+### 7. `/reset_wheel_encoders`
+* **Path:** `/robobo/robot_<name>/base/reset_wheel_encoders`
+* **Type:** `robobo_ros2_interfaces/srv/ResetWheelEncoders`
+* **Definition:**
+  ```
+  ---
+  bool success
+  ```
+
+---
+
+## Base Actions in Detail
+
+Actions provide asynchronous execution, live progress feedback, and can be cancelled at any point during motion.
+
+### 1. `/move_wheels_time`
+* **Path:** `/robobo/robot_<name>/base/move_wheels_time`
+* **Type:** `robobo_ros2_interfaces/action/MoveWheelsTime`
+* **Definition:**
+  ```
+  # Goal
+  float32 right_speed
+  float32 left_speed
+  float32 time              # Time in seconds
+  ---
+  # Result
+  bool success
+  ---
+  # Feedback
+  float32 progress          # Progress from 0.0 to 1.0
+  float32 time_elapsed      # Time elapsed in seconds
+  ```
+
+**CLI Example:**
+```bash
+ros2 action send_goal --feedback /robobo/robot_0/base/move_wheels_time robobo_ros2_interfaces/action/MoveWheelsTime "{right_speed: 50.0, left_speed: 50.0, time: 3.0}"
+```
+
+---
+
+### 2. `/move_pan`
+* **Path:** `/robobo/robot_<name>/base/move_pan`
+* **Type:** `robobo_ros2_interfaces/action/MovePan`
+* **Definition:**
+  ```
+  # Goal
+  float32 angle             # Target angle in degrees
+  float32 speed             # Motor speed (1.0 to 100.0)
+  ---
+  # Result
+  bool success
+  ---
+  # Feedback
+  float32 current_angle     # Current motor position in degrees
+  float32 progress          # Progress from 0.0 to 1.0
+  ```
+
+**CLI Example:**
+```bash
+ros2 action send_goal --feedback /robobo/robot_0/base/move_pan robobo_ros2_interfaces/action/MovePan "{angle: 90.0, speed: 30.0}"
+```
+
+---
+
+### 3. `/move_tilt`
+* **Path:** `/robobo/robot_<name>/base/move_tilt`
+* **Type:** `robobo_ros2_interfaces/action/MoveTilt`
+* **Definition:**
+  ```
+  # Goal
+  float32 angle             # Target angle in degrees
+  float32 speed             # Motor speed (1.0 to 100.0)
+  ---
+  # Result
+  bool success
+  ---
+  # Feedback
+  float32 current_angle     # Current motor position in degrees
+  float32 progress          # Progress from 0.0 to 1.0
+  ```
+
+**CLI Example:**
+```bash
+ros2 action send_goal --feedback /robobo/robot_0/base/move_tilt robobo_ros2_interfaces/action/MoveTilt "{angle: 30.0, speed: 20.0}"
+```
+
+---
+
+## Smartphone Services in Detail
+
+### 1. `/set_emotion`
+* **Path:** `/robobo/robot_<name>/smartphone/set_emotion`
+* **Type:** `robobo_ros2_interfaces/srv/SetEmotion`
+* **Definition:**
+  ```
+  string emotion
+  ---
+  bool success
+  ```
+* **Supported values:** `'happy'`, `'laughing'`, `'sad'`, `'angry'`, `'surprised'`, `'normal'`.
+
+---
+
+### 2. `/play_sound`
+* **Path:** `/robobo/robot_<name>/smartphone/play_sound`
+* **Type:** `robobo_ros2_interfaces/srv/PlaySound`
+* **Definition:**
+  ```
+  string sound
+  ---
+  bool success
+  ```
+* **Supported values:** `'moan'`, `'purr'`, `'angry'`, `'approve'`, `'disapprove'`, `'discomfort'`, `'doubtful'`, `'laugh'`, `'likes'`, `'mumble'`, `'ouch'`, `'thinking'`, `'various'`.
+
+---
+
+### 3. `/play_note`
+* **Path:** `/robobo/robot_<name>/smartphone/play_note`
+* **Type:** `robobo_ros2_interfaces/srv/PlayNote`
+* **Definition:**
+  ```
+  int32 note        # Frequency or MIDI note number
+  float32 duration  # Duration in seconds
+  bool wait         # Wait until playback finishes
+  ---
+  bool success
+  ```
+
+---
+
+### 4. `/say_text`
+* **Path:** `/robobo/robot_<name>/smartphone/say_text`
+* **Type:** `robobo_ros2_interfaces/srv/SayText`
+* **Definition:**
+  ```
+  string text       # Text to speak using TTS
+  bool wait         # Wait until speech finishes
+  ---
+  bool success
+  ```
+
+**CLI Example:**
+```bash
+ros2 service call /robobo/robot_0/smartphone/say_text robobo_ros2_interfaces/srv/SayText "{text: 'Welcome to Robobo ROS 2', wait: true}"
+```
+
+---
+
+### 5. Camera Services
+* **`/camera/set_camera`** (`robobo_ros2_interfaces/srv/SetCamera`):
+  ```
+  string camera     # 'front' or 'back'
+  ---
+  bool success
+  ```
+* **`/camera/start_camera`** (`robobo_ros2_interfaces/srv/StartCamera`): Starts video streaming.
+* **`/camera/stop_camera`** (`robobo_ros2_interfaces/srv/StopCamera`): Stops video streaming.
+
+---
+
+### 6. Vision & Sensor Control Services
+* **`/set_active_color_blobs`** (`robobo_ros2_interfaces/srv/SetActiveColorBlobs`):
+  ```
+  bool red
+  bool green
+  bool blue
+  bool custom
+  ---
+  bool success
+  ```
+* **`/reset_color_blobs`** (`robobo_ros2_interfaces/srv/ResetColorBlobs`): Clears blob tracking history.
+* **`/start_object_recognition`** & **`/stop_object_recognition`**:
+  Toggles the real-time object classification pipeline.
+* **`/reset_tap_sensor`** & **`/reset_fling_sensor`**:
+  Clears the buffered gesture detection values.
+
+---
+
+## Python Programming Example
+
+The following example demonstrates how to call a service (`SetLed`) and send an action goal (`MoveWheelsTime`) from a Python ROS 2 node, following the design in `sample_demo.py`:
+
+```python
+import rclpy
+from rclpy.node import Node
+from rclpy.action import ActionClient
+
+from robobo_ros2_interfaces.srv import SetLed
+from robobo_ros2_interfaces.action import MoveWheelsTime
+
+class RoboboCommander(Node):
+    def __init__(self):
+        super().__init__('robobo_commander')
+
+        # 1. Service Client
+        self.led_client = self.create_client(
+            SetLed, '/robobo/robot_0/base/set_led'
+        )
+        while not self.led_client.wait_for_service(timeout_sec=1.0):
+            self.get_logger().info('Waiting for /set_led service...')
+
+        # 2. Action Client
+        self.wheels_action_client = ActionClient(
+            self, MoveWheelsTime, '/robobo/robot_0/base/move_wheels_time'
+        )
+        while not self.wheels_action_client.wait_for_server(timeout_sec=1.0):
+            self.get_logger().info('Waiting for /move_wheels_time action server...')
+
+    def set_led(self, led='All', color='GREEN'):
+        req = SetLed.Request()
+        req.led = led
+        req.color = color
+        future = self.led_client.call_async(req)
+        rclpy.spin_until_future_complete(self, future)
+        return future.result()
+
+    def move_timed(self, right_speed=40.0, left_speed=40.0, duration=2.0):
+        goal = MoveWheelsTime.Goal()
+        goal.right_speed = right_speed
+        goal.left_speed = left_speed
+        goal.time = duration
+
+        send_future = self.wheels_action_client.send_goal_async(
+            goal, feedback_callback=self.feedback_callback
+        )
+        rclpy.spin_until_future_complete(self, send_future)
+        goal_handle = send_future.result()
+
+        if not goal_handle.accepted:
+            self.get_logger().error('Movement goal rejected')
+            return False
+
+        result_future = goal_handle.get_result_async()
+        rclpy.spin_until_future_complete(self, result_future)
+        return result_future.result().result.success
+
+    def feedback_callback(self, feedback_msg):
+        self.get_logger().info(f'Progress: {feedback_msg.feedback.progress * 100:.1f}%')
+
+def main():
+    rclpy.init()
+    commander = RoboboCommander()
+    commander.set_led('All', 'BLUE')
+    commander.move_timed(50.0, 50.0, 2.0)
+    commander.set_led('All', 'GREEN')
+    commander.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```

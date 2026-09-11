@@ -1,57 +1,124 @@
-# Robobo Developer ROS2 app
+# Robobo Android Setup for ROS 2
 
-The main element that makes a Robobo a robot compatible with ROS 2 in the Android platform is the application Robobo Developer ROS2.
+In the [robobo_ros2](https://github.com/rodrigo-mintin/robobo_ros2) ecosystem, an Android smartphone acts as the robot's sensory and interaction head, providing the camera, display, microphones, speakers, orientation sensors, and touch interface.
 
-This application implements a proxy over the Robobo framework that makes it compatible with ROS 2. Robobo publishes all their sensors, in raw format, using a set of ROS 2 topics, one for each sensor. The detailed explanation of each topic can be found at [Documentation of Robobo ROS 2 Sensor Topics](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Sensors-ROS2). Regarding robot actuation, Robobo provides a set of ROS 2 services to command its movement and other actions. A detailed explanation can be found at [Documentation of Robobo ROS 2 Services](https://github.com/mintforpeople/robobo-programming/wiki/Robobo-Services-ROS2).
+Rather than running an embedded ROS 2 DDS middleware stack directly on the smartphone, the smartphone runs the standard Robobo mobile app. The ROS 2 virtual nodes in `robobo_ros2` run natively on your workstation or robot computer and communicate with the smartphone over the local Wi-Fi network using the Robobo communication protocol.
 
-## Instalation
+---
 
-Installation of the Robobo Developer ROS2 application for Android must be done directly from the Google Play store on any Android 5.1 or higher compatible device:
+## What You Need
 
-https://play.google.com/store/apps/details?id=com.mintforpeople.robobo.app.ros2.robobodeveloper
+1. **Robobo robotic base** (charged and powered on).
+2. **Android smartphone** running Android 7.0 or higher.
+3. **Wi-Fi network** to which both your computer and smartphone are connected (the network must allow direct communication between devices).
+4. **Workstation or SBC** running ROS 2 with `robobo_ros2` installed.
 
-<p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros2-android-app.png">
-</p>
+---
 
-## Execution
+## Step-by-Step Setup Guide
 
-When you first run the application, it will ask for permission to take photos, record videos, record audio and access multimedia content.
+### 1. Install the Robobo App
 
-The smartphone and the Robobo base must be paired by Bluetooth in order to be able to communicate between them. If the Bluetooth is not activated, the application will show an error a guide you to the Bluetooth configuration screen to enable it. If the desired Robobo base does not appear in the devices list, it may not be paired. Turn on the Robobo base without being connected to the battery charger and go to the Bluetooth configuration screen of the phone, activate the discovery of nearby devices and, when it appears, select it to connect.
+Download and install the **Robobo** mobile app from Google Play:
 
-<p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros2-android-app-1.png" alt="Robobo Developer ROS 2 Android Application screenshot">
-</p>
+* [Robobo on Google Play Store](https://play.google.com/store/apps/details?id=com.mytechia.robobo.app)
 
-To run the application select the Robobo robotic base and press the START button. After this all modules must be running, including the Robobo ROS 2 module which publishes the topics and starts all available services.
-
-The developer must notice that ROS 2 platform no longer uses the concept of ROS MASTER, thus there is no need to set the environment variable ROS_MASTER_URI.
-
-This ROS 2 version of the Robobo Developer application also includes a new user interface, different from the ROS 1 version. This new user interface allows de ROS 2 developer to see some useful monitoring data in real-time (e.g. what the Robobo see in the camera, values of the accelerometer sensors). 
+When launched for the first time, grant all requested permissions (Camera, Microphone, Storage, and Location / Nearby Devices for Bluetooth).
 
 <p align="center">
-<img src="https://github.com/mintforpeople/robobo-programming/wiki/images/ros2-android-app-2.png" width="275" alt="Robobo Developer ROS 2 Android Application screenshot">
+  <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/download_app.png" alt="Download Robobo app">
 </p>
 
-***
-<!-- 
-    ROSIN acknowledgment from the ROSIN press kit
-    @ https://github.com/rosin-project/press_kit
--->
+---
 
-<a href="http://rosin-project.eu">
-  <img src="http://rosin-project.eu/wp-content/uploads/rosin_ack_logo_wide.png" 
-       alt="rosin_logo" height="60" >
-</a>
+### 2. Pair the Robotic Base via Bluetooth
 
-Supported by ROSIN - ROS-Industrial Quality-Assured Robot Software Components.  
-More information: <a href="http://rosin-project.eu">rosin-project.eu</a>
+1. Turn on the Robobo robotic base by pressing the power button on its back. The LEDs on the front will light up red.
+2. On your Android smartphone, open **Settings > Bluetooth**.
+3. Enable Bluetooth and scan for nearby devices.
+4. Select your Robobo base from the list (it will appear with a name corresponding to your base ID).
+5. When prompted for a pairing PIN, enter **`1234`**.
 
-<img src="http://rosin-project.eu/wp-content/uploads/rosin_eu_flag.jpg" 
-     alt="eu_flag" height="45" align="left" >  
+<p align="center">
+  <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/bluetooth.png" alt="Bluetooth pairing">
+</p>
 
-This project has received funding from the European Union’s Horizon 2020  
-research and innovation programme under grant agreement no. 732287. 
+---
 
+### 3. Mount the Smartphone
 
+Insert the smartphone gently into the Robobo base holder. Separate the holder arms with your fingers if necessary and slide the phone down until it is firmly seated in the dock.
+
+---
+
+### 4. Connect to Wi-Fi & Note the IP Address
+
+1. Ensure the smartphone is connected to the same Wi-Fi network as the computer running ROS 2.
+2. Launch the **Robobo** app on the smartphone.
+3. On the startup screen, select your paired Robobo base from the dropdown.
+4. Note the **Device IP address** shown on the screen (for example: `192.168.1.50`).
+
+<p align="center">
+  <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/1573509399-Screenshot_20171027-104254.png" alt="Robobo App Base Selection and IP Address">
+</p>
+
+5. Tap **START** to start the Robobo service on the phone.
+
+---
+
+### 5. Launch ROS 2
+
+On your ROS 2 workstation, start the `robobo_ros2` container node using the IP address from the previous step:
+
+```bash
+# Using ros2 launch
+ros2 launch robobo_ros2 robobo.launch.py ip:=192.168.1.50 robot_name:=0
+
+# Or using ros2 run
+ros2 run robobo_ros2 robobo_container --ros-args -p ip:=192.168.1.50 -p robot_name:=0
+```
+
+Once connected, all base and smartphone topics, services, and actions will be available under `/robobo/robot_0/...`.
+
+---
+
+## Simulation Alternative: Unity Robobo Simulator
+
+If you do not have physical robot hardware or an Android phone available, you can use the [Unity Robobo Simulator (RoboboSim)](https://github.com/mintforpeople/robobo-programming/wiki/Unity), which simulates the base and all smartphone modules.
+
+The virtual ROS 2 nodes can connect to the simulator using its IP address:
+* **Host Machine (Native):** Use `127.0.0.1` or `localhost`:
+  ```bash
+  ros2 launch robobo_ros2 robobo.launch.py ip:=127.0.0.1 robot_name:=0 robot_id:=0
+  ```
+* **Docker Container:** When running ROS 2 nodes from inside Docker, use `host.docker.internal` to reach the simulator on the host:
+  ```bash
+  ros2 launch robobo_ros2 robobo.launch.py ip:=host.docker.internal robot_name:=0 robot_id:=0
+  ```
+
+---
+
+## Troubleshooting
+
+* **Connection Refused / Timeout:**
+  - Verify that both devices are on the same Wi-Fi subnet.
+  - Test connectivity from your computer terminal:
+    ```bash
+    ping 192.168.1.50
+    ```
+  - Ensure that your Wi-Fi router does not have **AP Isolation / Client Isolation** enabled, which prevents devices on the same Wi-Fi from talking to each other.
+  - Check that your computer's firewall is not blocking incoming/outgoing connections.
+
+* **Base Not Responding:**
+  - Verify that the base is powered on and paired via Bluetooth.
+  - Restart the Robobo app on the smartphone and press **START** again.
+
+* **Camera Stream Not Starting:**
+  - Verify that `robobopy_videostream` is installed in your Python environment:
+    ```bash
+    pip install robobopy_videostream
+    ```
+  - Call the camera start service:
+    ```bash
+    ros2 service call /robobo/robot_0/smartphone/camera/start_camera robobo_ros2_interfaces/srv/StartCamera "{}"
+    ```
