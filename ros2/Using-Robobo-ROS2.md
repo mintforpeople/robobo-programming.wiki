@@ -236,8 +236,8 @@ ros2 run robobo_ros2 robobo_container --ros-args --params-file /path/to/sample.y
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `wheel_radius` | `float` | `0.0275` | Wheel radius in meters (27.5 mm). |
-| `track_width` | `float` | `0.10` | Distance between wheels in meters (10 cm). |
+| `wheel_radius` | `float` | `0.032` | Wheel radius in meters (32 mm). |
+| `track_width` | `float` | `0.1435` | Distance between wheels in meters (14.35 cm). |
 | `max_wheel_speed` | `float` | `100.0` | Maximum hardware wheel speed value (0–100). |
 | `max_wheel_rad_s` | `float` | `10.0` | Maximum wheel angular speed in rad/s corresponding to 100% speed. |
 | `cmd_vel_timeout` | `float` | `0.5` | Safety watchdog timeout in seconds for `cmd_vel` velocity commands. Motors stop if no command is received within this window. |
