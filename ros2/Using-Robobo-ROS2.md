@@ -8,16 +8,16 @@ The `robobo_ros2` repository implements **Virtual ROS 2 Nodes** in Python (`rclp
 
 ## Architecture Overview
 
-Rather than running an embedded ROS 2 DDS middleware stack directly on mobile operating systems, `robobo_ros2` runs natively on your computer (Linux, macOS, or Windows), within a Docker container, or on an onboard single-board computer (such as a Raspberry Pi). 
+Rather than running an embedded ROS 2 DDS middleware stack directly on mobile operating systems, `robobo_ros2` runs natively on your computer (Linux, macOS, or Windows), within a Docker container (see [Docker Environment](#docker-environment-pc-robobo)), or on an onboard single-board computer (such as a Raspberry Pi).
 
 ```
 +-------------------------------------------------------------+
 |                     Robobo Ecosystem                        |
 |                                                             |
 |   [Real Robot: Robobo App]       [Unity Robobo Simulator]   |
-|      (Android over Wi-Fi)       (RoboboSim: Host / Docker)  |
+|      (Android over Wi-Fi)          (RoboboSim Simulator)    |
 +------------------------------+------------------------------+
-                               | Network Socket (IP)
+                               | Network Socket (IP / Host)
                                v
 +-------------------------------------------------------------+
 |                 robobo_ros2 (Virtual Nodes)                 |
@@ -47,47 +47,27 @@ The [rodrigo-mintin/robobo_ros2](https://github.com/rodrigo-mintin/robobo_ros2) 
 
 ---
 
-## Unity Robobo Simulator Compatibility
+## Connecting to Robobo (Physical Robot & Simulator)
 
-The `robobo_ros2` virtual nodes are fully compatible with the **Unity Robobo Simulator** ([RoboboSim](https://github.com/mintforpeople/robobo-programming/wiki/Unity)). The simulator simulates both the robotic base (motors, wheels, IR distance sensors, pan/tilt) and the smartphone components (camera, IMU, audio, emotions).
+The `robobo_ros2` virtual nodes communicate with Robobo over a network socket. The connection mechanism is completely **agnostic** to whether you are communicating with a physical robot or the [Unity Robobo Simulator (RoboboSim)](https://github.com/mintforpeople/robobo-programming/wiki/Unity): both expose the exact same network protocol and are controlled via the `ip` parameter.
 
-To connect the virtual nodes to the Unity simulator, configure the `ip` parameter according to your execution environment:
+Specify the `ip` parameter according to your environment:
 
-### 1. Running ROS 2 Natively on Host OS
-When the ROS 2 workspace runs on the same computer as the Unity simulator, the simulator is reached via:
-* **`127.0.0.1`** or **`localhost`**
+| Target Environment | `ip` Value | Example |
+|---|---|---|
+| **Physical Robot** | Wi-Fi IP address shown in the Robobo Android app | `ip:=192.168.1.50` |
+| **Simulator on Same Machine (Localhost)** | `127.0.0.1` or `localhost` | `ip:=127.0.0.1` |
+| **Simulator on Host OS (from Docker Container)** | `host.docker.internal` | `ip:=host.docker.internal` |
 
-```bash
-# Launch with default localhost settings
-ros2 launch robobo_ros2 robobo.launch.py ip:=127.0.0.1 robot_name:=0 robot_id:=0
-```
-
-### 2. Running ROS 2 Inside a Docker Container
-When the ROS 2 nodes run inside a Docker container (a common practice for isolating robotics toolchains), `localhost` inside the container resolves to the container itself, not the host running the Unity simulator.
-
-To connect from inside Docker to the Unity simulator running on your host machine, use:
-* **`host.docker.internal`**
-
-```bash
-# Launch inside a Docker container targeting the host's Unity simulator
-ros2 launch robobo_ros2 robobo.launch.py ip:=host.docker.internal robot_name:=0 robot_id:=0
-
-# Or using ros2 run
-ros2 run robobo_ros2 robobo_container --ros-args -p ip:=host.docker.internal -p robot_name:=0 -p robot_id:=0
-```
-
-> [!NOTE]
-> When starting your Docker container on Linux, ensure host resolution is enabled by passing `--add-host=host.docker.internal:host-gateway` to your `docker run` command if needed. Docker Desktop on Windows and macOS resolves `host.docker.internal` automatically.
-
-### 3. Multi-Robot Simulation
-In Unity simulations with multiple robots, each simulated robot is addressed by its `robot_id` index (`0`, `1`, `2`, ...). You can launch a container node for each robot in distinct namespaces:
+### Multi-Robot Simulation
+When simulating multiple robots in Unity RoboboSim, each simulated robot is identified by its `robot_id` index (`0`, `1`, `2`, ...). You can launch a container node for each robot in distinct namespaces by specifying both `robot_name` and `robot_id`:
 
 ```bash
 # Robot 0
-ros2 launch robobo_ros2 robobo.launch.py ip:=127.0.0.1 robot_name:=0 robot_id:=0
+ros2 launch robobo_ros2 robobo.launch.py ip:=<ROBOBO_IP_OR_HOST> robot_name:=0 robot_id:=0
 
 # Robot 1
-ros2 launch robobo_ros2 robobo.launch.py ip:=127.0.0.1 robot_name:=1 robot_id:=1
+ros2 launch robobo_ros2 robobo.launch.py ip:=<ROBOBO_IP_OR_HOST> robot_name:=1 robot_id:=1
 ```
 
 ---
@@ -147,25 +127,26 @@ call install\setup.bat
 
 ## Running the Robobo Container
 
-The core executable is `robobo_container`. It establishes the connection to the Robobo hardware or Unity simulator and spins up the base node along with all specified smartphone modules.
+The core executable is `robobo_container`. It establishes the connection to the Robobo hardware or simulator and spins up the base node along with all specified smartphone modules.
 
 ### Option 1: Direct Execution (`ros2 run`)
 
-Run the container node passing parameters via command line:
+Run the container node passing the target address and robot identifiers:
 
 ```bash
-ros2 run robobo_ros2 robobo_container --ros-args -p ip:=<IP_ROBOT> -p robot_name:=<ROBOT_NAME> -p robot_id:=<ROBOT_ID>
+ros2 run robobo_ros2 robobo_container --ros-args -p ip:=<ROBOBO_IP_OR_HOST> -p robot_name:=<ROBOT_NAME> -p robot_id:=<ROBOT_ID>
 ```
 
-* **Real Robot** (Android smartphone with IP `192.168.1.50`):
+*Examples:*
+* **Physical Robot:**
   ```bash
   ros2 run robobo_ros2 robobo_container --ros-args -p ip:=192.168.1.50 -p robot_name:=0
   ```
-* **Unity Simulator on Host OS**:
+* **Simulator on Same Machine:**
   ```bash
   ros2 run robobo_ros2 robobo_container --ros-args -p ip:=127.0.0.1 -p robot_name:=0 -p robot_id:=0
   ```
-* **Unity Simulator from inside Docker**:
+* **Simulator from inside Docker:**
   ```bash
   ros2 run robobo_ros2 robobo_container --ros-args -p ip:=host.docker.internal -p robot_name:=0 -p robot_id:=0
   ```
@@ -175,14 +156,8 @@ ros2 run robobo_ros2 robobo_container --ros-args -p ip:=<IP_ROBOT> -p robot_name
 A launch file is provided at `robobo_ros2/launch/robobo.launch.py`:
 
 ```bash
-# Launch with default values (ip: 127.0.0.1, robot_name: '0', robot_id: 0)
-ros2 launch robobo_ros2 robobo.launch.py
-
-# Launch with custom arguments (real robot)
-ros2 launch robobo_ros2 robobo.launch.py ip:=192.168.1.50 robot_name:=my_robot robot_id:=0
-
-# Launch from within Docker targeting the host Unity simulator
-ros2 launch robobo_ros2 robobo.launch.py ip:=host.docker.internal robot_name:=0 robot_id:=0
+# Launch with target address (defaults: ip:='127.0.0.1', robot_name:='0', robot_id:=0)
+ros2 launch robobo_ros2 robobo.launch.py ip:=<ROBOBO_IP_OR_HOST> robot_name:=0 robot_id:=0
 
 # Launch using a YAML parameters configuration file
 ros2 launch robobo_ros2 robobo.launch.py params_file:=/path/to/params.yaml
@@ -227,7 +202,7 @@ ros2 run robobo_ros2 robobo_container --ros-args --params-file /path/to/sample.y
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `ip` | `string` | `'127.0.0.1'` | Target IP address: Android device Wi-Fi IP, `'127.0.0.1'` / `'localhost'` for native Unity RoboboSim, or `'host.docker.internal'` when running in Docker. |
+| `ip` | `string` | `'127.0.0.1'` | Target IP or hostname: Android device Wi-Fi IP (e.g. `'192.168.1.50'`), `'127.0.0.1'` / `'localhost'` for local simulator, or `'host.docker.internal'` when running inside Docker. |
 | `robot_name` | `string` | `'0'` | Robot identifier used in the ROS namespace (`/robobo/robot_<name>/...`). |
 | `robot_id` | `int` | `0` | Robot index for multi-robot simulation in Unity RoboboSim. |
 | `modules` | `list` | *All modules* | List of smartphone modules to load. Supported: `imu`, `brightness`, `speech`, `audio`, `noise`, `emotion`, `camera`, `qr`, `aruco`, `blob`, `object_recognition`, `touch`. |
@@ -253,21 +228,123 @@ The repository includes a ready-to-run demo (`sample_demo`) that tests LEDs, tim
 
 ### Option A: Launch Container and Demo Together
 ```bash
-ros2 launch robobo_ros2 sample_demo.launch.py ip:=<ROBOBO_IP> robot_name:=0 robot_id:=0
+ros2 launch robobo_ros2 sample_demo.launch.py ip:=<ROBOBO_IP_OR_HOST> robot_name:=0 robot_id:=0
 ```
 
 ### Option B: Run Demo Against an Existing Container
 Terminal 1:
 ```bash
-ros2 launch robobo_ros2 robobo.launch.py ip:=<ROBOBO_IP>
+ros2 launch robobo_ros2 robobo.launch.py ip:=<ROBOBO_IP_OR_HOST>
 ```
 
 Terminal 2:
 ```bash
-ros2 run robobo_ros2 sample_demo --ros-args -p ip:=<ROBOBO_IP> -p robot_name:=0
+ros2 run robobo_ros2 sample_demo --ros-args -p ip:=<ROBOBO_IP_OR_HOST> -p robot_name:=0
 ```
 
-*(Replace `<ROBOBO_IP>` with the Android device IP, `127.0.0.1`, or `host.docker.internal`)*
+*(Replace `<ROBOBO_IP_OR_HOST>` with your target address: the Android device IP, `127.0.0.1`, or `host.docker.internal`)*
+
+---
+
+## Docker Environment (pc-robobo)
+
+For convenience and rapid setup, a pre-configured Docker environment package is available:
+
+📦 **[Download pc-robobo-docker.zip](https://raw.githubusercontent.com/wiki/mintforpeople/robobo-programming/pc-robobo-docker.zip)** *(also available locally in the repository root: [pc-robobo-docker.zip](pc-robobo-docker.zip))*
+
+This package provides ready-to-run Docker environments tailored for **Ubuntu**, **Windows**, and **macOS**, eliminating the need to install ROS 2 Jazzy or build packages locally on your host machine.
+
+### What is Included?
+
+* **Base System:** Ubuntu 24.04 with **ROS 2 Jazzy Desktop Full** (`rwthika/ros2:jazzy-desktop-full`).
+* **Pre-compiled Robobo ROS 2 Packages:** The [robobo_ros2](https://github.com/rodrigo-mintin/robobo_ros2) repository is already cloned and built with `colcon` in `/opt/ros/robobo`. The workspace environment setup script (`/opt/ros/robobo/setup.bash`) is automatically sourced in every shell session.
+* **Robotics & AI Stack:** Pre-installed Python libraries: `robobopy`, `robobopy_videostream`, `scipy`, `torch` (PyTorch CPU / CUDA), `stable-baselines3`, and `gymnasium`.
+* **GUI & Graphics Acceleration:**
+  * **Ubuntu:** Configured with Xwayland / X11 display forwarding using secure per-session `MIT-MAGIC-COOKIE-1` cookies. Automatic hardware acceleration detection (`/dev/dri` for Intel/AMD and `docker-compose.nvidia.yml` for NVIDIA GPUs via NVIDIA Container Toolkit).
+  * **Windows:** PowerShell automation scripts (`start.ps1`, `build.ps1`, `terminal.ps1`) with display forwarding support (WSLg / VcXsrv) and optional NVIDIA GPU acceleration.
+  * **macOS:** XQuartz display forwarding integration.
+* **Persistent Workspace:** The folder `docker-ros/ws` in each OS directory is mounted to `/docker-ros/ws` inside the container. Any packages or code you place here persist on your host machine across container restarts.
+
+### Directory Structure of `pc-robobo-docker.zip`
+
+```
+pc-robobo/
+├── Ubuntu/
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   ├── docker-compose.gpu.yml
+│   ├── docker-compose.nvidia.yml
+│   ├── build.sh
+│   ├── start.sh
+│   ├── terminal.sh
+│   ├── README.md
+│   └── docker-ros/ws/src/
+├── Windows/
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   ├── docker-compose.nvidia.yml
+│   ├── build.ps1
+│   ├── start.ps1
+│   ├── terminal.ps1
+│   ├── README.md
+│   └── docker-ros/ws/src/
+└── macOS/
+    ├── Dockerfile
+    ├── docker-compose.yml
+    ├── build.sh
+    ├── start.sh
+    ├── terminal.sh
+    ├── README.md
+    └── docker-ros/ws/src/
+```
+
+### Quickstart Guide
+
+1. **Extract the archive:**
+   Download and unzip `pc-robobo-docker.zip` into your working folder.
+
+2. **Open a terminal in your OS directory:**
+   - **Ubuntu:** `cd pc-robobo/Ubuntu`
+   - **Windows:** Open PowerShell and navigate to `pc-robobo\Windows`
+   - **macOS:** `cd pc-robobo/macOS`
+
+3. **Build the container image:**
+   - **Ubuntu / macOS:**
+     ```bash
+     chmod +x build.sh start.sh terminal.sh
+     ./build.sh
+     ```
+     *(Use `./build.sh --robobo` to rebuild the `robobo_ros2` layer or `./build.sh --all` to refresh all dependencies)*
+   - **Windows:**
+     ```powershell
+     .\build.ps1
+     ```
+
+4. **Start the container:**
+   - **Ubuntu / macOS:** `./start.sh`
+   - **Windows:** `.\start.ps1`
+
+5. **Open a shell inside the container:**
+   - **Ubuntu / macOS:** `./terminal.sh`
+   - **Windows:** `.\terminal.ps1`
+
+6. **Connect to your Robobo:**
+   From the container bash shell, launch the virtual node:
+   * **Targeting Unity RoboboSim running on the host OS:**
+     ```bash
+     ros2 run robobo_ros2 robobo_container --ros-args -p ip:=host.docker.internal
+     ```
+     *(Inside Docker, `host.docker.internal` routes network traffic directly to the host machine running the simulator)*
+   * **Targeting a physical Robobo on your local network:**
+     ```bash
+     ros2 run robobo_ros2 robobo_container --ros-args -p ip:=<DEVICE_IP>
+     ```
+
+7. **Stop the container:**
+   When finished, shut down the container from your host OS:
+   ```bash
+   docker compose down
+   ```
 
 ---
 

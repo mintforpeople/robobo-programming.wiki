@@ -76,7 +76,19 @@ rob.moveWheelsByTime(10,10,4)
 rob.disconnect()
 ```
 
-If you need further information about the use of Robobo with Python you can check the [Python documentation]https://github.com/mintforpeople/robobo-programming/wiki/python-doc).
+If you need further information about the use of Robobo with Python you can check the [Python documentation](https://github.com/mintforpeople/robobo-programming/wiki/python-doc).
+
+### Connection from ROS 2
+
+To use RoboboSim with **ROS 2**, launch the `robobo_container` specifying the simulator address:
+* When running ROS 2 locally on the host machine: `ip:=127.0.0.1` (or `localhost`).
+* When running ROS 2 from inside Docker (such as with the [pc-robobo Docker environment](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS2#docker-environment-pc-robobo)): `ip:=host.docker.internal`.
+
+```bash
+ros2 launch robobo_ros2 robobo.launch.py ip:=127.0.0.1 robot_name:=0 robot_id:=0
+```
+
+For complete ROS 2 configuration and Docker instructions, see [Using Robobo with ROS 2](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS2).
 
 ## RoboboSim Interface
 

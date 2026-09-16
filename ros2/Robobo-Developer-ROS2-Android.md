@@ -86,12 +86,12 @@ Once connected, all base and smartphone topics, services, and actions will be av
 
 If you do not have physical robot hardware or an Android phone available, you can use the [Unity Robobo Simulator (RoboboSim)](https://github.com/mintforpeople/robobo-programming/wiki/Unity), which simulates the base and all smartphone modules.
 
-The virtual ROS 2 nodes can connect to the simulator using its IP address:
-* **Host Machine (Native):** Use `127.0.0.1` or `localhost`:
+The virtual ROS 2 nodes connect to the simulator using the exact same `ip` parameter:
+* **Host Machine (Local):** Use `127.0.0.1` or `localhost`:
   ```bash
   ros2 launch robobo_ros2 robobo.launch.py ip:=127.0.0.1 robot_name:=0 robot_id:=0
   ```
-* **Docker Container:** When running ROS 2 nodes from inside Docker, use `host.docker.internal` to reach the simulator on the host:
+* **Docker Container:** When using the pre-configured [Docker Environment](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS2#docker-environment-pc-robobo), use `host.docker.internal` to reach the simulator running on your host machine:
   ```bash
   ros2 launch robobo_ros2 robobo.launch.py ip:=host.docker.internal robot_name:=0 robot_id:=0
   ```
