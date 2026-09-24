@@ -10,6 +10,7 @@ All topics use the prefix:
 ```
 /robobo/robot_<robot_name>/base/...
 /robobo/robot_<robot_name>/smartphone/...
+/robobo/robot_<robot_name>/sim/...
 ```
 
 Where `<robot_name>` is configured via the `robot_name` parameter (defaults to `'0'`). In the descriptions below, default topic paths assume `robot_name = '0'`.
@@ -53,6 +54,14 @@ Where `<robot_name>` is configured via the `robot_name` parameter (defaults to `
 | `/detected_object` | `robobo_ros2_interfaces/msg/DetectedObject` | Real-time object recognition (`label`, `confidence`, bounding box `x`, `y`, `width`, `height`). |
 | `/tap` | `robobo_ros2_interfaces/msg/Tap` | Touchscreen tap event (`x`, `y`, `zone`). |
 | `/fling` | `robobo_ros2_interfaces/msg/Fling` | Touchscreen fling/drag gesture event (`angle`, `distance`, `time`). |
+
+### Simulation Topics (`/robobo/robot_<name>/sim/...`)
+
+| Topic Name | Message Type | Purpose / Description |
+|---|---|---|
+| `/robot_location` | `robobo_ros2_interfaces/msg/RobotLocation` | Global simulator location: robot ID, position `(x, y, z)` and Euler orientation `(pitch, yaw, roll)` in degrees. |
+| `/location` | `robobo_ros2_interfaces/msg/RobotLocation` | Alias of `/robot_location`. |
+| `/pose` | `geometry_msgs/msg/Pose` | Standard ROS 2 3D Pose with position `(x, y, z)` and orientation quaternion `(x, y, z, w)` converted from Euler degrees. |
 
 ---
 
@@ -286,9 +295,42 @@ Sensors are identified as:
 
 ---
 
+## Simulation Topics in Detail (RoboboSim)
+
+When the `sim` module is active (enabled by default in `robobo_container`), the virtual node instantiates a `SimNode` that communicates over WebSocket with a running [RoboboSim](https://github.com/mintforpeople/robobosim.py) Unity instance (port `50505`).
+
+RoboboSim publishes the ground truth 3D spatial location of the simulated robot in the Unity world coordinates. Location updates are emitted whenever a location event is received from the simulator, backed by a periodic timer controlled by the `frequency` parameter (default: `10.0` Hz).
+
+### `/robot_location` & `/location`
+* **Topic:**
+  - `/robobo/robot_<name>/sim/robot_location`
+  - `/robobo/robot_<name>/sim/location` (alias)
+* **Type:** `robobo_ros2_interfaces/msg/RobotLocation`
+* **Definition:**
+  ```
+  int32 id                          # Robot ID in the simulator
+  geometry_msgs/Point position      # Position coordinates in meters (x, y, z)
+  geometry_msgs/Point rotation      # Euler angles in degrees (x=pitch, y=yaw, z=roll)
+  ```
+* **Description:** Provides the global 3D coordinates and Euler orientation of the robot in the simulated environment.
+
+---
+
+### `/pose`
+* **Topic:** `/robobo/robot_<name>/sim/pose`
+* **Type:** `geometry_msgs/msg/Pose`
+* **Definition:**
+  ```
+  geometry_msgs/Point position          # Position coordinates (x, y, z)
+  geometry_msgs/Quaternion orientation  # Normalized orientation quaternion (x, y, z, w)
+  ```
+* **Description:** Standard ROS 2 pose representation. The Euler angles received from RoboboSim are automatically converted into a normalized quaternion ($\text{pitch}=\text{rot.x}$, $\text{yaw}=\text{rot.y}$, $\text{roll}=\text{rot.z}$). This allows seamless interoperability with standard ROS 2 navigation stacks, mapping tools, and RViz visualization.
+
+---
+
 ## Exploring Topics via CLI
 
-With the container node running, use the standard ROS 2 CLI tools:
+With the container node running, use standard ROS 2 CLI commands:
 
 ```bash
 # Print all published topics
@@ -302,4 +344,10 @@ ros2 topic hz /robobo/robot_0/smartphone/camera/image_raw
 
 # Inspect IR range messages
 ros2 topic echo /robobo/robot_0/base/irs/frontc/range
+
+# Echo simulated robot location
+ros2 topic echo /robobo/robot_0/sim/robot_location
+
+# Echo simulated standard Pose
+ros2 topic echo /robobo/robot_0/sim/pose
 ```

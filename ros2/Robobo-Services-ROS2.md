@@ -13,6 +13,7 @@ All services and actions are structured under the robot's namespace:
 ```
 /robobo/robot_<robot_name>/base/...
 /robobo/robot_<robot_name>/smartphone/...
+/robobo/robot_<robot_name>/sim/...
 ```
 *(Default assumes `<robot_name>` is `'0'`)*.
 
@@ -58,6 +59,14 @@ All services and actions are structured under the robot's namespace:
 | `/stop_object_recognition` | `robobo_ros2_interfaces/srv/StopObjectRecognition` | Deactivates object classification. |
 | `/reset_tap_sensor` | `robobo_ros2_interfaces/srv/ResetTapSensor` | Clears last detected tap event. |
 | `/reset_fling_sensor` | `robobo_ros2_interfaces/srv/ResetFlingSensor` | Clears last detected fling gesture. |
+
+### Simulation Services (`/robobo/robot_<name>/sim/...`)
+
+| Service Name | Type | Description |
+|---|---|---|
+| `/change_robot_location` | `robobo_ros2_interfaces/srv/ChangeRobotLocation` | Repositions and rotates the robot in RoboboSim world coordinates. |
+| `/set_robot_location` | `robobo_ros2_interfaces/srv/SetRobotLocation` | Alias for `/change_robot_location`. |
+| `/reset_simulation` | `robobo_ros2_interfaces/srv/ResetSimulation` | Resets the simulation scene in RoboboSim to its initial state. |
 
 ---
 
@@ -348,6 +357,46 @@ ros2 service call /robobo/robot_0/smartphone/say_text robobo_ros2_interfaces/srv
   Toggles the real-time object classification pipeline.
 * **`/reset_tap_sensor`** & **`/reset_fling_sensor`**:
   Clears the buffered gesture detection values.
+
+---
+
+## Simulation Services in Detail (RoboboSim)
+
+When connected to the [RoboboSim Unity Simulator](https://github.com/mintforpeople/robobo-programming/wiki/Unity) and the `sim` module is active (default in `robobo_container`), the virtual node provides services under `/robobo/robot_<name>/sim/...` to interact directly with the simulation world via [robobosim.py](https://github.com/mintforpeople/robobosim.py).
+
+### 1. `/change_robot_location` & `/set_robot_location`
+* **Path:**
+  - `/robobo/robot_<name>/sim/change_robot_location`
+  - `/robobo/robot_<name>/sim/set_robot_location` (alias)
+* **Type:** `robobo_ros2_interfaces/srv/ChangeRobotLocation` (and `robobo_ros2_interfaces/srv/SetRobotLocation`)
+* **Definition:**
+  ```
+  geometry_msgs/Point position   # Target position (x, y, z in meters)
+  geometry_msgs/Point rotation   # Target rotation in degrees (x=pitch, y=yaw, z=roll)
+  ---
+  bool success                   # True if repositioning succeeded
+  ```
+* **Description:** Immediately teleports and reorients the robot within the RoboboSim 3D world to the specified coordinates and Euler rotation angles.
+* **CLI Example:**
+  ```bash
+  ros2 service call /robobo/robot_0/sim/change_robot_location robobo_ros2_interfaces/srv/ChangeRobotLocation "{position: {x: 1.0, y: 0.0, z: 2.0}, rotation: {x: 0.0, y: 90.0, z: 0.0}}"
+  ```
+
+---
+
+### 2. `/reset_simulation`
+* **Path:** `/robobo/robot_<name>/sim/reset_simulation`
+* **Type:** `robobo_ros2_interfaces/srv/ResetSimulation`
+* **Definition:**
+  ```
+  ---
+  bool success                   # True if simulation scene was reset
+  ```
+* **Description:** Sends a simulation reset request over the RoboboSim WebSocket protocol. The current world scene, interacting objects, and robot are restored to their initial starting states.
+* **CLI Example:**
+  ```bash
+  ros2 service call /robobo/robot_0/sim/reset_simulation robobo_ros2_interfaces/srv/ResetSimulation "{}"
+  ```
 
 ---
 

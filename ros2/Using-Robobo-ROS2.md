@@ -22,18 +22,20 @@ Rather than running an embedded ROS 2 DDS middleware stack directly on mobile op
 +-------------------------------------------------------------+
 |                 robobo_ros2 (Virtual Nodes)                 |
 |                                                             |
-|   * robobopy & robobopy_videostream Python SDK              |
+|   * robobopy, robobopy_videostream & robobosim SDK          |
 |   * robobo_container (Multi-threaded Executor Node)         |
 |     - RoboboBaseNode (Wheels, IR, Battery, Pan/Tilt, TF)   |
 |     - Smartphone Nodes (IMU, Camera, Vision, Audio, etc.)   |
+|     - SimNode (Location, Pose, Teleport, Reset Sim)         |
 +------------------------------+------------------------------+
                                | Native ROS 2 Middleware
                                v
 +-------------------------------------------------------------+
 |                     ROS 2 User Nodes                        |
 |                                                             |
-|   Topics: /cmd_vel, /odom, /tf, /camera/image_raw, ...      |
-|   Services: /set_led, /move_wheels, /say_text, ...          |
+|   Topics: /cmd_vel, /odom, /camera/image_raw, /sim/pose, ...|
+|   Services: /set_led, /move_wheels, /sim/change_robot_...,  |
+|             /sim/reset_simulation                           |
 |   Actions: /move_wheels_time, /move_pan, /move_tilt         |
 +-------------------------------------------------------------+
 ```
@@ -76,10 +78,10 @@ ros2 launch robobo_ros2 robobo.launch.py ip:=<ROBOBO_IP_OR_HOST> robot_name:=1 r
 
 ### 1. Python Dependencies
 
-Ensure that `robobopy` and `robobopy_videostream` are installed in your Python environment:
+Ensure that `robobopy`, `robobopy_videostream`, and `robobosim` are installed in your Python environment:
 
 ```bash
-pip install robobopy robobopy_videostream
+pip install robobopy robobopy_videostream robobosim
 ```
 
 *(Alternatively, from inside the cloned repository root: `pip install -r robobo_ros2/requirements.txt`)*
@@ -187,6 +189,7 @@ robobo_container:
       - blob
       - object_recognition
       - touch
+      - sim
 ```
 
 Run with the YAML configuration file:
@@ -205,7 +208,7 @@ ros2 run robobo_ros2 robobo_container --ros-args --params-file /path/to/sample.y
 | `ip` | `string` | `'127.0.0.1'` | Target IP or hostname: Android device Wi-Fi IP (e.g. `'192.168.1.50'`), `'127.0.0.1'` / `'localhost'` for local simulator, or `'host.docker.internal'` when running inside Docker. |
 | `robot_name` | `string` | `'0'` | Robot identifier used in the ROS namespace (`/robobo/robot_<name>/...`). |
 | `robot_id` | `int` | `0` | Robot index for multi-robot simulation in Unity RoboboSim. |
-| `modules` | `list` | *All modules* | List of smartphone modules to load. Supported: `imu`, `brightness`, `speech`, `audio`, `noise`, `emotion`, `camera`, `qr`, `aruco`, `blob`, `object_recognition`, `touch`. |
+| `modules` | `list` | *All modules* | List of smartphone & simulation modules to load. Supported: `imu`, `brightness`, `speech`, `audio`, `noise`, `emotion`, `camera`, `qr`, `aruco`, `blob`, `object_recognition`, `touch`, `sim`. |
 
 ### Base Node Kinematics & Odometry Parameters
 
@@ -219,6 +222,12 @@ ros2 run robobo_ros2 robobo_container --ros-args --params-file /path/to/sample.y
 | `publish_tf` | `bool` | `true` | Whether to broadcast the TF transform from `odom_frame_id` to `base_frame_id`. |
 | `odom_frame_id` | `string` | `'odom'` | Frame ID for published odometry. |
 | `base_frame_id` | `string` | `'base_footprint'` | Child frame ID for published odometry and TF. |
+
+### SimNode Parameters (RoboboSim)
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `frequency` | `float` | `10.0` | Publishing rate in Hz for periodic robot location polling fallback. Set to `0.0` to publish exclusively on event updates from the simulator. |
 
 ---
 
@@ -243,6 +252,37 @@ ros2 run robobo_ros2 sample_demo --ros-args -p ip:=<ROBOBO_IP_OR_HOST> -p robot_
 ```
 
 *(Replace `<ROBOBO_IP_OR_HOST>` with your target address: the Android device IP, `127.0.0.1`, or `host.docker.internal`)*
+
+---
+
+## RoboboSim Simulation Features
+
+When running with [RoboboSim (Unity Simulator)](https://github.com/mintforpeople/robobo-programming/wiki/Unity), `robobo_container` automatically starts `SimNode` (via the default `sim` module) which connects to RoboboSim's WebSocket interface on port `50505` using [robobosim.py](https://github.com/mintforpeople/robobosim.py).
+
+### Published Topics
+* `/robobo/robot_<name>/sim/robot_location` (`robobo_ros2_interfaces/msg/RobotLocation`): Global coordinates (robot ID, position `x, y, z`, and Euler angles `pitch, yaw, roll` in degrees).
+* `/robobo/robot_<name>/sim/location`: Alias of `robot_location`.
+* `/robobo/robot_<name>/sim/pose` (`geometry_msgs/msg/Pose`): Standard ROS 2 pose with position and quaternion orientation converted from Euler degrees.
+
+### Available Services
+* `/robobo/robot_<name>/sim/change_robot_location` (`robobo_ros2_interfaces/srv/ChangeRobotLocation`): Teleports the robot to a new position and rotation in world coordinates.
+* `/robobo/robot_<name>/sim/set_robot_location`: Alias for `change_robot_location`.
+* `/robobo/robot_<name>/sim/reset_simulation` (`robobo_ros2_interfaces/srv/ResetSimulation`): Restores the simulation scene, objects, and robot to their initial states.
+
+### Quick Simulation CLI Commands
+```bash
+# Echo simulator robot location
+ros2 topic echo /robobo/robot_0/sim/robot_location
+
+# Echo standard pose
+ros2 topic echo /robobo/robot_0/sim/pose
+
+# Reposition robot to x=1.0, y=0.0, z=2.0 with yaw=90 degrees
+ros2 service call /robobo/robot_0/sim/change_robot_location robobo_ros2_interfaces/srv/ChangeRobotLocation "{position: {x: 1.0, y: 0.0, z: 2.0}, rotation: {x: 0.0, y: 90.0, z: 0.0}}"
+
+# Reset simulation scene
+ros2 service call /robobo/robot_0/sim/reset_simulation robobo_ros2_interfaces/srv/ResetSimulation "{}"
+```
 
 ---
 

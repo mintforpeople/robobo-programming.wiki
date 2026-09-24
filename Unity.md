@@ -88,6 +88,10 @@ To use RoboboSim with **ROS 2**, launch the `robobo_container` specifying the si
 ros2 launch robobo_ros2 robobo.launch.py ip:=127.0.0.1 robot_name:=0 robot_id:=0
 ```
 
+When connected to RoboboSim, the ROS 2 virtual node automatically exposes dedicated simulation topics and services under `/robobo/robot_<name>/sim/...`:
+* **Topics:** `/sim/robot_location` & `/sim/location` (`RobotLocation`), `/sim/pose` (`Pose`).
+* **Services:** `/sim/change_robot_location` (teleportation/reorientation), `/sim/reset_simulation` (scene reset).
+
 For complete ROS 2 configuration and Docker instructions, see [Using Robobo with ROS 2](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS2).
 
 ## RoboboSim Interface

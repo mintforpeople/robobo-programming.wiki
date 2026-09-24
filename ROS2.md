@@ -28,6 +28,12 @@ Communication is completely **agnostic** to whether you target hardware or the s
   - Audio and speech: Text-to-Speech (`say_text`), sound effects, musical notes playback, ambient noise SPL level (dB), and musical note detection.
   - Interaction: Touchscreen tap and fling gesture event detection, and facial emotion display.
 
+* **Simulation Module (RoboboSim):**
+  - Continuous robot global position and Euler orientation tracking (`robobo_ros2_interfaces/msg/RobotLocation` on `/sim/robot_location` and `/sim/location`).
+  - Standard ROS 2 3D Pose publication (`geometry_msgs/msg/Pose` on `/sim/pose`) with automatic Euler-to-quaternion conversion.
+  - Robot teleportation and repositioning service (`ChangeRobotLocation` / `SetRobotLocation` on `/sim/change_robot_location` and `/sim/set_robot_location`).
+  - Simulator scene reset service (`ResetSimulation` on `/sim/reset_simulation`) via [robobosim.py](https://github.com/mintforpeople/robobosim.py).
+
 ---
 
 ## Documentation Sections
