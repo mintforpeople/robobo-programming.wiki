@@ -10,7 +10,9 @@ All topics use the prefix:
 ```
 /robobo/robot_<robot_name>/base/...
 /robobo/robot_<robot_name>/smartphone/...
+/robobo/robot_<robot_name>/sim/...
 ```
+*(Global simulation environment topics for object tracking are also mirrored under `/robobo_sim/...`)*.
 
 Where `<robot_name>` is configured via the `robot_name` parameter (defaults to `'0'`). In the descriptions below, default topic paths assume `robot_name = '0'`.
 
@@ -53,6 +55,16 @@ Where `<robot_name>` is configured via the `robot_name` parameter (defaults to `
 | `/detected_object` | `robobo_ros2_interfaces/msg/DetectedObject` | Real-time object recognition (`label`, `confidence`, bounding box `x`, `y`, `width`, `height`). |
 | `/tap` | `robobo_ros2_interfaces/msg/Tap` | Touchscreen tap event (`x`, `y`, `zone`). |
 | `/fling` | `robobo_ros2_interfaces/msg/Fling` | Touchscreen fling/drag gesture event (`angle`, `distance`, `time`). |
+
+### Simulation Topics (`/robobo/robot_<name>/sim/...` & `/robobo_sim/...`)
+
+| Topic Name | Message Type | Purpose / Description |
+|---|---|---|
+| `/robot_location` | `robobo_ros2_interfaces/msg/RobotLocation` | Global robot coordinates in RoboboSim (ID, position `(x, y, z)` and Euler rotation `(rx, ry, rz)` in degrees). |
+| `/location` | `robobo_ros2_interfaces/msg/RobotLocation` | Alias of `robot_location`. |
+| `/pose` | `geometry_msgs/msg/Pose` | Standard ROS 2 Pose message with position Point and orientation Quaternion. |
+| `/objects`<br>`/robobo_sim/objects` | `robobo_ros2_interfaces/msg/SimObjectArray` | Array of simulation objects currently present in the RoboboSim environment. |
+| `/object`<br>`/robobo_sim/object` | `robobo_ros2_interfaces/msg/SimObject` | Individual simulation object message (`object_id`, `position`, `rotation`, `pose`). |
 
 ---
 
@@ -286,6 +298,64 @@ Sensors are identified as:
 
 ---
 
+## Simulation Topics in Detail
+
+When running with RoboboSim (Unity simulator), the simulation module publishes real-time ground-truth spatial data for both the robot and objects in the virtual scene.
+
+### `/sim/robot_location` & `/sim/location`
+* **Topics:**
+  - `/robobo/robot_<name>/sim/robot_location`
+  - `/robobo/robot_<name>/sim/location` (alias)
+* **Type:** `robobo_ros2_interfaces/msg/RobotLocation`
+* **Description:** World coordinates of the robot in the RoboboSim environment.
+* **Fields:**
+  ```
+  int32 id                          # Robot index in simulation
+  geometry_msgs/Point position      # Translation coordinates (x, y, z)
+  geometry_msgs/Point rotation      # Euler rotation angles in degrees (pitch=x, yaw=y, roll=z)
+  ```
+
+---
+
+### `/sim/pose`
+* **Topic:** `/robobo/robot_<name>/sim/pose`
+* **Type:** `geometry_msgs/msg/Pose`
+* **Description:** Standard ROS 2 Pose message containing the robot's ground-truth position and orientation in the simulation world.
+* **Fields:**
+  - `position`: `geometry_msgs/Point` (`x`, `y`, `z`)
+  - `orientation`: `geometry_msgs/Quaternion` (`x`, `y`, `z`, `w`), converted automatically from RoboboSim's Euler degree angles.
+
+---
+
+### `/sim/objects` & `/robobo_sim/objects`
+* **Topics:**
+  - `/robobo/robot_<name>/sim/objects`
+  - `/robobo_sim/objects` (global alias)
+* **Type:** `robobo_ros2_interfaces/msg/SimObjectArray`
+* **Description:** Aggregated array of all interactive simulation objects detected in the RoboboSim environment.
+* **Fields:**
+  ```
+  SimObject[] objects
+  ```
+  Each `SimObject` message contains:
+  ```
+  string object_id              # Unique object identifier (e.g., "box_1", "cylinder_2")
+  geometry_msgs/Point position  # Translation coordinates (x, y, z)
+  geometry_msgs/Point rotation  # Euler rotation angles in degrees
+  geometry_msgs/Pose pose       # Standard ROS 2 Pose (Point position + Quaternion orientation)
+  ```
+
+---
+
+### `/sim/object` & `/robobo_sim/object`
+* **Topics:**
+  - `/robobo/robot_<name>/sim/object`
+  - `/robobo_sim/object` (global alias)
+* **Type:** `robobo_ros2_interfaces/msg/SimObject`
+* **Description:** Publishes individual simulation object updates as they are received from the RoboboSim WebSocket stream.
+
+---
+
 ## Exploring Topics via CLI
 
 With the container node running, use the standard ROS 2 CLI tools:
@@ -302,4 +372,13 @@ ros2 topic hz /robobo/robot_0/smartphone/camera/image_raw
 
 # Inspect IR range messages
 ros2 topic echo /robobo/robot_0/base/irs/frontc/range
+
+# Inspect robot location in RoboboSim
+ros2 topic echo /robobo/robot_0/sim/robot_location
+
+# Inspect standard Pose in RoboboSim
+ros2 topic echo /robobo/robot_0/sim/pose
+
+# Inspect all simulated objects in the scene
+ros2 topic echo /robobo_sim/objects
 ```

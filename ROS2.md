@@ -29,6 +29,13 @@ The `robobo_ros2` project implements high-performance **Virtual ROS 2 Nodes** wr
   - Audio and speech: Text-to-Speech (`say_text`), sound effects, musical notes playback, ambient noise SPL level (dB), and musical note detection.
   - Interaction: Touchscreen tap and fling gesture event detection, and facial emotion display.
 
+* **Simulation Module (RoboboSim Integration):**
+  - Ground-truth robot location topics (`robot_location`, `location`) and standard ROS 2 `Pose`.
+  - Interactive simulation object discovery and tracking (`objects`, `object`) with translation, Euler rotation, and Pose.
+  - Robot repositioning (`change_robot_location`, `set_robot_location`) and full simulation scene reset (`reset_simulation`).
+  - Object query and manipulation services (`get_objects`, `get_object_location`, `set_object_location`).
+  - Standalone simulation bridge node (`robobo_sim_node`) with dynamic TF broadcasting (`world` -> `<object_id>`).
+
 ---
 
 ## Documentation Sections

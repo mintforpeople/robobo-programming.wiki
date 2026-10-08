@@ -13,7 +13,9 @@ All services and actions are structured under the robot's namespace:
 ```
 /robobo/robot_<robot_name>/base/...
 /robobo/robot_<robot_name>/smartphone/...
+/robobo/robot_<robot_name>/sim/...
 ```
+*(Global simulation environment services for object manipulation are also accessible directly under `/robobo_sim/...`)*.
 *(Default assumes `<robot_name>` is `'0'`)*.
 
 ---
@@ -58,6 +60,17 @@ All services and actions are structured under the robot's namespace:
 | `/stop_object_recognition` | `robobo_ros2_interfaces/srv/StopObjectRecognition` | Deactivates object classification. |
 | `/reset_tap_sensor` | `robobo_ros2_interfaces/srv/ResetTapSensor` | Clears last detected tap event. |
 | `/reset_fling_sensor` | `robobo_ros2_interfaces/srv/ResetFlingSensor` | Clears last detected fling gesture. |
+
+### Simulation Services (`/robobo/robot_<name>/sim/...` & `/robobo_sim/...`)
+
+| Service Name | Type | Description |
+|---|---|---|
+| `/change_robot_location` | `robobo_ros2_interfaces/srv/ChangeRobotLocation` | Repositions and rotates the robot in RoboboSim world coordinates. |
+| `/set_robot_location` | `robobo_ros2_interfaces/srv/SetRobotLocation` | Alias for `change_robot_location`. |
+| `/reset_simulation` | `robobo_ros2_interfaces/srv/ResetSimulation` | Resets the simulation scene in RoboboSim to its initial state. |
+| `/get_objects`<br>`/robobo_sim/get_objects` | `robobo_ros2_interfaces/srv/GetSimObjects` | Retrieves the list of known object IDs in the RoboboSim environment. |
+| `/get_object_location`<br>`/robobo_sim/get_object_location` | `robobo_ros2_interfaces/srv/GetSimObjectLocation` | Retrieves position, rotation, and Pose of a simulation object by ID. |
+| `/set_object_location`<br>`/robobo_sim/set_object_location` | `robobo_ros2_interfaces/srv/SetSimObjectLocation` | Repositions and rotates a simulation object by ID using raw coordinates or Pose. |
 
 ---
 
@@ -348,6 +361,122 @@ ros2 service call /robobo/robot_0/smartphone/say_text robobo_ros2_interfaces/srv
   Toggles the real-time object classification pipeline.
 * **`/reset_tap_sensor`** & **`/reset_fling_sensor`**:
   Clears the buffered gesture detection values.
+
+---
+
+## Simulation Services in Detail
+
+The simulation module provides services to manipulate the robot and objects directly inside the RoboboSim (Unity) simulation environment.
+
+### 1. `/change_robot_location` & `/set_robot_location`
+* **Paths:**
+  - `/robobo/robot_<name>/sim/change_robot_location`
+  - `/robobo/robot_<name>/sim/set_robot_location` (alias)
+* **Type:** `robobo_ros2_interfaces/srv/ChangeRobotLocation` (or `SetRobotLocation`)
+* **Definition:**
+  ```
+  geometry_msgs/Point position   # Target position (x, y, z)
+  geometry_msgs/Point rotation   # Target Euler rotation in degrees (pitch, yaw, roll)
+  ---
+  bool success                   # True if applied
+  ```
+
+**CLI Example:**
+```bash
+ros2 service call /robobo/robot_0/sim/change_robot_location robobo_ros2_interfaces/srv/ChangeRobotLocation "{position: {x: 1.0, y: 0.0, z: 2.0}, rotation: {x: 0.0, y: 90.0, z: 0.0}}"
+```
+
+---
+
+### 2. `/reset_simulation`
+* **Path:** `/robobo/robot_<name>/sim/reset_simulation`
+* **Type:** `robobo_ros2_interfaces/srv/ResetSimulation`
+* **Definition:**
+  ```
+  ---
+  bool success
+  ```
+* **Description:** Restores all robots, obstacles, and interactive objects in the Unity simulation back to their default starting states.
+
+**CLI Example:**
+```bash
+ros2 service call /robobo/robot_0/sim/reset_simulation robobo_ros2_interfaces/srv/ResetSimulation "{}"
+```
+
+---
+
+### 3. `/get_objects`
+* **Paths:**
+  - `/robobo/robot_<name>/sim/get_objects`
+  - `/robobo_sim/get_objects` (global alias)
+* **Type:** `robobo_ros2_interfaces/srv/GetSimObjects`
+* **Definition:**
+  ```
+  ---
+  bool success
+  string[] object_ids           # List of simulation object identifiers (e.g. ["box_1", "cylinder_2"])
+  ```
+
+**CLI Example:**
+```bash
+ros2 service call /robobo_sim/get_objects robobo_ros2_interfaces/srv/GetSimObjects "{}"
+```
+
+---
+
+### 4. `/get_object_location`
+* **Paths:**
+  - `/robobo/robot_<name>/sim/get_object_location`
+  - `/robobo_sim/get_object_location` (global alias)
+* **Type:** `robobo_ros2_interfaces/srv/GetSimObjectLocation`
+* **Definition:**
+  ```
+  string object_id              # Target object identifier
+  ---
+  bool success
+  string message
+  geometry_msgs/Point position  # Translation (x, y, z)
+  geometry_msgs/Point rotation  # Euler rotation in degrees (rx, ry, rz)
+  geometry_msgs/Pose pose       # Standard ROS 2 Pose (Point position + Quaternion orientation)
+  ```
+
+**CLI Example:**
+```bash
+ros2 service call /robobo_sim/get_object_location robobo_ros2_interfaces/srv/GetSimObjectLocation "{object_id: 'box_1'}"
+```
+
+---
+
+### 5. `/set_object_location`
+* **Paths:**
+  - `/robobo/robot_<name>/sim/set_object_location`
+  - `/robobo_sim/set_object_location` (global alias)
+* **Type:** `robobo_ros2_interfaces/srv/SetSimObjectLocation`
+* **Definition:**
+  ```
+  string object_id              # Target object identifier
+  geometry_msgs/Point position  # Translation (x, y, z)
+  geometry_msgs/Point rotation  # Euler rotation in degrees (rx, ry, rz)
+  geometry_msgs/Pose pose       # Target Pose (Point + Quaternion)
+  bool set_position             # Set to true to update position coordinates
+  bool set_rotation             # Set to true to update rotation angles
+  bool use_pose                 # Set to true to use 'pose' instead of 'position'/'rotation'
+  ---
+  bool success
+  string message
+  ```
+
+**CLI Examples:**
+
+Using raw position and Euler rotation:
+```bash
+ros2 service call /robobo_sim/set_object_location robobo_ros2_interfaces/srv/SetSimObjectLocation "{object_id: 'box_1', position: {x: 2.0, y: 0.5, z: 4.0}, rotation: {x: 0.0, y: 180.0, z: 0.0}, set_position: true, set_rotation: true, use_pose: false}"
+```
+
+Using a standard ROS 2 `Pose`:
+```bash
+ros2 service call /robobo_sim/set_object_location robobo_ros2_interfaces/srv/SetSimObjectLocation "{object_id: 'box_1', pose: {position: {x: 2.0, y: 0.5, z: 4.0}, orientation: {x: 0.0, y: 1.0, z: 0.0, w: 0.0}}, use_pose: true}"
+```
 
 ---
 
