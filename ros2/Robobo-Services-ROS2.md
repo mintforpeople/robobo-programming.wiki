@@ -364,27 +364,27 @@ ros2 service call /robobo/robot_0/smartphone/say_text robobo_ros2_interfaces/srv
 
 ---
 
-## Simulation Services in Detail
+## Simulation Services in Detail (RoboboSim)
 
-The simulation module provides services to manipulate the robot and objects directly inside the RoboboSim (Unity) simulation environment.
+When connected to the [RoboboSim Unity Simulator](https://github.com/mintforpeople/robobo-programming/wiki/Unity) and the `sim` module is active (default in `robobo_container`), the virtual node provides services under `/robobo/robot_<name>/sim/...` (with global aliases under `/robobo_sim/...` for scene objects) to interact directly with the simulation world via [robobosim.py](https://github.com/mintforpeople/robobosim.py).
 
 ### 1. `/change_robot_location` & `/set_robot_location`
 * **Paths:**
   - `/robobo/robot_<name>/sim/change_robot_location`
   - `/robobo/robot_<name>/sim/set_robot_location` (alias)
-* **Type:** `robobo_ros2_interfaces/srv/ChangeRobotLocation` (or `SetRobotLocation`)
+* **Type:** `robobo_ros2_interfaces/srv/ChangeRobotLocation` (and `robobo_ros2_interfaces/srv/SetRobotLocation`)
 * **Definition:**
   ```
-  geometry_msgs/Point position   # Target position (x, y, z)
-  geometry_msgs/Point rotation   # Target Euler rotation in degrees (pitch, yaw, roll)
+  geometry_msgs/Point position   # Target position (x, y, z in meters)
+  geometry_msgs/Point rotation   # Target rotation in degrees (x=pitch, y=yaw, z=roll)
   ---
-  bool success                   # True if applied
+  bool success                   # True if repositioning succeeded
   ```
-
-**CLI Example:**
-```bash
-ros2 service call /robobo/robot_0/sim/change_robot_location robobo_ros2_interfaces/srv/ChangeRobotLocation "{position: {x: 1.0, y: 0.0, z: 2.0}, rotation: {x: 0.0, y: 90.0, z: 0.0}}"
-```
+* **Description:** Immediately teleports and reorients the robot within the RoboboSim 3D world to the specified coordinates and Euler rotation angles.
+* **CLI Example:**
+  ```bash
+  ros2 service call /robobo/robot_0/sim/change_robot_location robobo_ros2_interfaces/srv/ChangeRobotLocation "{position: {x: 1.0, y: 0.0, z: 2.0}, rotation: {x: 0.0, y: 90.0, z: 0.0}}"
+  ```
 
 ---
 
@@ -394,14 +394,13 @@ ros2 service call /robobo/robot_0/sim/change_robot_location robobo_ros2_interfac
 * **Definition:**
   ```
   ---
-  bool success
+  bool success                   # True if simulation scene was reset
   ```
-* **Description:** Restores all robots, obstacles, and interactive objects in the Unity simulation back to their default starting states.
-
-**CLI Example:**
-```bash
-ros2 service call /robobo/robot_0/sim/reset_simulation robobo_ros2_interfaces/srv/ResetSimulation "{}"
-```
+* **Description:** Sends a simulation reset request over the RoboboSim WebSocket protocol. The current world scene, interacting objects, and robot are restored to their initial starting states.
+* **CLI Example:**
+  ```bash
+  ros2 service call /robobo/robot_0/sim/reset_simulation robobo_ros2_interfaces/srv/ResetSimulation "{}"
+  ```
 
 ---
 

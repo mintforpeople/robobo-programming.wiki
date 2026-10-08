@@ -18,11 +18,11 @@ For these reasons, it was decided to develop our own simulator using Unity techn
 
 The simulator is fully functional although it is still in beta version, so some bugs could arise. The last version can be downloaded from the following links depending on your computer OS:
 
-[MacOS](https://aiplus-app.theroboboproject.com/RoboboSimulator-4.0.1-Mac.zip): unzip the file and execute the app file. It could be necessary to launch it by pressing the CTRL button while double clicking on the file, only for the first time.
+[MacOS](https://aiplus-app.theroboboproject.com/RoboboSimulator-4.1.1-Mac.zip): unzip the file and execute the app file. It could be necessary to launch it by pressing the CTRL button while double clicking on the file, only for the first time.
 
-[Windows](https://aiplus-app.theroboboproject.com/RoboboSimulator-4.0.1-Win64.zip): unzip the file and execute the file "Robobo Simulator Win64.exe"
+[Windows](https://aiplus-app.theroboboproject.com/RoboboSimulator-4.1.1-Win64.zip): unzip the file and execute the file "Robobo Simulator Win64.exe"
 
-[Linux](https://aiplus-app.theroboboproject.com/RoboboSimulator-4.0.1-Linux.zip): unzip the file and execute the "Robobo Simulator Linux.x86_64" by double clicking or through a window terminal
+[Linux](https://aiplus-app.theroboboproject.com/RoboboSimulator-4.1.1-Linux.zip): unzip the file and execute the "Robobo Simulator Linux.x86_64" by double clicking or through a window terminal
 
 ## First steps
 
@@ -76,7 +76,23 @@ rob.moveWheelsByTime(10,10,4)
 rob.disconnect()
 ```
 
-If you need further information about the use of Robobo with Python you can check the [Python documentation]https://github.com/mintforpeople/robobo-programming/wiki/python-doc).
+If you need further information about the use of Robobo with Python you can check the [Python documentation](https://github.com/mintforpeople/robobo-programming/wiki/python-doc).
+
+### Connection from ROS 2
+
+To use RoboboSim with **ROS 2**, launch the `robobo_container` specifying the simulator address:
+* When running ROS 2 locally on the host machine: `ip:=127.0.0.1` (or `localhost`).
+* When running ROS 2 from inside Docker (such as with the [pc-robobo Docker environment](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS2#docker-environment-pc-robobo)): `ip:=host.docker.internal`.
+
+```bash
+ros2 launch robobo_ros2 robobo.launch.py ip:=127.0.0.1 robot_name:=0 robot_id:=0
+```
+
+When connected to RoboboSim, the ROS 2 virtual node automatically exposes dedicated simulation topics and services under `/robobo/robot_<name>/sim/...`:
+* **Topics:** `/sim/robot_location` & `/sim/location` (`RobotLocation`), `/sim/pose` (`Pose`).
+* **Services:** `/sim/change_robot_location` (teleportation/reorientation), `/sim/reset_simulation` (scene reset).
+
+For complete ROS 2 configuration and Docker instructions, see [Using Robobo with ROS 2](https://github.com/mintforpeople/robobo-programming/wiki/Using-Robobo-ROS2).
 
 ## RoboboSim Interface
 
