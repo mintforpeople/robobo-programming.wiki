@@ -217,9 +217,9 @@ The following arguments can be passed to the simulator binary:
 | `-noNoise` | Suppresses random noise in sensor readings (IR sensors, encoders, tilt). | `true` in deterministic |
 | `-enableNoise` | Re-enables sensor noise in deterministic or headless mode. | `false` in deterministic |
 | `-seed <int>` | Sets the seed for the pseudo-random number generator, guaranteeing identical procedural generation across runs. | `42` |
-| `-port <int>` | Custom base port for standard Robobo communications (telemetry and commands). | `40404` (GUI) / `20000` (CLI) |
-| `-simPort <int>` | Custom port for simulator-specific control commands (location, resets, etc.). | `50505` (GUI) / `30000` (CLI) |
-| `-instance <id>` | Shorthand for multi-instance scaling. Automatically calculates ports: `BasePort = 20000 + (id-1)*4` and `SimBasePort = 30000 + (id-1)*4`, and writes logs to `logs/sim_instance_<id>.status`. | `0` |
+| `-port <int>` | Custom base port for standard Robobo communications (telemetry and commands). | `40404` |
+| `-simPort <int>` | Custom port for simulator-specific control commands (location, resets, etc.). | `50505` |
+| `-instance <id>` | Shorthand for multi-instance scaling. Automatically calculates ports using standard Robobo spacing: `BasePort = 40404 + (id-1)*10` and `SimBasePort = 50505 + (id-1)*10`, and writes logs to `logs/sim_instance_<id>.status`. | `0` |
 | `-cameraStream` | Re-enables the robot onboard smartphone camera using off-screen GPU rendering while culling main scene cameras for efficiency. | `false` |
 | `-quitAfter <seconds>` | Automatically closes the simulator after the specified number of simulated seconds have elapsed. | Disabled |
 | `-statusFile <path>` | Writes simulation lifecycle status and heartbeats to the specified file for monitoring by supervisor scripts. | None |
@@ -231,10 +231,10 @@ The following arguments can be passed to the simulator binary:
 
 Because RoboboSim instances can run with custom network ports and zero graphical overhead, you can execute multiple instances simultaneously on a single workstation or server.
 
-Each instance is given a unique `-instance <id>` index, which cleanly offsets network ports so they never collide:
-- Instance 1: Ports `20000` (Robot) and `30000` (Simulator)
-- Instance 2: Ports `20004` (Robot) and `30004` (Simulator)
-- Instance 3: Ports `20008` (Robot) and `30008` (Simulator)
+Each instance is given a unique `-instance <id>` index, which cleanly offsets network ports according to standard Robobo conventions so they match sequential `robot_id` indexing (`40404 + (id-1)*10` for robot, `40405 + (id-1)*10` for camera stream):
+- Instance 1 (robot_id 0): Robot `40404`, Camera `40405`, Simulator `50505`
+- Instance 2 (robot_id 1): Robot `40414`, Camera `40415`, Simulator `50515`
+- Instance 3 (robot_id 2): Robot `40424`, Camera `40425`, Simulator `50525`
 - ...
 
 #### Python Multi-Instance Batch Example
@@ -272,15 +272,15 @@ try:
 
     # 2. Connect client libraries to each instance
     for i in range(1, NUM_INSTANCES + 1):
-        robot_port = 20000 + (i - 1) * 4
-        sim_port = 30000 + (i - 1) * 4
+        robot_id = i - 1
+        sim_port = 50505 + (robot_id * 10)
 
-        # Connect standard robot API
-        rob = Robobo("localhost", robot_id=(i - 1))
+        # Connect standard robot API using standard robot_id (port 40404 + robot_id * 10)
+        rob = Robobo("localhost", robot_id=robot_id)
         rob.connect()
 
         # Connect simulator management API
-        sim = RoboboSim("localhost")
+        sim = RoboboSim("localhost", port=sim_port)
         sim.connect()
 
         # Execute commands in parallel
