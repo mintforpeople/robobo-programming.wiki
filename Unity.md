@@ -110,7 +110,13 @@ The buttons in the home screen allow you to perform the following actions:
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/robobosim_ui_world_selection.png" width="700" 
 </p>
 
-- **Options**: Leads to the configuration and options menu. These options alter the behaviour of the simulator and allow you to adjust it to your needs.
+- **Options**: Leads to the configuration and options menu. These options alter the behaviour of the simulator and allow you to adjust it to your needs:
+  - **True Deterministic Mode**: Enforces 100% bit-for-bit reproducible runs and synchronized lockstep physics stepping. When enabled, random sensor noise is suppressed and the PhysX physics solver iterations are locked to fixed values, ensuring identical outcomes across runs regardless of hardware speed or frame rates. Ideal for automated testing, reinforcement learning, and reproducible scientific benchmarks.
+  - **Simplified Physics**: Replaces complex physical wheel colliders and multi-body suspension calculations with lightweight planar kinematics. This significantly increases simulation speed and stability at accelerated time scales. **Note:** Simplified Physics operates independently from True Deterministic Mode—you can freely use either Simplified Physics or Realistic/Complex Physics with or without deterministic mode.
+  - **Robot Type**: Selects the simulated robot model (Standard Robobo, AGV Robobo, etc.).
+  - **Random Scene Behaviour**: Enables or disables procedural variations and object placement in supported simulation scenes.
+  - **Flip Phone Camera / Gyro Sensor**: Reverses the camera orientation or gyroscope axes to match specific real-world device setups.
+  - **Message Frequency & Voice**: Adjusts the telemetry status update rate and text-to-speech voice engine.
 
 <p align="center">
 <img src="https://github.com/mintforpeople/robobo-programming/wiki/images/robobosim_ui_options.png" width="700" 
@@ -144,10 +150,174 @@ The icons on the top left side of the screen let you control the  behaviour of t
 Meaning of the icons, from left to right:
 
 - **Back**: Ends the simulation and returns to the previous view.
-- **Restart**: restarts the simulation, returning the robot to the initial position indicated in the world by the blue arrow icon on the floor and the different interacting elements to their original state and positions. 
+- **Restart**: Restarts the simulation, returning the robot to the initial position indicated in the world by the blue arrow icon on the floor and the different interacting elements to their original state and positions. 
 - **Pause/Play**: Pauses or resumes the simulation.
 - **Centered/Free**: Toggles the control mode of the camera to be always located on the position of the robot in the world, following it when it moves, or to be fixed on the desired point, being able to move and rotate it with the mouse.
+- **Speed**: Appears whenever Simplified Physics or True Deterministic Mode is active, allowing you to cycle simulation execution speed (e.g., 1x, 2x, 5x, 10x) without causing physics instability.
 - **Robobo's Eye**: Activates and deactivates the robot's perspective interface, which allows us to see the phone's camera and Robobo's expression in real time, as well as interacting on Robobo's face with the mouse, simulating touches and gestures on the phone's screen.
+
+## Advanced Usage: Headless & Batch Simulation
+
+RoboboSim includes native support for headless, off-screen, and batch simulation runs. This mode is specifically designed for high-throughput, automated robotics workflows, such as:
+- **Reinforcement Learning & Evolutionary Algorithms**: Training agents at maximum possible execution speeds without graphics bottlenecks.
+- **Multi-Instance Parallel Execution**: Running dozens of simulated robots concurrently on a single machine or compute cluster.
+- **Automated CI/CD & Regression Testing**: Verifying robot control algorithms deterministically in automated testing pipelines.
+- **Scientific Benchmarks**: Ensuring bit-for-bit repeatability across experimental runs with True Deterministic Mode.
+
+### Key Characteristics of Headless Mode
+
+- **Max Speed by Default**: Headless mode runs by default **as fast as possible** (uncapped simulation speed), executing simulation steps tens or hundreds of times faster than real time depending on host CPU capacity.
+- **Automatic True Deterministic Lockstep**: When launched in headless mode (`-batchmode` or `-headless`), the simulator defaults to True Deterministic Lockstep execution. In this mode, simulation physics advances in exact, discrete `FixedUpdate` ticks without frame drops, accumulator overshoot, or timing jitter caused by system load.
+- **Decoupled Physics Engine**: Headless simulations can run with either high-speed **Simplified Physics** (default in batchmode) or full **Realistic Physics** (using `-realisticPhysics`), independently of deterministic stepping.
+- **Off-Screen Camera Streaming**: When visual perception (such as ArUco marker tracking, color blob detection, or neural vision) is required in headless workflows, the onboard robot camera can be rendered off-screen via the GPU using `-cameraStream`. The simulator automatically culls all unnecessary scene overview cameras to preserve maximum frame rendering efficiency.
+
+### Launching Headless Mode
+
+To launch RoboboSim headlessly, pass `-batchmode -nographics` alongside the desired CLI flags:
+
+**Windows:**
+```cmd
+"Robobo Simulator Win64.exe" -batchmode -nographics -headless -world CuatroParedes
+```
+
+**Linux:**
+```bash
+./Robobo\ Simulator\ Linux.x86_64 -batchmode -nographics -headless -world CuatroParedes
+```
+
+**macOS:**
+```bash
+./Robobo\ Simulator.app/Contents/MacOS/Robobo\ Simulator -batchmode -nographics -headless -world CuatroParedes
+```
+
+> **Note**: When using `-cameraStream` for video rendering, omit `-nographics` so the GPU graphics context remains active for off-screen rendering.
+
+---
+
+### Command-Line Arguments Reference
+
+The following arguments can be passed to the simulator binary:
+
+| Argument | Description | Default |
+| :--- | :--- | :--- |
+| `-headless` | Enables headless execution mode. Automatically enables lockstep determinism, uncapped max speed, and suppressed sensor noise. | `false` |
+| `-batchmode` | Standard Unity flag to run without displaying a graphical window or accepting desktop window events. | N/A |
+| `-nographics` | Standard Unity flag to initialize without a 3D graphics device. Omit if using `-cameraStream`. | N/A |
+| `-world <name>` | Automatically loads the specified world upon startup (e.g. `CuatroParedes`, `CiudadFollow`, `Laberinto`, `Reciclaje`). | Loads menu |
+| `-customWorld <path>` | Loads a custom world JSON file directly. | None |
+| `-sceneConfig <json>` | Applies a dynamic JSON configuration to the scene (e.g., procedural spawn points, obstacles, ArUco targets). | None |
+| `-sceneConfigFile <path>`| Loads the dynamic scene configuration from a JSON file on disk. | None |
+| `-speed <multiplier>` | Sets the simulation speed multiplier. Accepts numerical multipliers (e.g. `1`, `5`, `10`) or `max` / `asFastAsPossible` / `uncapped` for maximum throughput. | `max` in headless, `1` in GUI |
+| `-lockstep` | Forces synchronous lockstep mode (simulation ticks advance deterministically in response to client stepping or commands). | `true` in headless |
+| `-freeRun` / `-noLockstep` | Disables lockstep in headless mode, allowing the simulation clock to free-run at the specified speed without pausing. | `false` |
+| `-deterministic` | Enforces PhysX solver determinism (10 solver iterations, reuse collision callbacks, fixed delta time). | `true` in headless |
+| `-fixedDeltaTime <sec>`| Sets the discrete physics timestep in seconds (e.g. `0.02` for 50Hz, `0.01` for 100Hz). | `0.02` (50Hz) |
+| `-simplerPhysics` | Forces Simplified Physics (lightweight planar kinematics, ideal for maximum speed). | `true` in headless |
+| `-realisticPhysics` | Forces Realistic Physics (wheel colliders, physical suspension, inertia tensors). | `false` in headless |
+| `-noNoise` | Suppresses random noise in sensor readings (IR sensors, encoders, tilt). | `true` in deterministic |
+| `-enableNoise` | Re-enables sensor noise in deterministic or headless mode. | `false` in deterministic |
+| `-seed <int>` | Sets the seed for the pseudo-random number generator, guaranteeing identical procedural generation across runs. | `42` |
+| `-port <int>` | Custom base port for standard Robobo communications (telemetry and commands). | `40404` (GUI) / `20000` (CLI) |
+| `-simPort <int>` | Custom port for simulator-specific control commands (location, resets, etc.). | `50505` (GUI) / `30000` (CLI) |
+| `-instance <id>` | Shorthand for multi-instance scaling. Automatically calculates ports: `BasePort = 20000 + (id-1)*4` and `SimBasePort = 30000 + (id-1)*4`, and writes logs to `logs/sim_instance_<id>.status`. | `0` |
+| `-cameraStream` | Re-enables the robot onboard smartphone camera using off-screen GPU rendering while culling main scene cameras for efficiency. | `false` |
+| `-quitAfter <seconds>` | Automatically closes the simulator after the specified number of simulated seconds have elapsed. | Disabled |
+| `-statusFile <path>` | Writes simulation lifecycle status and heartbeats to the specified file for monitoring by supervisor scripts. | None |
+| `-statusDir <dir>` | Writes instance status files to the specified directory as `sim_instance_<id>.status`. | None |
+
+---
+
+### Parallel Multi-Instance Execution
+
+Because RoboboSim instances can run with custom network ports and zero graphical overhead, you can execute multiple instances simultaneously on a single workstation or server.
+
+Each instance is given a unique `-instance <id>` index, which cleanly offsets network ports so they never collide:
+- Instance 1: Ports `20000` (Robot) and `30000` (Simulator)
+- Instance 2: Ports `20004` (Robot) and `30004` (Simulator)
+- Instance 3: Ports `20008` (Robot) and `30008` (Simulator)
+- ...
+
+#### Python Multi-Instance Batch Example
+
+The following Python script illustrates how to launch multiple headless instances in parallel, run a test simultaneously across all of them, and clean up the processes:
+
+```python
+import subprocess
+import time
+from robobopy.Robobo import Robobo
+from robobosim.RoboboSim import RoboboSim
+
+SIMULATOR_EXE = r"C:\Path\To\Robobo Simulator Win64.exe"
+NUM_INSTANCES = 4
+PROCESSES = []
+
+try:
+    # 1. Launch N headless simulator instances in parallel
+    for i in range(1, NUM_INSTANCES + 1):
+        cmd = [
+            SIMULATOR_EXE,
+            "-batchmode",
+            "-nographics",
+            "-headless",
+            "-world", "CuatroParedes",
+            "-instance", str(i),
+            "-speed", "max"
+        ]
+        proc = subprocess.Popen(cmd)
+        PROCESSES.append(proc)
+        print(f"Launched RoboboSim Instance {i} (PID: {proc.pid})")
+
+    # Give instances a brief moment to initialize network listeners
+    time.sleep(3)
+
+    # 2. Connect client libraries to each instance
+    for i in range(1, NUM_INSTANCES + 1):
+        robot_port = 20000 + (i - 1) * 4
+        sim_port = 30000 + (i - 1) * 4
+
+        # Connect standard robot API
+        rob = Robobo("localhost", robot_id=(i - 1))
+        rob.connect()
+
+        # Connect simulator management API
+        sim = RoboboSim("localhost")
+        sim.connect()
+
+        # Execute commands in parallel
+        rob.moveWheels(50, 50)
+        time.sleep(0.5)
+        rob.stopMotors()
+
+        location = sim.getRobotLocation(0)
+        print(f"Instance {i} Robot Position: {location['position']}")
+
+        sim.disconnect()
+        rob.disconnect()
+
+finally:
+    # 3. Clean up simulator processes
+    for proc in PROCESSES:
+        proc.terminate()
+        proc.wait()
+    print("All simulator instances terminated.")
+```
+
+---
+
+### Off-Screen Camera Streaming in Headless Batches
+
+When training vision models or running algorithms that require camera input (e.g. OpenCV color blob tracking or ArUco detection), you can enable off-screen GPU camera rendering while keeping headless performance high:
+
+```bash
+"Robobo Simulator Win64.exe" -batchmode -headless -cameraStream -world CiudadFollow
+```
+
+**Key Advantages:**
+- **Zero Display Window Overhead**: Operates without creating or updating a desktop window.
+- **Main Camera Culling**: RoboboSim automatically disables the high-polygon main scene overview camera, rendering **only** the robot's onboard smartphone camera target texture.
+- **Maximum Streaming Performance**: Delivers full video stream telemetry to ROS 2 or Python video websockets at high throughput.
+
+---
 
 ## Tutorial with first steps
  

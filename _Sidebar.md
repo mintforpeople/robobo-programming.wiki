@@ -34,6 +34,7 @@
         * [Download](https://github.com/mintforpeople/robobo-programming/wiki/Unity#download)
         * [First steps](https://github.com/mintforpeople/robobo-programming/wiki/Unity#first-steps)
         * [RoboboSim Interface](https://github.com/mintforpeople/robobo-programming/wiki/Unity#robobosim-interface)
+        * [Headless & Batch Mode](https://github.com/mintforpeople/robobo-programming/wiki/Unity#advanced-usage-headless--batch-simulation)
         * [RoboboSim.py Library](https://github.com/mintforpeople/robobo-programming/wiki/robobosimpy)
 
 #### Robobo Challenges
